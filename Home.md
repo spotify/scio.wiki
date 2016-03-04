@@ -5,7 +5,7 @@ Scio is a Scala API for [Google Cloud Dataflow](https://github.com/GoogleCloudPl
 
 ## Documentation
 * [Scaladocs](http://spotify.github.com/scio): Generated documentation for current version of Scio.
-* [Running examples](running-examples-ref): Good place to get started
+* [Running examples](https://github.com/spotify/scio/wiki#running-the-examples): Good place to get started
 * [BigQuery settings](bq-settings-ref)
 * [Options](options-ref)
 * [Scio, Spark and Scalding](scio-spark-scalding-ref)
