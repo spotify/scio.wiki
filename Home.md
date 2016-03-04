@@ -11,7 +11,7 @@ Scio is a Scala API for [Google Cloud Dataflow](https://github.com/GoogleCloudPl
 * [Scio, Spark and Scalding](scio-spark-scalding-ref)
 
 
-## [[Running the Examples|running-examples-ref]]
+## Running the Examples
 
 You can execute the examples locally from SBT. By default pipelines will be executed using the [`DirectPipelineRunner`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/runners/DirectPipelineRunner) and local filesystem will be used for input and output.
 
@@ -49,7 +49,7 @@ Your Cloud Storage location should be entered in the form of `gs://bucket/path/t
 
 GCE availability zone should be in the same region as the BigQuery datasets and GCS bucket.
 
-## [[BigQuery Settings|bq-settings-ref]]
+## BigQuery Settings
 
 You may need a few extra settings to use BigQuery queries as pipeline input.
 
@@ -60,7 +60,7 @@ sbt -Dbigquery.project=<PROJECT-NAME> -Dbigquery.staging_dataset.location=<LOCAT
 - `bigquery.project`: GCP project to make BigQuery requests with at compile time.
 - `bigquery.staging_dataset.location`: Geographical location for BigQuery staging dataset, e.g. `US`, `EU`, must be the same as source tables and GCS buckets.
 
-## [[Options|options-ref]]
+## Options
 
 More Dataflow pipeline specific options available can be found in [`DataflowPipelineOptions`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/options/DataflowPipelineOptions) and super interfaces. Some more useful ones are from [`DataflowPipelineWorkerPoolOptions`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/options/DataflowPipelineWorkerPoolOptions):
 
@@ -71,7 +71,7 @@ More Dataflow pipeline specific options available can be found in [`DataflowPipe
 - `--workerMachineType`: Machine type to create Dataflow worker VMs as. See [https://cloud.google.com/compute/docs/machine-types]() for a list of valid options. If unset, the Dataflow service will choose a reasonable default.
 - `--network`: GCE network for launching workers.
 
-## [[Scio, Spark and Scalding|scio-spark-scalding-ref]]
+## Scio, Spark and Scalding
 
 The Scio API is heavily influenced by Spark but there are some minor differences.
 
