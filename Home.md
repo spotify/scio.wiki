@@ -8,20 +8,30 @@ Scio is a Scala API for [Google Cloud Dataflow](https://github.com/GoogleCloudPl
 - [Scio REPL](https://github.com/spotify/scio/wiki/Scio-REPL): Tutorial for the interactive Scio REPL.
 - [Scio, Spark and Scalding](https://github.com/spotify/scio/wiki/Scio,-Scalding-and-Spark): Comparison of these frameworks.
 
-## Running the Examples
+## Getting Started
+
+First install the [Google Cloud SDK](https://cloud.google.com/sdk/) and create a [Google Cloud Storage](https://cloud.google.com/storage/) bucket for your project, e.g. `gs://my-bucket`. Make sure it's in the same region as the [BigQuery](https://cloud.google.com/bigquery/) datasets you want to access and where you want Dataflow to launch workers on GCE.
+
+### Building Scio
+
+Scio is built using [SBT](http://www.scala-sbt.org/). To build Scio and publish artifacts locally, run:
+
+```bash
+git clone git@github.com:spotify/scio.git
+cd scio
+sbt publish-local
+```
+
+### Running the Examples
 
 You can execute the examples locally from SBT. By default pipelines will be executed using the [`DirectPipelineRunner`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/runners/DirectPipelineRunner) and local filesystem will be used for input and output.
 
-The `-Dbigquery.project=<BILLING_PROJECT>` argument is required to compile the typed BigQuery example since the underlying macro makes BigQuery requests at compile time.
-
 ```
-neville@localhost scio $ sbt -Dbigquery.project=<BILLING_PROJECT>
+neville@localhost scio $ sbt
 [info] ...
 > project scio-examples
 [info] ...
-> runMain com.spotify.scio.examples.WordCount
---input=<INPUT FILE PATTERN>
---output=<OUTPUT DIRECTORY>
+> runMain com.spotify.scio.examples.WordCount --input=<FILE PATTERN> --output=<DIRECTORY>
 ```
 
 Note that unlike Hadoop, Scio or Dataflow input should be file patterns and not directories, i.e. `gs://bucket/path/part-*.txt` and not `gs://bucket/path`. Output on the other hand should be directories just like Hadoop, so `gs://bucket/path` will produce files like `gs://bucket/path/part-00000-of-00005.txt`.
@@ -34,19 +44,14 @@ neville@localhost scio $ sbt -Dbigquery.project=<BILLING_PROJECT>
 > project scio-examples
 [info] ...
 > runMain com.spotify.scio.examples.WordCount
---project=<YOUR CLOUD PLATFORM PROJECT NAME>
---stagingLocation=<YOUR CLOUD STORAGE LOCATION>
---zone=<GCE AVAILABILITY ZONE>
---runner=BlockingDataflowPipelineRunner
---input=<INPUT FILE PATTERN>
---output=<OUTPUT DIRECTORY>
+--project=<PROJECT NAME> --stagingLocation=<GCS URI>
+--zone=<GCE AVAILABILITY ZONE> --runner=BlockingDataflowPipelineRunner
+--input=<FILE PATTERN> --output=<DIRECTORY>
 ```
 
-Your Cloud Storage location should be entered in the form of `gs://bucket/path/to/staging/directory`. The Cloud Platform project refers to its name (not number).
+The Cloud Platform `project` refers to its name (not number). The `stagingLocation` should be in the form of `gs://bucket/path/to/staging/directory`. GCE availability `zone` should be in the same region as the BigQuery datasets and GCS bucket.
 
-GCE availability zone should be in the same region as the BigQuery datasets and GCS bucket.
-
-## BigQuery Settings
+### BigQuery Settings
 
 You may need a few extra settings to use BigQuery queries as pipeline input.
 
@@ -57,7 +62,7 @@ sbt -Dbigquery.project=<PROJECT-NAME> -Dbigquery.staging_dataset.location=<LOCAT
 - `bigquery.project`: GCP project to make BigQuery requests with at compile time.
 - `bigquery.staging_dataset.location`: Geographical location for BigQuery staging dataset, e.g. `US`, `EU`, must be the same as source tables and GCS buckets.
 
-## Options
+### Options
 
 More Dataflow pipeline specific options available can be found in [`DataflowPipelineOptions`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/options/DataflowPipelineOptions) and super interfaces. Some more useful ones are from [`DataflowPipelineWorkerPoolOptions`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/options/DataflowPipelineWorkerPoolOptions):
 
