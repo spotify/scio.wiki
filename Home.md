@@ -43,8 +43,8 @@ neville@localhost scio $ sbt -Dbigquery.project=<BILLING_PROJECT>
 [info] ...
 > project scio-examples
 [info] ...
-> runMain com.spotify.scio.examples.WordCount
---project=<PROJECT NAME> --stagingLocation=<GCS URI> --zone=<GCE AVAILABILITY ZONE> --runner=DataflowPipelineRunner
+> runMain com.spotify.scio.examples.WordCount --project=<PROJECT NAME>
+--stagingLocation=<GCS URI> --zone=<GCE AVAILABILITY ZONE> --runner=DataflowPipelineRunner
 --input=<FILE PATTERN> --output=<DIRECTORY>
 ```
 
