@@ -6,10 +6,7 @@ Scio is a Scala API for [Google Cloud Dataflow](https://github.com/GoogleCloudPl
 ## Documentation
 - [ScalaDocs](http://spotify.github.com/scio): current API documentation.
 - [Scio REPL](https://github.com/spotify/scio/wiki/Scio-REPL): Tutorial for the interactive Scio REPL.
-- [Running the examples](https://github.com/spotify/scio/wiki#running-the-examples): Good place to get started.
-- [BigQuery settings](https://github.com/spotify/scio/wiki#bigquery-settings): BigQuery settings cheat sheet.
-- [Options](https://github.com/spotify/scio/wiki#options): Google Dataflow settings cheat sheet.
-- [Scio, Spark and Scalding](https://github.com/spotify/scio/wiki#scio-spark-and-scalding): Comparison of these frameworks.
+- [Scio, Spark and Scalding](https://github.com/spotify/scio/wiki/Scio,-Scalding-and-Spark): Comparison of these frameworks.
 
 ## Running the Examples
 
@@ -70,35 +67,3 @@ More Dataflow pipeline specific options available can be found in [`DataflowPipe
 - `--diskSizeGb`: Remote worker disk size, in gigabytes, or 0 to use the default size.
 - `--workerMachineType`: Machine type to create Dataflow worker VMs as. See [https://cloud.google.com/compute/docs/machine-types]() for a list of valid options. If unset, the Dataflow service will choose a reasonable default.
 - `--network`: GCE network for launching workers.
-
-## Scio, Spark and Scalding
-
-The Scio API is heavily influenced by Spark but there are some minor differences.
-
-- [`SCollection`](http://spotify.github.io/scio/#com.spotify.scio.values.SCollection) is equivalent to Spark's [`RDD`](https://spark.apache.org/docs/latest/api/scala/index.html#org.apache.spark.rdd.RDD).
-- [`PairSCollectionFunctions`](http://spotify.github.io/scio/#com.spotify.scio.values.PairSCollectionFunctions) and [`DoubleSCollectionFunctions`](http://spotify.github.io/scio/#com.spotify.scio.values.DoubleSCollectionFunctions) are specialized versions of `SCollection` and equivalent to Spark's [`PairRDDFunctions`](https://spark.apache.org/docs/latest/api/scala/index.html#org.apache.spark.rdd.PairRDDFunctions) and [`DoubleRDDFunctions`](https://spark.apache.org/docs/latest/api/scala/index.html#org.apache.spark.rdd.DoubleRDDFunctions).
-- Execution planning is static and happens before the job is submitted. There is no driver node in a Dataflow cluster and one can only perform the equivalent of Spark [_transformations_](http://spark.apache.org/docs/latest/programming-guide.html#transformations) (`RDD` &rarr; `RDD`) but not [_actions_](http://spark.apache.org/docs/latest/programming-guide.html#actions) (`RDD` &rarr; driver local memory).
-- There is no [_broadcast_](http://spark.apache.org/docs/latest/programming-guide.html#broadcast-variables) either but the pattern of `RDD` &rarr; driver via _action_ and driver &rarr; `RDD` via _broadcast_ can be replaced with `SCollection.asSingleTonSideInput` and `SCollection.withSideInputs`.
-- There is no [`DStream`](https://spark.apache.org/docs/latest/streaming-programming-guide.html#discretized-streams-dstreams) (continuous series of `RDD`s) like in Spark Streaming. Values in a `SCollection` are windowed based on timestamp and windowing operation. The same API works regardless of batch (single global window by default) or streaming mode. Aggregation type _transformations_ that produce `SCollection`s of a single value under global window will produce one value each window when a non-global window is defined.
-- `SCollection` has extra methods for side input, side output, and windowing.
-
-Some features may look familiar to Scalding users.
-
-- [`Args`](http://spotify.github.io/scio/#com.spotify.scio.Args) is a simple command line argument parser similar to the one in Scalding.
-- Powerful transforms are possible with `sum`, `sumByKey`, `aggregate`, `aggregrateByKey` using [Algebird](https://github.com/twitter/algebird) `Semigroup`s and `Aggregator`s.
-- [`MultiJoin`](http://spotify.github.io/scio/#com.spotify.scio.util.MultiJoin$) and coGroup of up to 22 sources.
-- [`JobTest`](http://spotify.github.io/scio/#com.spotify.scio.testing.JobTest$) for end to end pipeline testing.
-
-`SCollection` has a few variations.
-
-- [`SCollectionWithAccumulator`](http://spotify.github.io/scio/#com.spotify.scio.values.SCollectionWithAccumulator) for accessing custom counters similar to those in Hadoop. See [AccumulatorExample.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/AccumulatorExample.scala).
-- [`SCollectionWithSideInput`](http://spotify.github.io/scio/#com.spotify.scio.values.SCollectionWithSideInput) for replicating small `SCollection`s to all left-hand side values in a large `SCollection`.
-- [`SCollectionWithSideOutput`](http://spotify.github.io/scio/#com.spotify.scio.values.SCollectionWithSideOutput) for output to multiple SCollections.
-- [`WindowedSCollection`](http://spotify.github.io/scio/#com.spotify.scio.values.WindowedSCollection) for accessing window information.
-- [`SCollectionWithFanout`](http://spotify.github.io/scio/#com.spotify.scio.values.SCollectionWithFanout) and [`SCollectionWithHotKeyFanout`](http://spotify.github.io/scio/#com.spotify.scio.values.SCollectionWithHotKeyFanout) for fanout of skewed data.
-
-Scio also offers some additional features.
-
-- Each worker can pull files from Google Cloud Storage via [`DistCache`](http://spotify.github.io/scio/#com.spotify.scio.values.DistCache) to be used in transforms locally, similar to Hadoop distributed cache. See [DistCacheExample.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/DistCacheExample.scala).
-- Type safe BigQuery IO via Scala macros. Case classes and converters are generated at compile time based on BQ schema. This eliminates the error prone process of handling generic JSON objects. See [TypedBigQueryTornadoes.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/TypedBigQueryTornadoes.scala).
-- Sinks (`saveAs*` methods) return `Future[Tap[T]]` that can be opened either in another pipeline as `SCollection[T]` or directly as `Iterator[T]` once the current pipeline completes. This enables complex pipeline orchestration. See [WordCountOrchestration.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/WordCountOrchestration.scala).
