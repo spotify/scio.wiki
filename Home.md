@@ -60,6 +60,7 @@ sbt -Dbigquery.project=<PROJECT-NAME> -Dbigquery.staging_dataset.location=<LOCAT
 
 - `bigquery.project`: GCP project to make BigQuery requests with at compile time.
 - `bigquery.staging_dataset.location`: Geographical location for BigQuery staging dataset, e.g. `US`, `EU`, must be the same as source tables and GCS buckets.
+- `bigquery.secret`: By default the credential in Google Cloud SDK will be used. A JSON secret file can be used instead with `-Dbigquery.scret=secret.json`.
 
 ### Options
 
