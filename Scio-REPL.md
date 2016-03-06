@@ -1,6 +1,3 @@
-Scio REPL
-=========
-
 # Getting started
 
 The Scio REPL is an extension of the Scala REPL, with added functionality that allows you to
