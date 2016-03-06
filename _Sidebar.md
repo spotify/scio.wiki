@@ -13,4 +13,4 @@
 
 ## Tutorials
 
-* [Scio REPL]
+* [Scio REPL](https://github.com/spotify/scio/wiki/Scio-REPL)
