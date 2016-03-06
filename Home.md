@@ -4,9 +4,9 @@ Scio is a Scala API for [Google Cloud Dataflow](https://github.com/GoogleCloudPl
 - [Scio Google Group](https://groups.google.com/forum/#!forum/scio-user)
 
 ## Documentation
-- [ScalaDocs](http://spotify.github.com/scio): current API documentation.
-- [Scio REPL](https://github.com/spotify/scio/wiki/Scio-REPL): tutorial for the interactive Scio REPL.
-- [Scio, Spark and Scalding](https://github.com/spotify/scio/wiki/Scio,-Scalding-and-Spark): comparison of these frameworks.
+- [ScalaDocs](http://spotify.github.com/scio) - current API documentation
+- [Scio REPL](https://github.com/spotify/scio/wiki/Scio-REPL) - tutorial for the interactive Scio REPL
+- [Scio, Spark and Scalding](https://github.com/spotify/scio/wiki/Scio,-Scalding-and-Spark) - comparison of these frameworks
 
 ## Getting Started
 
