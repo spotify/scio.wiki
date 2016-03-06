@@ -10,3 +10,7 @@
 * [BigQuery settings](https://github.com/spotify/scio/wiki#bigquery-settings)
 * [Options](https://github.com/spotify/scio/wiki#options)
 * [Scio, Spark and Scalding](https://github.com/spotify/scio/wiki#scio-spark-and-scalding)
+
+## Tutorials
+
+* [Scio REPL]
