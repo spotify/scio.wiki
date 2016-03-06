@@ -1,4 +1,4 @@
-Links
+### Links
 
 - [Scio Google Group](https://groups.google.com/forum/#!forum/scio-user)
 - [Scaladocs](http://spotify.github.com/scio)
