@@ -18,7 +18,7 @@ Welcome to Scio REPL!
 scio>
 ```
 
-A Scio context is created on REPL startup as `sc` and a starting point to most operations. Use `tab` completion, history and other REPL goodies to play around. Ignore the BigQuery warning for now.
+A [`ScioContext`](http://spotify.github.io/scio/#com.spotify.scio.ScioContext) is created on REPL startup as `sc` and a starting point to most operations. Use `tab` completion, history and other REPL goodies to play around. Ignore the BigQuery warning for now.
 
 # Tutorial
 
@@ -35,7 +35,7 @@ scio> wordCount.waitForResult().value.take(3).foreach(println)
 (Hadoop,6)
 ```
 
-Make sure `README.md` is in the current directory. This example counts words in local file using a local runner (`DirectPipelineRunner`) and writes result in a local file. The pipeline and actual computation starts on `sc.close()`. The last command take 3 lines from results and prints them.
+Make sure `README.md` is in the current directory. This example counts words in local file using a local runner ([`DirectPipelineRunner`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/runners/DirectPipelineRunner)) and writes result in a local file. The pipeline and actual computation starts on `sc.close()`. The last command take 3 lines from results and prints them.
 
 ## Local pipeline ++
 
@@ -78,7 +78,7 @@ scio> wordCount.waitForResult().value.take(3).foreach(println)
 (War,4)
 ```
 
-In this case we are reading data from GCS and performing computation in GCE virtual machines managed by Dataflow service. The last line is an example of reading data from GCS files to local memory after a context is closed. Most write operations in Scio return `Future[Tap[T]]` where a `Tap[T]` encapsulates some dataset that can be re-opened in another context or directly.
+In this case we are reading data from GCS and performing computation in GCE virtual machines managed by Dataflow service. The last line is an example of reading data from GCS files to local memory after a context is closed. Most write operations in Scio return `Future[Tap[T]]` where a [`Tap[T]`](http://spotify.github.io/scio/#com.spotify.scio.io.Tap) encapsulates some dataset that can be re-opened in another context or directly.
 
 Use `:scioOpts` to view or update Dataflow options inside the REPL. New options will be applied the next time you create a context.
 
@@ -93,7 +93,7 @@ Local Scio context available as 'lsc'
 
 ## BigQuery example
 
-In this example we will read some data from BigQuery and massage it in Dataflow. We will find relationship between months and numbers of detected tornadoes from a public sample dataset. Note the additional `-Dbigquery.project` option.
+In this example we will read some data from BigQuery and process it in Dataflow. We will count number of tornadoes per month from a public sample dataset. Note the additional `-Dbigquery.project` option.
 
 ```
 $ java -jar -Dbigquery.project=<project-id> \
@@ -120,9 +120,9 @@ In this example we combine power of BigQuery and flexibility of Dataflow. We fir
 
 # Tips
 
-## Use `:paste` for multiline code
+## Multi-line code
 
-While in the REPL, use `:paste` magic command to past/write multi line code
+While in the REPL, use `:paste` magic command to paste or write multi-line code
 
 ```
 scio> :paste
@@ -142,7 +142,7 @@ scio> sc.close()
 
 ## Running jobs asynchronously
 
-When using REPL and Dataflow service consider using the non-blocking `DataflowPipelineRunner` for a more interactive experience. To start:
+When using REPL and Dataflow service consider using the non-blocking [`DataflowPipelineRunner`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/runners/DataflowPipelineRunner) for a more interactive experience. To start:
 
 ```
 java -jar scio-repl/target/scala-2.11/scio-repl*-fat.jar \
@@ -166,11 +166,11 @@ scio> result.state
 res1: com.google.cloud.dataflow.sdk.PipelineResult.State = RUNNING
 ```
 
-Note that now `sc.close()` doesn't block and wait until job completes and gives back control of the REPL right away. Use `ScioResult` and `Future[Tap[T]]`s to check for progress, results and orchestrate jobs.
+Note that now `sc.close()` doesn't block and wait until job completes and gives back control of the REPL right away. Use [`ScioResult`](http://spotify.github.io/scio/#com.spotify.scio.ScioResult) and `Future[Tap[T]]`s to check for progress, results and orchestrate jobs.
 
 ## Multiple Scio contexts
 
-You can use multiple Scio context objects to work with multiple pipelines at the same time, simply
+You can use multiple Scio context objects to work with several pipelines at the same time, simply
 use magic `:newScio <context name>`, for example:
 
 ```
@@ -182,13 +182,12 @@ scio> :newLocalScio lc
 Scio context available as 'lc'
 ```
 
-You can use those in combination with `DataflowPipelineRunner` to run multiple pipelines in the same session or wire them with for comprehension.
+You can use those in combination with `DataflowPipelineRunner` to run multiple pipelines in the same session or wire them with for comprehension over futures.
 
 ## BigQuery client
 
-Whenever possible leverage BigQuery! `@BigQueryType` annotations enable type safe and civilized
- integration with BigQuery inside Scio. Here is example of using `@BigQueryType` annotations and
- BigQuery client to read and write typed data directly without Scio context.
+Whenever possible leverage BigQuery! [`@BigQueryType`](http://spotify.github.io/scio/#com.spotify.scio.bigquery.types.BigQueryType) annotations enable type safe and civilized
+ integration with BigQuery inside Scio. Here is example of using the annotations and BigQuery client to read and write typed data directly without Scio context.
 
 ```
 $ java -jar -Dbigquery.project=<project-id> \
