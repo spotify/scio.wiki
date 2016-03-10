@@ -127,7 +127,19 @@ def main(cmdlineArgs: Array[String]): Unit = {
     .flatMap(r => if (r.tornado.getOrElse(false)) Seq(r.month) else Nil)
     .countByValue()
     .map(kv => Result(kv._1, kv._2))
-    .saveAsTypedBigQuery(args("output"), WRITE_TRUNCATE, CREATE_IF_NEEDED)  // schema from Row.schema
+    .saveAsTypedBigQuery(args("output"))  // schema from Row.schema
   sc.close()
 }
+```
+
+# Type safe BigQueryClient
+
+Annotated classes can be used with the `BigQueryClient` directly too.
+
+```scala
+import com.spotify.scio.bigquery.BigQueryClient
+
+val bq = BigQueryClient()
+val rows = bq.getTypedRows[Row]()
+bq.writeTypedRows("project-id:dataset-id.table-id", rows.toList)
 ```
