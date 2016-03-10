@@ -68,7 +68,7 @@ class Row
 
 This annotation works the other way around. Instead of generating class definition from a BigQuery schema, it generates BigQuery schema from a case class definition.
 
-```
+```scala
 @BigQueryType.toTable()
 case class Result(user: String, url: String, time: Long)
 ```
