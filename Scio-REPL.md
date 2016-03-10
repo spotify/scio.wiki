@@ -140,7 +140,7 @@ scio> evenNumbers.saveAsTextFile("/tmp/even")
 scio> sc.close()
 ```
 
-## `DataflowPipelineRunner` - async Dataflow pipelines
+## Running jobs asynchronously
 
 When using REPL and Dataflow service consider using the non-blocking `DataflowPipelineRunner` for a more interactive experience. To start:
 
@@ -168,7 +168,7 @@ res1: com.google.cloud.dataflow.sdk.PipelineResult.State = RUNNING
 
 Note that now `sc.close()` doesn't block and wait until job completes and gives back control of the REPL right away. Use `ScioResult` and `Future[Tap[T]]`s to check for progress, results and orchestrate jobs.
 
-## Use multiple Scio contexts
+## Multiple Scio contexts
 
 You can use multiple Scio context objects to work with multiple pipelines at the same time, simply
 use magic `:newScio <context name>`, for example:
@@ -184,7 +184,7 @@ Scio context available as 'lc'
 
 You can use those in combination with `DataflowPipelineRunner` to run multiple pipelines in the same session or wire them with for comprehension.
 
-## Using BigQuery client
+## BigQuery client
 
 Whenever possible leverage BigQuery! `@BigQueryType` annotations enable type safe and civilized
  integration with BigQuery inside Scio. Here is example of using `@BigQueryType` annotations and
