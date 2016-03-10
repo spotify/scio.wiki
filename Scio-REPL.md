@@ -8,12 +8,21 @@ The easiest way to start with Scio REPL is to build a fat jar and run it:
 
 ```
 $ sbt 'project scio-repl' assembly
-$ java -jar scio-repl/target/scala-2.11/scio-repl*-fat.jar
-Loading ...
+$ java -jar scio-repl-0.1.2.jar
+Welcome to
+                 _____
+    ________________(_)_____
+    __  ___/  ___/_  /_  __ \
+    _(__  )/ /__ _  / / /_/ /
+    /____/ \___/ /_/  \____/   version 0.1.2
+
+Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_74)
+Type in expressions to have them evaluated.
+Type :help for more information.
+      
 System property 'bigquery.project' not set. BigQueryClient is not available.
 Set it with '-Dbigquery.project=<PROJECT-NAME>' command line argument.
 Scio context available as 'sc'
-Welcome to Scio REPL!
 
 scio>
 ```
@@ -59,15 +68,24 @@ Each Scio context is associated with one and only one pipeline. The previous ins
 To create a Scio context for Google Cloud Dataflow service, add Dataflow pipeline options when starting the REPL. The same options will also be used by `:newScio` when creating new context. For example:
 
 ```
-$ java -jar scio-repl/target/scala-2.11/scio-repl*-fat.jar \
+$ java -jar scio-repl-0.1.2.jar \
 > --project=<project-id> \
 > --stagingLocation=<stagin-dir> \
 > --runner=BlockingDataflowPipelineRunner
-Loading ...
+Welcome to
+                 _____
+    ________________(_)_____
+    __  ___/  ___/_  /_  __ \
+    _(__  )/ /__ _  / / /_/ /
+    /____/ \___/ /_/  \____/   version 0.1.2
+
+Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_74)
+Type in expressions to have them evaluated.
+Type :help for more information.
+      
 System property 'bigquery.project' not set. BigQueryClient is not available.
 Set it with '-Dbigquery.project=<PROJECT-NAME>' command line argument.
 Scio context available as 'sc'
-Welcome to Scio REPL!
 
 scio> val shakespeare = sc.textFile("gs://dataflow-samples/shakespeare/*")
 scio> val wordCount = shakespeare.flatMap(_.split("[^a-zA-Z']+").filter(_.nonEmpty)).countByValue.map(_.toString).saveAsTextFile("gs://<gcs-output-dir>")
@@ -96,15 +114,24 @@ Local Scio context available as 'lsc'
 In this example we will read some data from BigQuery and process it in Dataflow. We will count number of tornadoes per month from a public sample dataset. Note the additional `-Dbigquery.project` option.
 
 ```
-$ java -jar -Dbigquery.project=<project-id> \
-> scio-repl/target/scala-2.11/scio-repl*-fat.jar \
+$ java -jar -Dbigquery.project=<project-id> scio-repl-0.1.2.jar \
 > --project=<project-id> \
 > --stagingLocation=<stagin-dir> \
 > --runner=BlockingDataflowPipelineRunner
-Loading ...
-BigQuery client available as 'bq'
+Welcome to
+                 _____
+    ________________(_)_____
+    __  ___/  ___/_  /_  __ \
+    _(__  )/ /__ _  / / /_/ /
+    /____/ \___/ /_/  \____/   version 0.1.2
+
+Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_74)
+Type in expressions to have them evaluated.
+Type :help for more information.
+      
+System property 'bigquery.project' not set. BigQueryClient is not available.
+Set it with '-Dbigquery.project=<PROJECT-NAME>' command line argument.
 Scio context available as 'sc'
-Welcome to Scio REPL!
 
 scio> val tornadoes = sc.bigQuerySelect("SELECT tornado, month FROM [clouddataflow-readonly:samples.weather_stations]")
 scio> val counts = tornadoes.flatMap(r => if (r.getBoolean("tornado")) Seq(r.getInt("month")) else Nil).countByValue().map(kv => TableRow("month" -> kv._1, "tornado_count" -> kv._2))
@@ -145,15 +172,24 @@ scio> sc.close()
 When using REPL and Dataflow service consider using the non-blocking [`DataflowPipelineRunner`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/runners/DataflowPipelineRunner) for a more interactive experience. To start:
 
 ```
-java -jar scio-repl/target/scala-2.11/scio-repl*-fat.jar \
+java -jar scio-repl-0.1.2.jar \
 > --project=<project-id> \
 > --stagingLocation=<stagin-dir> \
 > --runner=DataflowPipelineRunner
-Loading ...
+Welcome to
+                 _____
+    ________________(_)_____
+    __  ___/  ___/_  /_  __ \
+    _(__  )/ /__ _  / / /_/ /
+    /____/ \___/ /_/  \____/   version 0.1.2
+
+Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_74)
+Type in expressions to have them evaluated.
+Type :help for more information.
+      
 System property 'bigquery.project' not set. BigQueryClient is not available.
 Set it with '-Dbigquery.project=<PROJECT-NAME>' command line argument.
 Scio context available as 'sc'
-Welcome to Scio REPL!
 
 scio> sc.parallelize(1 to 100).map( _.toString ).saveAsTextFile("gs://<output>")
 res0: scala.concurrent.Future[com.spotify.scio.io.Tap[String]] = scala.concurrent.impl.Promise$DefaultPromise@1399ad68
@@ -190,12 +226,20 @@ Whenever possible leverage BigQuery! [`@BigQueryType`](http://spotify.github.io/
  integration with BigQuery inside Scio. Here is example of using the annotations and BigQuery client to read and write typed data directly without Scio context.
 
 ```
-$ java -jar -Dbigquery.project=<project-id> \
-> scio-repl/target/scala-2.11/scio-repl*-fat.jar
-Loading ...
+$ java -jar -Dbigquery.project=<project-id> scio-repl-0.1.2.jar
+Welcome to
+                 _____
+    ________________(_)_____
+    __  ___/  ___/_  /_  __ \
+    _(__  )/ /__ _  / / /_/ /
+    /____/ \___/ /_/  \____/   version 0.1.2
+
+Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_74)
+Type in expressions to have them evaluated.
+Type :help for more information.
+
 BigQuery client available as 'bq'
 Scio context available as 'sc'
-Welcome to Scio REPL!
 
 scio> @BigQueryType.fromQuery("SELECT tornado, month FROM [clouddataflow-readonly:samples.weather_stations]") class Row
 scio> val tornadoes = bq.getTypedRows[Row]()
