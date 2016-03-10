@@ -37,7 +37,7 @@ The query string may also contain `"%s"`s and additional arguments for parameter
 
 ```scala
 // generate schema at compile time from a specific date
-@BigQueryType.fromQuery("SELECT user, timestamp FROM [my-project:logs.log_%s]", "20160101")
+@BigQueryType.fromQuery("SELECT user, url FROM [my-project:logs.log_%s]", "20160101")
 class Row
 
 // generate new query strings at runtime
