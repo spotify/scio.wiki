@@ -52,6 +52,19 @@ neville@localhost scio $ sbt -Dbigquery.project=<BILLING_PROJECT>
 
 The Cloud Platform `project` refers to its name (not number). The `stagingLocation` should be in the form of `gs://bucket/path/to/staging/directory`. GCE availability `zone` should be in the same region as the BigQuery datasets and GCS bucket.
 
+### SBT setup
+
+To use Scio in your SBT project, add the following to `build.sbt`. The compiler plugin dependency is only needed for the type safe BigQuery API.
+
+```scala
+libraryDependencies ++= Seq(
+  "com.spotify" %% "scio-core" % "0.1.2",
+  "com.spotify" %% "scio-test" % "0.1.2" % "test"
+)
+
+addCompilerPlugin("org.scalamacros" % "paradise" % "2.1.0" cross CrossVersion.full)
+```
+
 ### BigQuery Settings
 
 You may need a few extra settings to use BigQuery queries as pipeline input.
