@@ -87,3 +87,7 @@ More Dataflow pipeline specific options available can be found in [`DataflowPipe
 - `--diskSizeGb`: Remote worker disk size, in gigabytes, or 0 to use the default size.
 - `--workerMachineType`: Machine type to create Dataflow worker VMs as. See [https://cloud.google.com/compute/docs/machine-types]() for a list of valid options. If unset, the Dataflow service will choose a reasonable default.
 - `--network`: GCE network for launching workers.
+
+### HDFS settings
+
+To access HDFS from a Scio job, Hadoop configuration files (`core-site.xml`, `hdfs-site.xml`, etc.) must be present in `src/main/resources` and `--network` should be set to one that has access to the Hadoop cluster.
