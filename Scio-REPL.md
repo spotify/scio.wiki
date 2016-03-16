@@ -156,6 +156,16 @@ scio> result.waitForResult().value.foreach(println)
 
 In this example we combine power of BigQuery and flexibility of Dataflow. We first query BigQuery table, perform a couple of transformations and take (`take(3)`) some data back locally (`materialize`) to view the results.
 
+# BigQuery project id
+
+When using Scio REPL - it will do its best to find your configured Google Cloud project, without the need to specify extra `bigquery.project` property. It will search for project id in this order:
+ 1. `bigquery.project` java system property
+ 2. `GCLOUD_PROJECT` java system property
+ 3. `GCLOUD_PROJECT` environmental variable
+ 4. [gcloud](https://cloud.google.com/sdk/gcloud/) config files:
+   4.1 `scio` [named configuration](https://cloud.google.com/sdk/gcloud/reference/topic/configurations)
+   4.2 default configuration
+
 # Tips
 
 ## Multi-line code
