@@ -158,7 +158,7 @@ In this example we combine power of BigQuery and flexibility of Dataflow. We fir
 
 # BigQuery project id
 
-When using Scio REPL - it will do its best to find your configured Google Cloud project, without the need to specify explicit `bigquery.project` property. It will search for project-id in this specific order:
+When using Scio REPL - it will do its best to find your configured Google Cloud project, without the need to explicitly specify `bigquery.project` property. It will search for project-id in this specific order:
 
 1. `bigquery.project` java system property
 2. `GCLOUD_PROJECT` java system property
@@ -167,7 +167,7 @@ When using Scio REPL - it will do its best to find your configured Google Cloud 
   1. `scio` [named configuration](https://cloud.google.com/sdk/gcloud/reference/topic/configurations)
   2. default configuration
 
-This means that you can always set `bigquery.project` or `GCLOUD_PROJECT` to explicitly set BigQuery project. Read more about gcloud configuration [here](https://cloud.google.com/sdk/gcloud/reference/config/).
+This means that you can always set `bigquery.project` and it will take precedence over other configurations. Read more about gcloud configuration [here](https://cloud.google.com/sdk/gcloud/reference/config/).
 
 # Tips
 
