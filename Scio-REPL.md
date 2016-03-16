@@ -27,7 +27,7 @@ Scio context available as 'sc'
 scio>
 ```
 
-A [`ScioContext`](http://spotify.github.io/scio/#com.spotify.scio.ScioContext) is created on REPL startup as `sc` and a starting point to most operations. Use `tab` completion, history and other REPL goodies to play around. Ignore the BigQuery warning for now.
+A [`ScioContext`](http://spotify.github.io/scio/#com.spotify.scio.ScioContext) is created on REPL startup as `sc` and a starting point to most operations. Use `tab` completion, history and other REPL goodies to play around. If you see the BigQuery warning - ignore it for now.
 
 You can also build it from source.
 
@@ -98,8 +98,6 @@ Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_74)
 Type in expressions to have them evaluated.
 Type :help for more information.
       
-System property 'bigquery.project' not set. BigQueryClient is not available.
-Set it with '-Dbigquery.project=<PROJECT-NAME>' command line argument.
 Scio context available as 'sc'
 
 scio> val shakespeare = sc.textFile("gs://dataflow-samples/shakespeare/*")
@@ -126,7 +124,7 @@ Local Scio context available as 'lsc'
 
 ## BigQuery example
 
-In this example we will read some data from BigQuery and process it in Dataflow. We will count number of tornadoes per month from a public sample dataset. Note the additional `-Dbigquery.project` option.
+In this example we will read some data from BigQuery and process it in Dataflow. We shall count number of tornadoes per month from a public sample dataset. Scio will do its best to find your configured Google Cloud project - but you can also specify it explicitly via `-Dbigquery.project` option.
 
 ```
 $ java -jar -Dbigquery.project=<project-id> scio-repl-0.1.2.jar \
@@ -143,9 +141,7 @@ Welcome to
 Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_74)
 Type in expressions to have them evaluated.
 Type :help for more information.
-      
-System property 'bigquery.project' not set. BigQueryClient is not available.
-Set it with '-Dbigquery.project=<PROJECT-NAME>' command line argument.
+
 Scio context available as 'sc'
 
 scio> val tornadoes = sc.bigQuerySelect("SELECT tornado, month FROM [clouddataflow-readonly:samples.weather_stations]")
