@@ -1,6 +1,6 @@
 ## Settings
 
-To access HDFS from a Scio job, Hadoop configuration files (core-site.xml, hdfs-site.xml, etc.) must be present in src/main/resources and --network should be set to one that has access to the Hadoop cluster.
+To access HDFS from a Scio job, Hadoop configuration files (`core-site.xml`, `hdfs-site.xml`, etc.) must be present in `src/main/resources` and `--network` should be set to one that has access to the Hadoop cluster.
 
 ## Common issues
 
