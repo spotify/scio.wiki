@@ -1,5 +1,3 @@
-# Style Guide
-
 ## General Guidelines
 
 ### IntelliJ IDEA
