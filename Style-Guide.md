@@ -4,7 +4,8 @@
 
 Most of us write Scala code in IntelliJ IDEA and it's wise to let the IDE do most of the work including managing imports and formatting code. We also want to avoid custom settings as much as possible to make on-boarding new developers easier. Hence we use IntelliJ IDEA's default settings with the following exceptions:
 
-- Turn off _ScalaDoc &rarr; Use scaladoc indent for leading asterisk_
+- Set _Code Style &rarr; Default Options &rarr; Right margin (columns)_ to 100
+- Turn off _Code Style &rarr; Scala &rarr; ScalaDoc &rarr; Use scaladoc indent for leading asterisk_
 
 ### ScalaStyle
 
@@ -29,11 +30,6 @@ We want to adhere to the styles of well known Scala projects and use the followi
 - Twitter's [Effective Scala](http://twitter.github.io/effectivescala/)
 
 ## Differences from Databricks Scala Guide
-
-### Line Length
-
-- Limit lines to 120 characters.
-- The only exceptions are import statements and URLs (although even for those, try to keep them under 120 chars).
 
 ### Spacing and Indentation
 
