@@ -1,8 +1,10 @@
-# TableRow
+## Background
+
+### TableRow
 
 BigQuery rows are represented as [`TableRow`](https://developers.google.com/resources/api-libraries/documentation/bigquery/v2/java/latest/com/google/api/services/bigquery/model/TableRow.html) in the BigQuery Java API which is basically a `Map<String, Object>`. Fields are accessed by name strings and values must be cast or converted to the desired type, both of which are error prone process.
 
-# Type safe BigQuery
+### Type safe BigQuery
 
 The type safe BigQuery API in Scio represents rows as case classes and generates [`TableSchema`](https://developers.google.com/resources/api-libraries/documentation/bigquery/v2/java/latest/com/google/api/services/bigquery/model/TableSchema.html) converters automatically at compile time with the following mapping logic:
 
@@ -11,11 +13,11 @@ The type safe BigQuery API in Scio represents rows as case classes and generates
 - Records are mapped to nested case classes
 - Timestamps are mapped to Joda Time [`Instant`](http://www.joda.org/joda-time/apidocs/org/joda/time/class-use/Instant.html)
 
-# Type annotation
+## Type annotations
 
 There are 4 annotations for type safe code generation.
 
-## BigQueryType.fromTable
+### BigQueryType.fromTable
 
 This expands a class with fields that map to a BigQuery table. Note that `class Row` has no body definition and is expanded by the annotation at compile time based on actual table schema.
 
@@ -24,7 +26,7 @@ This expands a class with fields that map to a BigQuery table. Note that `class 
 class Row
 ```
 
-## BigQueryType.fromQuery
+### BigQueryType.fromQuery
 
 This expands a class with output fields from a SELECT query. A dry run is executed at compile time to get output schema and does not incur additional cost.
 
@@ -44,7 +46,7 @@ class Row
 val newQuery = Row.query.format(args(0))
 ```
 
-## BigQueryType.fromSchema
+### BigQueryType.fromSchema
 
 This annotation gets schema from a string parameter and is useful in tests.
 
@@ -64,7 +66,7 @@ This annotation gets schema from a string parameter and is useful in tests.
 class Row
 ```
 
-## BigQueryType.toTable
+### BigQueryType.toTable
 
 This annotation works the other way around. Instead of generating class definition from a BigQuery schema, it generates BigQuery schema from a case class definition.
 
@@ -73,7 +75,7 @@ This annotation works the other way around. Instead of generating class definiti
 case class Result(user: String, url: String, time: Long)
 ```
 
-## Annotation parameters
+### Annotation parameters
 
 Note that due to the nature of Scala macros, only string literals and multi-line strings with optional `.stripMargin` are allowed as parameters to `BigQueryType.fromTable`, `BigQueryType.fromQuery` and `BigQueryType.fromSchema`.
 
@@ -98,7 +100,7 @@ And this is not:
 class Row
 ```
 
-## Companion objects
+### Companion objects
 
 Classes annotated with the type safe BigQuery API have a few more convenience methods.
 
@@ -108,7 +110,9 @@ Classes annotated with the type safe BigQuery API have a few more convenience me
 
 In addition, `BigQueryType.fromTable` and `BigQueryTable.fromQuery` generate `table: TableReference` and `query: String` respectively that refers to parameters in the original annotation.
 
-# Type safe BigQuery with Scio
+## Using type safe BigQuery
+
+### Type safe BigQuery with Scio
 
 To enable type safe BigQuery for `ScioContext`:
 
@@ -132,7 +136,7 @@ def main(cmdlineArgs: Array[String]): Unit = {
 }
 ```
 
-# Type safe BigQueryClient
+### Type safe BigQueryClient
 
 Annotated classes can be used with the `BigQueryClient` directly too.
 
