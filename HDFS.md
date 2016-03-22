@@ -37,7 +37,11 @@ When running a job on the Dataflow managed service, worker VM instances need acc
 
 ### java.io.IOException: No FileSystem for scheme: hdfs
 
-This is a common issue with fat jars built with [sbt-assembly](https://github.com/sbt/sbt-assembly) plugin. It's related to Hadoop filesystem registration services file - there are multiple jars that provide the same file with configuration, in your case most probably only one is picked (and it's not the one holding configuration for HDFS filesystem). The solution is to merge those files, so in your sbt merge configuration add strategy:
+This is a common issue with fat jars built with [sbt-assembly](https://github.com/sbt/sbt-assembly) plugin. It's related to Hadoop filesystem registration services file - there are multiple jars that provide the same file with configuration, in your case most probably only one is picked (and it's not the one holding configuration for HDFS filesystem).
+
+##### Possible solutions
+
+1st solution - if you are using [sbt-assembly](https://github.com/sbt/sbt-assembly) plugin - merge those service files, so in your sbt merge configuration add strategy:
 
 ```
 mergeStrategy in assembly <<= (mergeStrategy in assembly) { (old) => {
@@ -46,5 +50,7 @@ mergeStrategy in assembly <<= (mergeStrategy in assembly) { (old) => {
   }
 }
 ```
+
+2nd solution - give [sbt-pack](https://github.com/xerial/sbt-pack) a try, it creates a directory/tarball of all dependency jars without explicit merging/fatjars.
 
 More on this/related issues [here](http://stackoverflow.com/questions/17265002/hadoop-no-filesystem-for-scheme-file).
