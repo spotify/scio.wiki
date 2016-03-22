@@ -2,6 +2,31 @@
 
 To access HDFS from a Scio job, Hadoop configuration files (`core-site.xml`, `hdfs-site.xml`, etc.) must be present in `src/main/resources`.
 
+The following example handles local, GCS and HDFS in the same job code.
+
+```scala
+import com.spotify.scio.hdfs._
+
+val input = args("input")
+val output = args("output")
+
+val pipe = if (input.startsWith("hdfs://")) {
+  sc.hdfsTextFile(input)  // HDFS
+} else {
+  sc.textFile(input)  // local or GCS
+}
+
+val result = pipe
+  .map(/*...*/)
+  .reduce(/*...*/)
+
+if (output.startsWith("hdfs://")) {
+  result.saveAsHdfsTextFile(output)  // HDFS
+} else {
+  result.saveAsTextFile(output)  // local or GCS
+}
+```
+
 ### Running locally
 You local environment needs access to the name and data nodes in the Hadoop cluster when running a job locally.
 
