@@ -1,4 +1,4 @@
-[Algebird](https://github.com/twitter/algebird) is abstract algebra for Scala - it's still mostly used to count words - but in an abstract way. Scio supports Algebird. To get started read:
+Twitter's [Algebird](https://github.com/twitter/algebird) is abstract algebra for Scala - it's still mostly used to count words - but in an abstract way. Scio supports Algebird. To get started read:
 
  * [Algebird's wiki](https://github.com/twitter/algebird/wiki)
  * [Scio's tests](https://github.com/spotify/scio/blob/master/scio-examples/src/test/scala/com/spotify/scio/examples/extra/AlgebirdSpec.scala)
