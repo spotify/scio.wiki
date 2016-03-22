@@ -18,7 +18,7 @@ scio> val cms = words.waitForResult().value.next
 scio> cms.frequency("scio").estimate
 res5: Long = 23
 
-scio> // let's validate":
+scio> // let's validate:
 scio> import sys.process._
 scio> "grep -o scio README.md"  #| "wc -l"!
       23
