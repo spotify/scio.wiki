@@ -41,7 +41,7 @@ This is a common issue with fat jars built with [sbt-assembly](https://github.co
 
 ##### Possible solutions
 
-1st solution - if you are using [sbt-assembly](https://github.com/sbt/sbt-assembly) plugin - merge those service files, so in your sbt merge configuration add strategy:
+* 1st solution - if you are using [sbt-assembly](https://github.com/sbt/sbt-assembly) plugin - merge those service files, so in your sbt merge configuration add strategy:
 
 ```
 mergeStrategy in assembly <<= (mergeStrategy in assembly) { (old) => {
@@ -51,6 +51,6 @@ mergeStrategy in assembly <<= (mergeStrategy in assembly) { (old) => {
 }
 ```
 
-2nd solution - give [sbt-pack](https://github.com/xerial/sbt-pack) a try, it creates a directory/tarball of all dependency jars without explicit merging/fatjars.
+ * 2nd solution - give [sbt-pack](https://github.com/xerial/sbt-pack) a try, it creates a directory/tarball of all dependency jars without explicit merging/fatjars.
 
 More on this/related issues [here](http://stackoverflow.com/questions/17265002/hadoop-no-filesystem-for-scheme-file).
