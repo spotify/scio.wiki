@@ -1,8 +1,8 @@
-# Getting started
+## Getting started
 
 The Scio REPL is an extension of the Scala REPL, with added functionality that allows you to interactively experiment with Scio. Think of it as a playground to try out things.
 
-# Quick start
+## Quick start
 
 The easiest way to start with Scio REPL is to download the latest release jar and run it:
 
@@ -44,9 +44,9 @@ $ cd scio
 $ sbt "project scio-repl" assembly
 ```
 
-# Tutorial
+## Tutorial
 
-## Local pipeline
+### Local pipeline
 
 Let's start with simple local-mode word count example:
 
@@ -78,7 +78,7 @@ scio> wordCount.waitForResult().value.take(3).foreach(println)
 
 Each Scio context is associated with one and only one pipeline. The previous instance of `sc` was used for the local pipeline example and cannot be reused anymore. The first magic command, `:newScio` creates a new context as `sc`. The pipeline still performs computation locally, but reads data from Google Cloud Storage (it could also be BigQuery, Datastore, etc). This example may take a bit longer due to additional network overhead.
 
-## Dataflow service pipeline
+### Dataflow service pipeline
 
 To create a Scio context for Google Cloud Dataflow service, add Dataflow pipeline options when starting the REPL. The same options will also be used by `:newScio` when creating new context. For example:
 
@@ -113,7 +113,7 @@ In this case we are reading data from GCS and performing computation in GCE virt
 
 Use `:scioOpts` to view or update Dataflow options inside the REPL. New options will be applied the next time you create a context.
 
-## Ad-hoc local mode
+### Ad-hoc local mode
 
 You may start the REPL in distributed mode and run pipelines to aggregate from large datasets, and play around the results in local mode. You can create a local Scio context any time with `:newLocalScio <name>` and use it for local computations.
 
@@ -122,7 +122,7 @@ scio> :newLocalScio lsc
 Local Scio context available as 'lsc'
 ```
 
-## BigQuery example
+### BigQuery example
 
 In this example we will read some data from BigQuery and process it in Dataflow. We shall count number of tornadoes per month from a public sample dataset. Scio will do its best to find your configured Google Cloud project - but you can also specify it explicitly via `-Dbigquery.project` option.
 
@@ -156,7 +156,7 @@ scio> result.waitForResult().value.foreach(println)
 
 In this example we combine power of BigQuery and flexibility of Dataflow. We first query BigQuery table, perform a couple of transformations and take (`take(3)`) some data back locally (`materialize`) to view the results.
 
-# BigQuery project id
+### BigQuery project id
 
 Scio REPL will do its best to find your configured Google Cloud project, without the need to explicitly specifying `bigquery.project` property. It will search for project-id in this specific order:
 
@@ -169,9 +169,9 @@ Scio REPL will do its best to find your configured Google Cloud project, without
 
 This means that you can always set `bigquery.project` and it will take precedence over other configurations. Read more about gcloud configuration [here](https://cloud.google.com/sdk/gcloud/reference/config/).
 
-# Tips
+## Tips
 
-## Multi-line code
+### Multi-line code
 
 While in the REPL, use `:paste` magic command to paste or write multi-line code
 
@@ -191,7 +191,7 @@ scio> evenNumbers.saveAsTextFile("/tmp/even")
 scio> sc.close()
 ```
 
-## Running jobs asynchronously
+### Running jobs asynchronously
 
 When using REPL and Dataflow service consider using the non-blocking [`DataflowPipelineRunner`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/runners/DataflowPipelineRunner) for a more interactive experience. To start:
 
@@ -228,7 +228,7 @@ res1: com.google.cloud.dataflow.sdk.PipelineResult.State = RUNNING
 
 Note that now `sc.close()` doesn't block and wait until job completes and gives back control of the REPL right away. Use [`ScioResult`](http://spotify.github.io/scio/#com.spotify.scio.ScioResult) and `Future[Tap[T]]`s to check for progress, results and orchestrate jobs.
 
-## Multiple Scio contexts
+### Multiple Scio contexts
 
 You can use multiple Scio context objects to work with several pipelines at the same time, simply
 use magic `:newScio <context name>`, for example:
@@ -244,7 +244,7 @@ Scio context available as 'lc'
 
 You can use those in combination with `DataflowPipelineRunner` to run multiple pipelines in the same session or wire them with for comprehension over futures.
 
-## BigQuery client
+### BigQuery client
 
 Whenever possible leverage BigQuery! [`@BigQueryType`](http://spotify.github.io/scio/#com.spotify.scio.bigquery.types.BigQueryType) annotations enable type safe and civilized
  integration with BigQuery inside Scio. Here is example of using the annotations and BigQuery client to read and write typed data directly without Scio context.
