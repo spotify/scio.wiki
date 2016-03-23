@@ -33,6 +33,36 @@ You local environment needs access to the name and data nodes in the Hadoop clus
 ### Running on Dataflow service
 When running a job on the Dataflow managed service, worker VM instances need access to the Hadoop cluster. Set `--network` to one that has proper setup, e.g. VPN to your on-premise cluster or another cloud provider.
 
+### Use HDFS from Scio REPL
+
+By default Scio REPL doesn't ship with support for HDFS (more specifically it doesn't include `scio-hdfs` artifacts). To build Scio REPL with HDFS support - in `build.sbt` add `scioHdfs` as dependancy for `scioRepl`, like this:
+
+```
+lazy val scioRepl: Project = Project(
+  "scio-repl",
+  file("scio-repl"),
+ ...
+).dependsOn(
+  scioCore,
+  scioHdfs
+)
+```
+
+and add your `core-site.xml` and `hdfs-site.xml` in `scio-repl/src/main/resources` - so that it looks like this:
+
+```
+$ pwd
+~/projects/scio
+$ ls scio-repl/src/main/resources
+core-site.xml hdfs-site.xml
+```
+
+and assembly now Scio REPL jar:
+
+```
+$ sbt 'project scio-repl' assembly
+```
+
 ## Common issues
 
 ### java.io.IOException: No FileSystem for scheme: hdfs
