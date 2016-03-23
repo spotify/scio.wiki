@@ -48,7 +48,7 @@ lazy val scioRepl: Project = Project(
 )
 ```
 
-and add your `core-site.xml` and `hdfs-site.xml` in `scio-repl/src/main/resources` - so that it looks like this:
+next, add your `core-site.xml` and `hdfs-site.xml` in `scio-repl/src/main/resources` - so that it looks like this:
 
 ```
 $ pwd
@@ -57,7 +57,7 @@ $ ls scio-repl/src/main/resources
 core-site.xml hdfs-site.xml
 ```
 
-and assembly now Scio REPL jar:
+and finally assembly new Scio REPL jar:
 
 ```
 $ sbt 'project scio-repl' assembly
