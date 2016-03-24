@@ -58,7 +58,7 @@ This is a common issue with fat jars built with [sbt-assembly](https://github.co
 
 ##### Possible solutions
 
-* 1st solution - if you are using [sbt-assembly](https://github.com/sbt/sbt-assembly) plugin - merge those service files, so in your sbt merge configuration add strategy:
+* 1st solution - if you are using [sbt-assembly](https://github.com/sbt/sbt-assembly) plugin - merge those service files, so in your sbt merge configuration add strategy to filter distinct lines, like this:
 
 ```
 mergeStrategy in assembly <<= (mergeStrategy in assembly) { (old) => {
