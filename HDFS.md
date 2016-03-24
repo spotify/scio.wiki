@@ -35,20 +35,7 @@ When running a job on the Dataflow managed service, worker VM instances need acc
 
 ### Use HDFS from Scio REPL
 
-By default Scio REPL doesn't ship with support for HDFS (more specifically it doesn't include `scio-hdfs` artifacts). To build Scio REPL with HDFS support - in `build.sbt` add `scioHdfs` as dependancy for `scioRepl`, like this:
-
-```
-lazy val scioRepl: Project = Project(
-  "scio-repl",
-  file("scio-repl"),
- ...
-).dependsOn(
-  scioCore,
-  scioHdfs
-)
-```
-
-next, add your `core-site.xml` and `hdfs-site.xml` in `scio-repl/src/main/resources` - so that it looks like this:
+Add your `core-site.xml` and `hdfs-site.xml` in `scio-repl/src/main/resources` - so that it looks like this:
 
 ```
 $ pwd
@@ -57,7 +44,7 @@ $ ls scio-repl/src/main/resources
 core-site.xml hdfs-site.xml
 ```
 
-and finally assembly new Scio REPL jar:
+and reassembly new Scio REPL jar:
 
 ```
 $ sbt 'project scio-repl' assembly
