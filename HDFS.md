@@ -62,7 +62,7 @@ This is a common issue with fat jars built with [sbt-assembly](https://github.co
 
 ```
 mergeStrategy in assembly <<= (mergeStrategy in assembly) { (old) => {
-    case PathList("META-INF", "services", "org.apache.hadoop.fs.FileSystem") => MergeStrategy.concat
+    case PathList("META-INF", "services", "org.apache.hadoop.fs.FileSystem") => MergeStrategy.filterDistinctLines
     case s => old(s)
   }
 }
