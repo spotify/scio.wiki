@@ -271,3 +271,21 @@ scio> tornadoes.next.month
 res0: Option[Long] = Some(5)
 scio> bq.writeTypedRows("project-id:dataset-id.table-id", tornadoes.take(100).toList)
 ```
+
+### Out of memory exception
+
+In case of OOM exceptions, like for example:
+
+```
+scio> res1.waitForResult().value.next
+Exception in thread "main"
+Exception: java.lang.OutOfMemoryError thrown from the UncaughtExceptionHandler in thread "main"
+```
+
+simply increase the size of the heap - be reasonable about the amount of data and heap size though.
+
+Example of REPL startup with 2GiB of heap size:
+
+```
+$ java -Xmx2g -jar scio-repl/target/scala-2.11/scio-repl-0.1.4-SNAPSHOT.jar
+```
