@@ -288,4 +288,22 @@ Example of REPL startup with 2GiB of heap size:
 
 ```
 $ java -Xmx2g -jar scio-repl/target/scala-2.11/scio-repl-0.1.4-SNAPSHOT.jar
+Welcome to
+                 _____
+    ________________(_)_____
+    __  ___/  ___/_  /_  __ \
+    _(__  )/ /__ _  / / /_/ /
+    /____/ \___/ /_/  \____/   version 0.1.4-SNAPSHOT
+
+Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.7.0_71)
+
+Type in expressions to have them evaluated.
+Type :help for more information.
+
+Using 'foobar' as your BigQuery project.
+BigQuery client available as 'bq'
+Scio context available as 'sc'
+
+scio> Runtime.getRuntime().maxMemory();
+res1: Long = 1908932608
 ```
