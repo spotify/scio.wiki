@@ -7,8 +7,8 @@
 ## Documentation
 
 * [Gettings started](https://github.com/spotify/scio/wiki)
-* [[Scio, Scalding and Spark]]
 * [[Scio REPL]]
+* [[Scio, Scalding and Spark]]
 * IO
   * [[Type Safe BigQuery]]
   * [[HDFS]]
