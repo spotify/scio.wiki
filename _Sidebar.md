@@ -13,5 +13,7 @@
 * IO
   * [[HDFS]]
   * [[BigTable]]
+* Extras:
+  * [[Algebird]]
 * Development
   * [[Style Guide]]
