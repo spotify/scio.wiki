@@ -6,4 +6,8 @@
 
 ## Documentation
 
-* [[Home]]
+* [Gettings started](https://github.com/spotify/scio/wiki)
+*
+* [[Type Safe BigQuery]]
+* [Extra]
+* [Development]
