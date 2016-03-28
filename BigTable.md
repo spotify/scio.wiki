@@ -6,7 +6,7 @@ This depends on APIs from `scio-bigtable` and imports from `com.spotify.scio.big
 
 Look at example [here](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/BigtableV1Example.scala)
 
-### BigTabel example v2
+### BigTabel example v2 (Recommended)
 
 This depends on native APIs in `scio-core` and `BigtableIO` form Dataflow Java SDK 1.5.0+. Make sure not to depend on `scio-bigtable`, otherwise expect dependancy hell.
 
