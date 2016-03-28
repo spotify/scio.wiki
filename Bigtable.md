@@ -14,7 +14,7 @@ Check out example [here](https://github.com/spotify/scio/blob/master/scio-exampl
 
 ### Bigtable in REPL:
 
-Let's try to read some data from GCS, count words and put results in Bigtable. Make sure to edit your `alpn-boot` jar location. This example is using native Bigtable API available in Dataflow SDK. Example:
+Let's read some data from GCS, count words and put results in Bigtable. Make sure to edit your `alpn-boot` jar location. This example is using native Bigtable API available in Dataflow SDK. Example:
 
 ```
 java -XX:+UseConcMarkSweepGC -Xms1024m -Xmx2048m -Xbootclasspath/p:/tmp/hbase-1.1.2/lib/bigtable/alpn-boot-8.1.4.v20150727.jar -jar scio-repl-0.1.4.jar
