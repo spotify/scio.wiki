@@ -17,7 +17,7 @@ Check out example [here](https://github.com/spotify/scio/blob/master/scio-exampl
 Let's try to read some data from GCS, count some words and put result in BigTable. Make sure to edit your `alpn-boot` jar location. Example:
 
 ```
-java -XX:+UseConcMarkSweepGC -Xms1024m -Xmx2048m -Xbootclasspath/p:/Users/rav/dev/hbase-1.1.2/lib/bigtable/alpn-boot-8.1.4.v20150727.jar -jar scio-repl/target/scala-2.11/scio-repl-0.1.4-SNAPSHOT.jar
+java -XX:+UseConcMarkSweepGC -Xms1024m -Xmx2048m -Xbootclasspath/p:/tmp/hbase-1.1.2/lib/bigtable/alpn-boot-8.1.4.v20150727.jar -jar scio-repl/target/scala-2.11/scio-repl-0.1.4-SNAPSHOT.jar
 Welcome to
                  _____
     ________________(_)_____
