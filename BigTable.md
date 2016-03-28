@@ -58,6 +58,7 @@ val cells = wc.map({case (word, count) => {
       setFamilyNameBytes(ByteString.copyFromUtf8("count")).
       setColumnQualifier(ByteString.copyFromUtf8("long")).
       setValue(ByteString.copyFromUtf8(count.toString))).
+      setTimestampMicros(-1).
     build())
 )}})
 
