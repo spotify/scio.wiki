@@ -18,6 +18,8 @@ Scio is a Scala API for [Google Cloud Dataflow](https://github.com/GoogleCloudPl
 - Further readings
   - [The world beyond batch: Streaming 101](https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-101)
   - [The world beyond batch: Streaming 102](https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-102)
+  - [Dataflow/Beam & Spark: A Programming Model Comparison](https://cloud.google.com/dataflow/blog/dataflow-beam-and-spark-comparison)
+  = [VLDB paper](http://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf) on the Dataflow Model
   - [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-code) - code snippets for solving common big data problems in various platforms. Inspired by [Rosetta Code](http://rosettacode.org/).
 
 ## Getting Started
