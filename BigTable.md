@@ -46,7 +46,7 @@ val btOpts = new BigtableOptions.Builder().
   setZoneId(<zone-id>).build()
 
 // Read data from GCS and count words:
-val wc = sc.textFile("gs://dataflow-samples/shakespeare/*").
+val wc = sc.textFile("gs://dataflow-samples/shakespeare/hamlet.txt").
   flatMap(_.split("[^a-zA-Z]+")).
   filter(_.nonEmpty).
   countByValue
@@ -57,8 +57,8 @@ val cells = wc.map({case (word, count) => {
     setSetCell(SetCell.newBuilder().
       setFamilyNameBytes(ByteString.copyFromUtf8("count")).
       setColumnQualifier(ByteString.copyFromUtf8("long")).
-      setValue(ByteString.copyFromUtf8(count.toString))).
-      setTimestampMicros(-1).
+      setValue(ByteString.copyFromUtf8(count.toString)).
+      setTimestampMicros(-1)).
     build())
 )}})
 
