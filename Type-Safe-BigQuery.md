@@ -93,11 +93,15 @@ class Row1
 class Row2
 ```
 
-And this is not:
+And these are not:
 
 ```scala
 @BigQueryType.fromQuery("SELECT " + args(1) + " FROM [" + args(2) + "]")
-class Row
+class Row1
+
+val sql = "SELECT " + args(1) + " FROM [" + args(2) + "]"
+@BigQueryType.fromQuery(sql)
+class Row2
 ```
 
 ### Companion objects
