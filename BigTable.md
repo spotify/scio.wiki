@@ -1,4 +1,4 @@
-Please follow instruction from official Google's [doc](https://cloud.google.com/bigtable/docs/creating-cluster). Make sure you have hbase client setup with proper version of `alpn-boot`.
+First, please finish official Google's [doc](https://cloud.google.com/bigtable/docs/creating-cluster). Make sure you have hbase client setup with proper version of `alpn-boot`.
 
 ### BigTabel example v1
 
@@ -8,13 +8,13 @@ Look at example [here](https://github.com/spotify/scio/blob/master/scio-examples
 
 ### BigTabel example v2 (Recommended)
 
-This depends on native APIs in `scio-core` and `BigtableIO` form Dataflow Java SDK 1.5.0+. Make sure not to depend on `scio-bigtable`, otherwise expect dependancy hell.
+This depends on native APIs in `scio-core` and `BigtableIO` from Dataflow Java SDK 1.5.0+. Make sure not to depend on `scio-bigtable` - otherwise, expect dependancy hell.
 
 Check out example [here](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/BigtableV2Example.scala)
 
 ### BigTable in REPL:
 
-Let's try to read some data from GCS, count some words and put result in BigTable. Make sure to edit your `alpn-boot` jar location. This example is using native BigTable API available in Dataflow SDK. Example:
+Let's try to read some data from GCS, count words and put results in BigTable. Make sure to edit your `alpn-boot` jar location. This example is using native BigTable API available in Dataflow SDK. Example:
 
 ```
 java -XX:+UseConcMarkSweepGC -Xms1024m -Xmx2048m -Xbootclasspath/p:/tmp/hbase-1.1.2/lib/bigtable/alpn-boot-8.1.4.v20150727.jar -jar scio-repl-0.1.4.jar
