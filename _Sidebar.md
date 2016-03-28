@@ -12,7 +12,7 @@
 * [[Scio REPL]]
 * IO
   * [[HDFS]]
-  * [[BigTable]]
+  * [[Bigtable]]
 * Extras:
   * [[Algebird]]
 * Development
