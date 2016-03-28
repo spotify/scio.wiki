@@ -67,7 +67,7 @@ In the next example we will spice things up a bit and read data from GCS:
 
 ```
 scio> :newScio
-scio> val shakespeare = sc.textFile("gs://dataflow-samples/shakespeare/*")
+scio> val shakespeare = sc.textFile("gs://dataflow-samples/shakespeare/hamlet.txt")
 scio> val wordCount = shakespeare.flatMap(_.split("[^a-zA-Z']+").filter(_.nonEmpty)).countByValue.map(_.toString).saveAsTextFile("/tmp/gcs-wordcount")
 scio> sc.close()
 scio> wordCount.waitForResult().value.take(3).foreach(println)
