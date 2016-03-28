@@ -111,7 +111,48 @@ Classes annotated with the type safe BigQuery API have a few more convenience me
 - `schema: TableSchema` - BigQuery schema
 - `fromTableRow: (TableRow => T)` - `TableRow` to case class converter
 - `toTableRow: (T => TableRow)` - case class to `TableRow` converter
+- `toPrettyString(indent: Int = 0)` - pretty string representation of the schema
 
+```
+scio> @BigQueryType.fromTable("publicdata:samples.gsod")
+     | class Row
+defined class Row
+defined object Row
+
+scio> println(Row.toPrettyString(2))
+(
+  station_number: Int,
+  wban_number: Int,
+  year: Int,
+  month: Int,
+  day: Int,
+  mean_temp: Double,
+  num_mean_temp_samples: Int,
+  mean_dew_point: Double,
+  num_mean_dew_point_samples: Int,
+  mean_sealevel_pressure: Double,
+  num_mean_sealevel_pressure_samples: Int,
+  mean_station_pressure: Double,
+  num_mean_station_pressure_samples: Int,
+  mean_visibility: Double,
+  num_mean_visibility_samples: Int,
+  mean_wind_speed: Double,
+  num_mean_wind_speed_samples: Int,
+  max_sustained_wind_speed: Double,
+  max_gust_wind_speed: Double,
+  max_temperature: Double,
+  max_temperature_explicit: Boolean,
+  min_temperature: Double,
+  min_temperature_explicit: Boolean,
+  total_precipitation: Double,
+  snow_depth: Double,
+  fog: Boolean,
+  rain: Boolean,
+  snow: Boolean,
+  hail: Boolean,
+  thunder: Boolean,
+  tornado: Boolean)
+```
 In addition, `BigQueryType.fromTable` and `BigQueryTable.fromQuery` generate `table: TableReference` and `query: String` respectively that refers to parameters in the original annotation.
 
 ## Using type safe BigQuery
