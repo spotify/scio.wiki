@@ -5,11 +5,16 @@ Scio is a Scala API for [Google Cloud Dataflow](https://github.com/GoogleCloudPl
 
 ## Documentation
 - [ScalaDocs](http://spotify.github.com/scio) - current API documentation
-- [Scio REPL](https://github.com/spotify/scio/wiki/Scio-REPL) - tutorial for the interactive Scio REPL
-- [Scio, Spark and Scalding](https://github.com/spotify/scio/wiki/Scio,-Scalding-and-Spark) - comparison of these frameworks
-- [Type safe BigQuery](https://github.com/spotify/scio/wiki/Type-Safe-BigQuery) - tutorial for the type safe BigQuery API
-- [HDFS](https://github.com/spotify/scio/wiki/HDFS) - using Scio with HDFS files
-- [Bigtable](https://github.com/spotify/scio/wiki/Bigtable) - using Scio with Bigtable
+- [[Scio REPL]] - tutorial for the interactive Scio REPL
+- [[Scio, Spark and Scalding]] - comparison of these frameworks
+- IO
+  - [[Type safe BigQuery]] - tutorial for the type safe BigQuery API
+  - [[HDFS]] - using Scio with HDFS files
+  - [[Bigtable]] - using Scio with Bigtable
+- Extras:
+  - [[Algebird]]
+- Development
+  - [[Style Guide]]
 - [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-code) - code snippets for solving common big data problems in various platforms. Inspired by [Rosetta Code](http://rosettacode.org/).
 
 ## Getting Started
