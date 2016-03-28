@@ -3,7 +3,7 @@ Twitter's [Algebird](https://github.com/twitter/algebird) is abstract algebra fo
  * [Algebird's wiki](https://github.com/twitter/algebird/wiki)
  * [Scio's tests](https://github.com/spotify/scio/blob/master/scio-examples/src/test/scala/com/spotify/scio/examples/extra/AlgebirdSpec.scala)
 
-Example in scio REPL:
+Algebird in REPL:
 
 ```
 scio> import com.twitter.algebird._
