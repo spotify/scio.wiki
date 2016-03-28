@@ -6,4 +6,4 @@
 
 ## Documentation
 
-* [[Gettings started]]
+* [[Home]]
