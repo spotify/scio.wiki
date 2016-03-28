@@ -1,1 +1,69 @@
-ToDo
+Please follow instruction from official Google's [doc](https://cloud.google.com/bigtable/docs/creating-cluster). Make sure you have hbase client setup with proper version of `alpn-boot`.
+
+### BigTabel example v1
+
+This depends on APIs from `scio-bigtable` and imports from `com.spotify.scio.bigtable._`. It also depends on an early release of `com.google.cloud.bigtable:bigtable-hbase-dataflow` and may change in the future.
+
+Look at example [here](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/BigtableV1Example.scala)
+
+### BigTabel example v2
+
+This depends on native APIs in `scio-core` and `BigtableIO` form Dataflow Java SDK 1.5.0+. Make sure not to depend on `scio-bigtable`, otherwise expect dependancy hell.
+
+Check out example [here](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/BigtableV2Example.scala)
+
+### BigTable in REPL:
+
+Let's try to read some data from GCS, count some words and put result in BigTable. Make sure to edit your `alpn-boot` jar location. Example:
+
+```
+java -XX:+UseConcMarkSweepGC -Xms1024m -Xmx2048m -Xbootclasspath/p:/Users/rav/dev/hbase-1.1.2/lib/bigtable/alpn-boot-8.1.4.v20150727.jar -jar scio-repl/target/scala-2.11/scio-repl-0.1.4-SNAPSHOT.jar
+Welcome to
+                 _____
+    ________________(_)_____
+    __  ___/  ___/_  /_  __ \
+    _(__  )/ /__ _  / / /_/ /
+    /____/ \___/ /_/  \____/   version 0.1.4-SNAPSHOT
+
+Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_51)
+
+Type in expressions to have them evaluated.
+Type :help for more information.
+
+Using 'foobar' as your BigQuery project.
+BigQuery client available as 'bq'
+Scio context available as 'sc'
+
+import com.google.bigtable.v1._
+import com.google.cloud.bigtable.config.BigtableOptions
+import com.google.bigtable.v1.Mutation.SetCell
+import com.google.protobuf.ByteString
+
+// BigTable spec:
+val btOpts = new BigtableOptions.Builder().
+  setProjectId(<project-id>).
+  setClusterId(<bigtable-cluster-id>).
+  setZoneId(<zone-id>).build()
+
+// Read data from GCS and count words:
+val wc = sc.textFile("gs://dataflow-samples/shakespeare/*").
+  flatMap(_.split("[^a-zA-Z]+")).
+  filter(_.nonEmpty).
+  countByValue
+
+// Adopt data to BigTable cells:
+val cells = wc.map({case (word, count) => {
+  (ByteString.copyFrom(word.getBytes), Iterable(Mutation.newBuilder().
+    setSetCell(SetCell.newBuilder().
+      setFamilyNameBytes(ByteString.copyFromUtf8("count")).
+      setColumnQualifier(ByteString.copyFromUtf8("long")).
+      setValue(ByteString.copyFromUtf8(count.toString))).
+    build())
+)}})
+
+// Save to BigTable table:
+cells.saveAsBigtable(<table-name>, btOpts)
+
+// Trigger pipeline:
+sc.close()
+```
