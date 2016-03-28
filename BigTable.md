@@ -14,16 +14,16 @@ Check out example [here](https://github.com/spotify/scio/blob/master/scio-exampl
 
 ### BigTable in REPL:
 
-Let's try to read some data from GCS, count some words and put result in BigTable. Make sure to edit your `alpn-boot` jar location. Example:
+Let's try to read some data from GCS, count some words and put result in BigTable. Make sure to edit your `alpn-boot` jar location. This example is using native BigTable API available in Dataflow SDK. Example:
 
 ```
-java -XX:+UseConcMarkSweepGC -Xms1024m -Xmx2048m -Xbootclasspath/p:/tmp/hbase-1.1.2/lib/bigtable/alpn-boot-8.1.4.v20150727.jar -jar scio-repl/target/scala-2.11/scio-repl-0.1.4-SNAPSHOT.jar
+java -XX:+UseConcMarkSweepGC -Xms1024m -Xmx2048m -Xbootclasspath/p:/tmp/hbase-1.1.2/lib/bigtable/alpn-boot-8.1.4.v20150727.jar -jar scio-repl-0.1.4.jar
 Welcome to
                  _____
     ________________(_)_____
     __  ___/  ___/_  /_  __ \
     _(__  )/ /__ _  / / /_/ /
-    /____/ \___/ /_/  \____/   version 0.1.4-SNAPSHOT
+    /____/ \___/ /_/  \____/   version 0.1.4
 
 Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_51)
 
