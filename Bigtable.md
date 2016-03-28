@@ -1,20 +1,20 @@
 First, please finish official Google's [doc](https://cloud.google.com/bigtable/docs/creating-cluster). Make sure you have hbase client setup with proper version of `alpn-boot`.
 
-### BigTabel example v1
+### Bigtabel example v1
 
 This depends on APIs from `scio-bigtable` and imports from `com.spotify.scio.bigtable._`. It also depends on an early release of `com.google.cloud.bigtable:bigtable-hbase-dataflow` and may change in the future.
 
 Look at example [here](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/BigtableV1Example.scala)
 
-### BigTabel example v2 (Recommended)
+### Bigtabel example v2 (Recommended)
 
 This depends on native APIs in `scio-core` and `BigtableIO` from Dataflow Java SDK 1.5.0+. Make sure not to depend on `scio-bigtable` - otherwise, expect dependancy hell.
 
 Check out example [here](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/BigtableV2Example.scala)
 
-### BigTable in REPL:
+### Bigtable in REPL:
 
-Let's try to read some data from GCS, count words and put results in BigTable. Make sure to edit your `alpn-boot` jar location. This example is using native BigTable API available in Dataflow SDK. Example:
+Let's try to read some data from GCS, count words and put results in Bigtable. Make sure to edit your `alpn-boot` jar location. This example is using native Bigtable API available in Dataflow SDK. Example:
 
 ```
 java -XX:+UseConcMarkSweepGC -Xms1024m -Xmx2048m -Xbootclasspath/p:/tmp/hbase-1.1.2/lib/bigtable/alpn-boot-8.1.4.v20150727.jar -jar scio-repl-0.1.4.jar
@@ -39,7 +39,7 @@ import com.google.cloud.bigtable.config.BigtableOptions
 import com.google.bigtable.v1.Mutation.SetCell
 import com.google.protobuf.ByteString
 
-// BigTable spec:
+// Bigtable spec:
 val btOpts = new BigtableOptions.Builder().
   setProjectId(<project-id>).
   setClusterId(<bigtable-cluster-id>).
@@ -51,7 +51,7 @@ val wc = sc.textFile("gs://dataflow-samples/shakespeare/hamlet.txt").
   filter(_.nonEmpty).
   countByValue
 
-// Adopt data to BigTable cells:
+// Adopt data to Bigtable cells:
 val cells = wc.map({case (word, count) => {
   (ByteString.copyFrom(word.getBytes), Iterable(Mutation.newBuilder().
     setSetCell(SetCell.newBuilder().
@@ -62,7 +62,7 @@ val cells = wc.map({case (word, count) => {
     build())
 )}})
 
-// Save to BigTable table:
+// Save to Bigtable table:
 cells.saveAsBigtable(<table-name>, btOpts)
 
 // Trigger pipeline:
