@@ -11,6 +11,7 @@
 * [[Type Safe BigQuery]]
 * [[Scio REPL]]
 * IO
-  * [HDFS]
-  * [BigTable]
-* [Development]
+  * [[HDFS]]
+  * [[BigTable]]
+* Development
+  * [[Style Guide]]
