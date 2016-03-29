@@ -71,7 +71,7 @@ class Row
 This annotation works the other way around. Instead of generating class definition from a BigQuery schema, it generates BigQuery schema from a case class definition.
 
 ```scala
-@BigQueryType.toTable()
+@BigQueryType.toTable
 case class Result(user: String, url: String, time: Long)
 ```
 
@@ -167,7 +167,7 @@ import com.spotify.scio.experimental._
 @BigQueryType.fromQuery("SELECT tornado, month FROM [publicdata:samples.gsod]")
 class Row
 
-@BigQueryType.toTable()
+@BigQueryType.toTable
 case class Result(month: Long, tornado_count: Long)
 
 def main(cmdlineArgs: Array[String]): Unit = {
