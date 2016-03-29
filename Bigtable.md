@@ -1,12 +1,12 @@
 First, please read Google's official [doc](https://cloud.google.com/bigtable/docs/creating-cluster). Make sure you have hbase client setup (if you plan to use hbase adapter aka v1) and proper version of `alpn-boot`.
 
-### Bigtabel example v1
+### Bigtable example v1
 
 This depends on APIs from `scio-bigtable` and imports from `com.spotify.scio.bigtable._`. It also depends on an early release of `com.google.cloud.bigtable:bigtable-hbase-dataflow` and may change in the future.
 
 Look at example [here](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/BigtableV1Example.scala).
 
-### Bigtabel example v2 (Recommended)
+### Bigtable example v2 (Recommended)
 
 This depends on native APIs in `scio-core` and `BigtableIO` from Dataflow Java SDK 1.5.0+. Do not depend on `scio-bigtable` or you might end up in dependancy hell.
 
