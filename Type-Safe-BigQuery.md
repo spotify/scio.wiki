@@ -174,7 +174,7 @@ def main(cmdlineArgs: Array[String]): Unit = {
   val (sc, args) = ContextAndArgs(cmdlineArgs)
   sc.typedBigQuery[Row]()  // query string from Row.query
     .flatMap(r => if (r.tornado.getOrElse(false)) Seq(r.month) else Nil)
-    .countByValue()
+    .countByValue
     .map(kv => Result(kv._1, kv._2))
     .saveAsTypedBigQuery(args("output"))  // schema from Row.schema
   sc.close()
