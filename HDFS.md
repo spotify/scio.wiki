@@ -38,7 +38,7 @@ When running a job on the Dataflow managed service, worker VM instances need acc
 
 ### Use HDFS from Scio REPL
 
-1. Assuming that you have your configuration files in `hadoop-conf.jar`, for example:
+Assuming that you have your configuration files in `hadoop-conf.jar`, for example:
 ```
 $ jar -tf hadoop-conf.jar
 META-INF/
@@ -46,13 +46,13 @@ META-INF/MANIFEST.MF
 core-site.xml
 hdfs-site.xml
 ```
-2. Assembly HDFS submodule:
+Assembly HDFS submodule:
 ```
 $ sbt 'project scio-hdfs' assembly
 ```
-3. Start Scio REPL:
+Start Scio REPL:
 ```
-java -cp scio-repl/target/scala-2.11/scio-repl-0.1.4-SNAPSHOT.jar:scio-hdfs/target/scala-2.11/scio-hdfs-assembly-0.1.4-SNAPSHOT.jar:hadoop-conf.jar com.spotify.scio.repl.ScioShell
+$ java -cp scio-repl/target/scala-2.11/scio-repl-0.1.4-SNAPSHOT.jar:scio-hdfs/target/scala-2.11/scio-hdfs-assembly-0.1.4-SNAPSHOT.jar:hadoop-conf.jar com.spotify.scio.repl.ScioShell
 ```
 
 ## Common issues
