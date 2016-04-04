@@ -47,13 +47,10 @@ core-site.xml
 hdfs-site.xml
 ```
 2. Assembly HDFS submodule:
-
 ```
 $ sbt 'project scio-hdfs' assembly
 ```
-
 3. Start Scio REPL:
-
 ```
 java -cp scio-repl/target/scala-2.11/scio-repl-0.1.4-SNAPSHOT.jar:scio-hdfs/target/scala-2.11/scio-hdfs-assembly-0.1.4-SNAPSHOT.jar:hadoop-conf.jar com.spotify.scio.repl.ScioShell
 ```
