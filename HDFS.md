@@ -39,7 +39,6 @@ When running a job on the Dataflow managed service, worker VM instances need acc
 ### Use HDFS from Scio REPL
 
 1. Assuming that you have your configuration files in `hadoop-conf.jar`, for example:
-
 ```
 $ jar -tf hadoop-conf.jar
 META-INF/
@@ -47,7 +46,6 @@ META-INF/MANIFEST.MF
 core-site.xml
 hdfs-site.xml
 ```
-
 2. Assembly HDFS submodule:
 
 ```
