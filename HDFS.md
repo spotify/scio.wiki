@@ -1,6 +1,9 @@
 ## Settings
 
-To access HDFS from a Scio job, Hadoop configuration files (`core-site.xml`, `hdfs-site.xml`, etc.) must be present in `src/main/resources`.
+To access HDFS from a Scio job, Hadoop configuration files (`core-site.xml`, `hdfs-site.xml`, etc.) must be available in classpath of both runner's client and workers. There is multiple ways to achieve it:
+
+ * place your configuration files in java startup classpath via `java -cp <classpath>`
+ * place your configuration files in `src/main/resources`
 
 The following example handles local, GCS and HDFS in the same job code.
 
@@ -31,23 +34,30 @@ if (output.startsWith("hdfs://")) {
 You local environment needs access to the name and data nodes in the Hadoop cluster when running a job locally.
 
 ### Running on Dataflow service
-When running a job on the Dataflow managed service, worker VM instances need access to the Hadoop cluster. Set `--network` to one that has proper setup, e.g. VPN to your on-premise cluster or another cloud provider.
+When running a job on the Dataflow managed service, worker VM instances need access to the Hadoop cluster. Set `--network`/`--subnetwork` to one that has proper setup, e.g. VPN to your on-premise cluster or another cloud provider.
 
 ### Use HDFS from Scio REPL
 
-Add your `core-site.xml` and `hdfs-site.xml` in `scio-repl/src/main/resources` - so that it looks like this:
+1. Assuming that you have your configuration files in `hadoop-conf.jar`, for example:
 
 ```
-$ pwd
-~/projects/scio
-$ ls scio-repl/src/main/resources
-core-site.xml hdfs-site.xml
+$ jar -tf hadoop-conf.jar
+META-INF/
+META-INF/MANIFEST.MF
+core-site.xml
+hdfs-site.xml
 ```
 
-and reassembly new Scio REPL jar:
+2. Assembly HDFS submodule:
 
 ```
-$ sbt 'project scio-repl' assembly
+$ sbt 'project scio-hdfs' assembly
+```
+
+3. Start Scio REPL:
+
+```
+java -cp scio-repl/target/scala-2.11/scio-repl-0.1.4-SNAPSHOT.jar:scio-hdfs/target/scala-2.11/scio-hdfs-assembly-0.1.4-SNAPSHOT.jar:hadoop-conf.jar com.spotify.scio.repl.ScioShell
 ```
 
 ## Common issues
