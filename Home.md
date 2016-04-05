@@ -23,7 +23,8 @@ Scio is a Scala API for [Google Cloud Dataflow](https://github.com/GoogleCloudPl
   - [VLDB paper](http://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf) on the Dataflow Model
   - [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-code) - code snippets for solving common big data problems in various platforms. Inspired by [Rosetta Code](http://rosettacode.org/).
 - Presentations
-  - [From stream to recommendation with Cloud Pub/Sub and Cloud Dataflow](https://www.youtube.com/watch?v=xT6tQAIywFQ) GCP NEXT 16 Talk
+  - [From stream to recommendation with Cloud Pub/Sub and Cloud Dataflow](https://www.youtube.com/watch?v=xT6tQAIywFQ) - GCP NEXT 16 Talk
+  - [Apache Beam Presentation Materials](http://beam.incubator.apache.org/presentation-materials/)
 
 ## Getting Started
 
