@@ -14,6 +14,4 @@ Algebird is Twitter's abstract algebra library for parallel aggregation and appr
 - `aggregate` and `sum` on `SCollection[T]` ([ScalaDoc](http://spotify.github.io/scio/#com.spotify.scio.values.SCollection))
 - `aggregateByKey` and `sumByKey` on `SCollection[(K, V)]` ([ScalaDoc](http://spotify.github.io/scio/#com.spotify.scio.values.PairSCollectionFunctions))
 
-See [AlgebirdSpec.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/test/scala/com/spotify/scio/examples/extra/AlgebirdSpec.scala) for more details.
-
-Also see Algebird [wiki](https://github.com/twitter/algebird/wiki) and this [wiki page](https://github.com/spotify/scio/wiki/Algebird).
+See [AlgebirdSpec.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/test/scala/com/spotify/scio/examples/extra/AlgebirdSpec.scala) for more details. Also see Algebird [wiki](https://github.com/twitter/algebird/wiki) and this [wiki page](https://github.com/spotify/scio/wiki/Algebird).
