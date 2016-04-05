@@ -1,9 +1,10 @@
-Twitter's [Algebird](https://github.com/twitter/algebird) is abstract algebra for Scala - it's still mostly used to count words - but in an abstract way. Scio supports Algebird. To get started read:
+[Algebird](https://github.com/twitter/algebird) is Twitter's abstract algebra library. It has a lot of reusable modules for parallel aggregation and approximation. One can use Algebird `Aggregator`s and `Semigroup`s with:
+- `aggregate` and `sum` on `SCollection[T]` ([ScalaDoc](http://spotify.github.io/scio/#com.spotify.scio.values.SCollection))
+- `aggregateByKey` and `sumByKey` on `SCollection[(K, V)]` ([ScalaDoc](http://spotify.github.io/scio/#com.spotify.scio.values.PairSCollectionFunctions))
 
- * [Algebird's wiki](https://github.com/twitter/algebird/wiki)
- * [Scio's tests](https://github.com/spotify/scio/blob/master/scio-examples/src/test/scala/com/spotify/scio/examples/extra/AlgebirdSpec.scala)
+See [AlgebirdSpec.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/test/scala/com/spotify/scio/examples/extra/AlgebirdSpec.scala) and [Algebird wiki](https://github.com/twitter/algebird/wiki) for more details.
 
-#### Algebird in REPL:
+### Algebird in REPL:
 
 ```
 scio> import com.twitter.algebird._
