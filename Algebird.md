@@ -8,15 +8,15 @@ Twitter's [Algebird](https://github.com/twitter/algebird) is abstract algebra fo
 ```
 scio> import com.twitter.algebird._
 scio> import com.twitter.algebird.CMSHasherImplicits._
-scio> TopPctCMS.monoid[String](0.001, 1E-10, 1, 0.01)
 scio> val words = sc.textFile("README.md").
      | flatMap(_.split("[^a-zA-Z0-9]+")).
      | filter(_.nonEmpty).
-     | aggregate(m.zero)((v: TopCMS[String], s: String) => m.plus(v, m.create(s)), (v1: TopCMS[String], v2: TopCMS[String]) => m.plus(v1, v2)).
+     | aggregate(CMS.aggregator[String](0.001, 1E-10, 1)).
      | materialize
+scio> sc.close()
 scio> val cms = words.waitForResult().value.next
 scio> cms.frequency("scio").estimate
-res5: Long = 23
+res2: Long = 19
 
 scio> // let's validate:
 scio> import sys.process._
