@@ -2,6 +2,6 @@
 
 Scio exposes a few things to allow easy integration with native Dataflow Java SDK API, notably:
 
-- `ScioContext#applyTransform` to apply a `PTransform[_ >: PBegin, PCollection[T]]` and get a `SCollection[T]`, i.e. a source.
+- `ScioContext#applyTransform` to apply a `PTransform[_ >: PBegin, PCollection[T]]` (source) and get a `SCollection[T]`.
 - `SCollection#applyTransform` to apply a `PTransform[_ >: PCollection[T], PCollection[U]]` and get a `SCollection[U]`
-- `SCollection#applyTransform` to apply a `PTransform[_ >: PCollection[T], PDone]` and get a `PDone`, i.e. a sink.
+- `SCollection#applyTransform` to apply a `PTransform[_ >: PCollection[T], PDone]` (sink) and get a `PDone`.
