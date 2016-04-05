@@ -21,5 +21,5 @@ res2: Long = 19
 scio> // let's validate:
 scio> import sys.process._
 scio> "grep -o scio README.md"  #| "wc -l"!
-      23
+      19
 ```
