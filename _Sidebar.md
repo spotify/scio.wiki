@@ -6,14 +6,15 @@
 
 ## Documentation
 
-* [Gettings started](https://github.com/spotify/scio/wiki)
-* [[Scio REPL]]
-* [[Scio, Scalding and Spark]]
-* IO
-  * [[Type Safe BigQuery]]
-  * [[HDFS]]
-  * [[Bigtable]]
-* Extras:
-  * [[Algebird]]
-* Development
-  * [[Style Guide]]
+- [Gettings started](https://github.com/spotify/scio/wiki)
+- [[Scio REPL]]
+- [[Scio, Scalding and Spark]]
+- [[FAQ]]
+- IO
+  - [[Type Safe BigQuery]]
+  - [[HDFS]]
+  - [[Bigtable]]
+- Extras:
+  - [[Algebird]]
+- Development
+  - [[Style Guide]]
