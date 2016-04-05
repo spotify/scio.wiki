@@ -2,7 +2,7 @@
 
 ## Getting help
 
-* [Scio Google Group](https://groups.google.com/forum/#!forum/scio-user)
+- [Scio Google Group](https://groups.google.com/forum/#!forum/scio-user)
 
 ## Documentation
 
