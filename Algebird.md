@@ -1,4 +1,4 @@
-[Algebird](https://github.com/twitter/algebird) is Twitter's abstract algebra library. It has a lot of reusable modules for parallel aggregation and approximation. One can use Algebird `Aggregator`s and `Semigroup`s with:
+[Algebird](https://github.com/twitter/algebird) is Twitter's abstract algebra library. It has a lot of reusable modules for parallel aggregation and approximation. One can use any Algebird `Aggregator` or `Semigroup` with:
 - `aggregate` and `sum` on `SCollection[T]` ([ScalaDoc](http://spotify.github.io/scio/#com.spotify.scio.values.SCollection))
 - `aggregateByKey` and `sumByKey` on `SCollection[(K, V)]` ([ScalaDoc](http://spotify.github.io/scio/#com.spotify.scio.values.PairSCollectionFunctions))
 
