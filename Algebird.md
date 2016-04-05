@@ -4,7 +4,7 @@
 
 See [AlgebirdSpec.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/test/scala/com/spotify/scio/examples/extra/AlgebirdSpec.scala) and [Algebird wiki](https://github.com/twitter/algebird/wiki) for more details.
 
-### Algebird in REPL:
+### Algebird in REPL
 
 ```
 scio> import com.twitter.algebird._
