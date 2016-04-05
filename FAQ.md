@@ -10,8 +10,4 @@ See [DataflowExample.scala](https://github.com/spotify/scio/blob/master/scio-exa
 
 # How do I use [Algebird](https://github.com/twitter/algebird) in Scio?
 
-Algebird is Twitter's abstract algebra library for parallel aggregation and approximation. One can use Algebird `Aggregator`s and `Semigroup`s with:
-- `aggregate` and `sum` on `SCollection[T]` ([ScalaDoc](http://spotify.github.io/scio/#com.spotify.scio.values.SCollection))
-- `aggregateByKey` and `sumByKey` on `SCollection[(K, V)]` ([ScalaDoc](http://spotify.github.io/scio/#com.spotify.scio.values.PairSCollectionFunctions))
-
-See [AlgebirdSpec.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/test/scala/com/spotify/scio/examples/extra/AlgebirdSpec.scala) for more details. Also see [Algebird wiki](https://github.com/twitter/algebird/wiki) and this [wiki page](https://github.com/spotify/scio/wiki/Algebird).
+Algebird is Twitter's abstract algebra library for parallel aggregation and approximation. One can use Algebird `Aggregator`s and `Semigroup`s with `SCollection[T]` and `SCollection[(K, V)]`. See [this wiki])(https://github.com/spotify/scio/wiki/Algebird) for more details.
