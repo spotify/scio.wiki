@@ -20,7 +20,7 @@ See [DataflowExample.scala](https://github.com/spotify/scio/blob/master/scio-exa
 
 Algebird is Twitter's abstract algebra library for parallel aggregation and approximation. One can use Algebird `Aggregator`s and `Semigroup`s with `SCollection[T]` and `SCollection[(K, V)]`. See [this wiki](https://github.com/spotify/scio/wiki/Algebird) for more details.
 
-### What are availability zone, bucket location and dataset location?
+### What are availability zone, bucket and dataset location?
 
 - GCE [availability zone](https://cloud.google.com/compute/docs/zones) is where the Google Cloud Dataflow service spins up VM instances for your job, e.g. `us-east1-a`.
 - Each GCS bucket (gs://bucket) has a [storage class](https://cloud.google.com/storage/docs/storage-classes) and [bucket location](https://cloud.google.com/storage/docs/bucket-locations) that affects availability, latency and price. The location should be close to GCE availability zone.
