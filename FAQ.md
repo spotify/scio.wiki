@@ -30,7 +30,7 @@ Because of these limitations and performance reasons, make sure `--zone`, `--sta
 
 ### How do I work with nested `Option[T]`s in type safe BigQuery?
 
-Any nullable field in BigQuery is translated to `Option[T]` by the type safe BigQuery API and it can be clunky to work with results of nested fields. For example:
+Any nullable field in BigQuery is translated to `Option[T]` by the type safe BigQuery API and it can be clunky to work with rows with multiple or nested fields. For example:
 
 ```scala
 if (row.getUser.isDefined) {  // Option[User]
@@ -46,3 +46,5 @@ For comprehension is a nicer alternative in these cases:
 val e = for (u <- row.getUser; e <- u.getUser) yield e  // Option[String]
 e.foreach(doSomething)
 ```
+
+Also see this [blog article](https://dzone.com/articles/scala-comprehensions-options).
