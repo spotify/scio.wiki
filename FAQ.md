@@ -27,3 +27,22 @@ Algebird is Twitter's abstract algebra library for parallel aggregation and appr
 - Each BigQuery dataset has a location (e.g. `US`, `EU`) and every table inside are stored in the same location. Tables in a join query must be from the same region and one can only import/export tables to a GCS bucket in the same location. A staging dataset is needed for `ScioContext#bigQuerySelect` and its location is determined by `-Dbigquery.staging_dataset.location`.
 
 Because of these limitations and performance reasons, make sure `--zone`, `--stagingLocation` and `-Dbigquery.staging_dataset.location` are consistent.
+
+### How do I work with nested `Option[T]`s in type safe BigQuery?
+
+Any nullable field in BigQuery is translated to `Option[T]` by the type safe BigQuery API and it can be clunky to work with results of nested fields. For example:
+
+```scala
+if (row.getUser.isDefined) {  // Option[User]
+  val email = row.getUser.get.getEmail  // Option[String]
+  if (email.isDefined) {
+    doSomething(email.get)
+  }
+}
+```
+
+For comprehension is a nicer alternative in these cases:
+```scala
+val e = for (u <- row.getUser; e <- u.getUser) yield e  // Option[String]
+e.foreach(doSomething)
+```
