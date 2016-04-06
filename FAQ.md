@@ -2,6 +2,10 @@
 
 Scio is currently under heavy development so bear in mind that there might be breaking API changes and some features are experimental. However it's already being used by a few teams within Spotify for production data pipelines running on [Google Cloud Dataflow](https://cloud.google.com/dataflow/) service.
 
+### How does Scio API compare to that of Scalding or Spark?
+
+Check out [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-code) for some snippets.
+
 ### How do I use [Dataflow Java SDK](https://github.com/GoogleCloudPlatform/DataflowJavaSDK) API in Scio?
 
 Scio exposes a few things to allow easy integration with native Dataflow Java SDK API, notably:
