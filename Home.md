@@ -54,7 +54,7 @@ neville@localhost scio $ sbt
 
 Note that unlike Hadoop, Scio or Dataflow input should be file patterns and not directories, i.e. `gs://bucket/path/part-*.txt` and not `gs://bucket/path`. Output on the other hand should be directories just like Hadoop, so `gs://bucket/path` will produce files like `gs://bucket/path/part-00000-of-00005.txt`.
 
-Use the [`BlockingDataflowPipelineRunner`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/runners/BlockingDataflowPipelineRunner) or [`DataflowPipelineRunner`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/runners/DataflowPipelineRunner) to execute pipelines on Google Cloud Dataflow Service using managed resources in the Google Cloud Platform. The former will block the main process on `ScioContext#close()` until job completes while the latter will submit the job and return immediately.
+Use the [`BlockingDataflowPipelineRunner`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/runners/BlockingDataflowPipelineRunner) or [`DataflowPipelineRunner`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/runners/DataflowPipelineRunner) to execute pipelines on Google Cloud Dataflow service using managed resources in the Google Cloud Platform. The former will block the main process on `ScioContext#close()` until job completes while the latter will submit the job and return immediately.
 
 ```
 neville@localhost scio $ sbt -Dbigquery.project=<BILLING_PROJECT>
@@ -96,6 +96,12 @@ sbt -Dbigquery.project=<PROJECT-NAME> -Dbigquery.staging_dataset.location=<LOCAT
 
 ### Options
 
+The following options can be specified when running a job on Google Cloud Dataflow service.
+
+- `--project` - Google Cloud Platform project id to use when launching jobs.
+- `--stagingLocation` - GCS path for staging local files, e.g. `gs://bucket/object`. Must be a valid Cloud Storage URL, beginning with the prefix "gs://".
+- `--zone` - GCE [availability zone](https://cloud.google.com/compute/docs/zones) for launching workers. It should be in the same region as the BigQuery datasets and GCS bucket.
+
 More Dataflow pipeline specific options available can be found in [`DataflowPipelineOptions`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/options/DataflowPipelineOptions) and super interfaces. Some more useful ones are from [`DataflowPipelineWorkerPoolOptions`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/options/DataflowPipelineWorkerPoolOptions):
 
 - `--numWorkers`: Number of workers to use when executing the Dataflow job.
@@ -103,4 +109,4 @@ More Dataflow pipeline specific options available can be found in [`DataflowPipe
 - `--maxNumWorkers`: [Experimental] The maximum number of workers to use when using workerpool autoscaling. (default=20)
 - `--diskSizeGb`: Remote worker disk size, in gigabytes, or 0 to use the default size.
 - `--workerMachineType`: Machine type to create Dataflow worker VMs as. See [machine-types](https://cloud.google.com/compute/docs/machine-types) for a list of valid options. If unset, the Dataflow service will choose a reasonable default.
-- `--network`/`--subnetwork`: GCE network for launching workers.
+- `--network`/`--subnetwork`: GCE [network/subnetwork](https://cloud.google.com/compute/docs/networking) for launching workers.
