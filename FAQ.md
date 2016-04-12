@@ -51,11 +51,10 @@ Also see this [blog article](https://dzone.com/articles/scala-comprehensions-opt
 
 ### What does "Cannot prove that `T1` <:< `T2`" mean?
 
-Some sink methods have an implicit argument like this which means element type `T` must be a sub-type of `TableRow` in order to save the `SCollection` to BigQuery. You have to map out elements to the required type before calling this.
+Some sink methods have an implicit argument like this which means element type `T` of `SCollection[T]` must be a sub-type of `TableRow` in order to save it to BigQuery. You have to map out elements to the required type before saving.
 
 ```scala
-trait SCollection[T] {
-  def saveAsBigQuery(tableSpec: String)(implicit ev: T <:< TableRow)
+def saveAsBigQuery(tableSpec: String)(implicit ev: T <:< TableRow)
 }
 ```
 
