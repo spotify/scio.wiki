@@ -58,3 +58,12 @@ trait SCollection[T] {
   def saveAsBigQuery(tableSpec: String)(implicit ev: T <:< TableRow)
 }
 ```
+
+In the case of `saveAsTypedBigQuery` you might get an "Cannot prove that `T` <:< com.spotify.scio.bigquery.types.BigQueryType.HasAnnotation." error message. This API requires an `SCollection[T]` where `T` is a case class annotated with `@BigQueryType.toTable`. For example:
+
+```scala
+@BigQueryType.toTable
+case class Result(user: String, score: Int)
+
+p.map(kv => Result(kv._1, kv._2)).saveAsTypedBigQuery(args("output"))
+```
