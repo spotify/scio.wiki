@@ -66,3 +66,16 @@ case class Result(user: String, score: Int)
 
 p.map(kv => Result(kv._1, kv._2)).saveAsTypedBigQuery(args("output"))
 ```
+
+### How do I fix `SocketTimeoutException` with BigQuery?
+
+BigQuery requests may timeout sometimes, i.e. for complex queries over many tables.
+```
+exception during macro expansion: 
+[error] java.net.SocketTimeoutException: Read timed out
+```
+
+It can be fixed by increasing the timeout settings (default 20s).
+```bash
+sbt -Dbigquery.connect_timeout=30000 -Dbigquery.read_timeout=30000
+```
