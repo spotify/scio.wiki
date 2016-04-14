@@ -188,7 +188,7 @@ def readTsv[T: RowDecoder](path: String
                            sep: Char = '\t',
                            header: Boolean = false): Iterator[T]
 
- Write to an Avro, text, CSV or TSV file on local filesystem or GCS.
+// Write to an Avro, text, CSV or TSV file on local filesystem or GCS.
 def writeAvro[T: ClassTag](path: String, data: Seq[T]): Unit
 def writeText(path: String, data: Seq[String]): Unit
 def writeCsv[T: RowEncoder](path: String, data: Seq[T],
