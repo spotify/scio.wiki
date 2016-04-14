@@ -181,14 +181,22 @@ There are few built-in commands for simple file I/O.
 // Read from an Avro, text, CSV or TSV file on local filesystem or GCS.
 def readAvro[T : ClassTag](path: String): Iterator[T]
 def readText(path: String): Iterator[String]
-def readCsv[T: RowDecoder](path: String, sep: Char = ',', header: Boolean = false): Iterator[T]
-def readTsv[T: RowDecoder](path: String, sep: Char = ',', header: Boolean = false): Iterator[T]
+def readCsv[T: RowDecoder](path: String,
+                           sep: Char = ',',
+                           header: Boolean = false): Iterator[T]
+def readTsv[T: RowDecoder](path: String
+                           sep: Char = '\t',
+                           header: Boolean = false): Iterator[T]
 
  Write to an Avro, text, CSV or TSV file on local filesystem or GCS.
 def writeAvro[T: ClassTag](path: String, data: Seq[T]): Unit
 def writeText(path: String, data: Seq[String]): Unit
-def writeCsv[T: RowEncoder](path: String, data: Seq[T], sep: Char = '\t', header: Seq[String] = Seq.empty): Unit
-def writeTsv[T: RowEncoder](path: String, data: Seq[T], sep: Char = '\t', header: Seq[String] = Seq.empty): Unit
+def writeCsv[T: RowEncoder](path: String, data: Seq[T],
+                            sep: Char = ',',
+                            header: Seq[String] = Seq.empty): Unit
+def writeTsv[T: RowEncoder](path: String, data: Seq[T],
+                            sep: Char = '\t',
+                            header: Seq[String] = Seq.empty): Unit
 ```
 
 ## Tips
