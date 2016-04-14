@@ -61,7 +61,7 @@ scio> wordCount.waitForResult().value.take(3).foreach(println)
 
 Make sure `README.md` is in the current directory. This example counts words in local file using a local runner ([`DirectPipelineRunner`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/runners/DirectPipelineRunner)) and writes result in a local file. The pipeline and actual computation starts on `sc.close()`. The last command take 3 lines from results and prints them.
 
-## Local pipeline ++
+### Local pipeline ++
 
 In the next example we will spice things up a bit and read data from GCS:
 
@@ -172,6 +172,24 @@ Scio REPL will do its best to find your configured Google Cloud project, without
   2. default configuration
 
 This means that you can always set `bigquery.project` and it will take precedence over other configurations. Read more about gcloud configuration [here](https://cloud.google.com/sdk/gcloud/reference/config/).
+
+### I/O Commands
+
+There are few built-in commands for simple file I/O.
+
+```scala
+// Read from an Avro, text, CSV or TSV file on local filesystem or GCS.
+def readAvro[T : ClassTag](path: String): Iterator[T]
+def readText(path: String): Iterator[String]
+def readCsv[T: RowDecoder](path: String, sep: Char = ',', header: Boolean = false): Iterator[T]
+def readTsv[T: RowDecoder](path: String, sep: Char = ',', header: Boolean = false): Iterator[T]
+
+ Write to an Avro, text, CSV or TSV file on local filesystem or GCS.
+def writeAvro[T: ClassTag](path: String, data: Seq[T]): Unit
+def writeText(path: String, data: Seq[String]): Unit
+def writeCsv[T: RowEncoder](path: String, data: Seq[T], sep: Char = '\t', header: Seq[String] = Seq.empty): Unit
+def writeTsv[T: RowEncoder](path: String, data: Seq[T], sep: Char = '\t', header: Seq[String] = Seq.empty): Unit
+```
 
 ## Tips
 
