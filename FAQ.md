@@ -1,3 +1,5 @@
+## API questions
+
 ### What's the status of Scio?
 
 Scio is currently under heavy development so bear in mind that there might be breaking API changes and some features are experimental. However it's already being used by a few teams within Spotify for production data pipelines running on [Google Cloud Dataflow](https://cloud.google.com/dataflow/) service.
@@ -5,6 +7,14 @@ Scio is currently under heavy development so bear in mind that there might be br
 ### How does Scio API compare to that of Scalding or Spark?
 
 Check out [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-code) for some snippets.
+
+### What are availability zone, bucket and dataset location?
+
+- GCE [availability zone](https://cloud.google.com/compute/docs/zones) is where the Google Cloud Dataflow service spins up VM instances for your job, e.g. `us-east1-a`.
+- Each GCS bucket (gs://bucket) has a [storage class](https://cloud.google.com/storage/docs/storage-classes) and [bucket location](https://cloud.google.com/storage/docs/bucket-locations) that affects availability, latency and price. The location should be close to GCE availability zone.
+- Each BigQuery dataset has a location (e.g. `US`, `EU`) and every table inside are stored in the same location. Tables in a join query must be from the same region and one can only import/export tables to a GCS bucket in the same location. A staging dataset is needed for `ScioContext#bigQuerySelect` and its location is determined by `-Dbigquery.staging_dataset.location`.
+
+Because of these limitations and performance reasons, make sure `--zone`, `--stagingLocation` and `-Dbigquery.staging_dataset.location` are consistent.
 
 ### How do I use [Dataflow Java SDK](https://github.com/GoogleCloudPlatform/DataflowJavaSDK) API in Scio?
 
@@ -16,17 +26,11 @@ Scio exposes a few things to allow easy integration with native Dataflow Java SD
 
 See [DataflowExample.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/DataflowExample.scala) for more details.
 
+## Programming questions
+
 ### How do I use [Algebird](https://github.com/twitter/algebird) in Scio?
 
 Algebird is Twitter's abstract algebra library for parallel aggregation and approximation. One can use Algebird `Aggregator`s and `Semigroup`s with `SCollection[T]` and `SCollection[(K, V)]`. See [this wiki](https://github.com/spotify/scio/wiki/Algebird) for more details.
-
-### What are availability zone, bucket and dataset location?
-
-- GCE [availability zone](https://cloud.google.com/compute/docs/zones) is where the Google Cloud Dataflow service spins up VM instances for your job, e.g. `us-east1-a`.
-- Each GCS bucket (gs://bucket) has a [storage class](https://cloud.google.com/storage/docs/storage-classes) and [bucket location](https://cloud.google.com/storage/docs/bucket-locations) that affects availability, latency and price. The location should be close to GCE availability zone.
-- Each BigQuery dataset has a location (e.g. `US`, `EU`) and every table inside are stored in the same location. Tables in a join query must be from the same region and one can only import/export tables to a GCS bucket in the same location. A staging dataset is needed for `ScioContext#bigQuerySelect` and its location is determined by `-Dbigquery.staging_dataset.location`.
-
-Because of these limitations and performance reasons, make sure `--zone`, `--stagingLocation` and `-Dbigquery.staging_dataset.location` are consistent.
 
 ### How do I work with nested `Option[T]`s in type safe BigQuery?
 
@@ -67,6 +71,8 @@ case class Result(user: String, score: Int)
 p.map(kv => Result(kv._1, kv._2)).saveAsTypedBigQuery(args("output"))
 ```
 
+## Common issues
+
 ### How do I fix `SocketTimeoutException` with BigQuery?
 
 BigQuery requests may sometimes timeout, i.e. for complex queries over many tables.
@@ -79,3 +85,7 @@ It can be fixed by increasing the timeout settings (default 20s).
 ```bash
 sbt -Dbigquery.connect_timeout=30000 -Dbigquery.read_timeout=30000
 ```
+
+### Why are my transforms named `main@{NativeMethodAccessorImpl.java:-2}` in the UI?
+
+Scio traverses JVM stack trace to figure out the proper name of each transform, i.e. `flatMap@{UserAnalysis.scala:30}` but may get confused if your jobs are under the `com.spotify.scio` package. Move them to a different package, e.g. `com.spotify.analytics` to fix the issue.
