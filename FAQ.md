@@ -8,7 +8,7 @@ Scio is currently under heavy development so bear in mind that there might be br
 
 Check out [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-code) for some snippets.
 
-### What are availability zone, bucket and dataset location?
+### What are GCE availability zone, GCS bucket location and BigQuery dataset location?
 
 - GCE [availability zone](https://cloud.google.com/compute/docs/zones) is where the Google Cloud Dataflow service spins up VM instances for your job, e.g. `us-east1-a`.
 - Each GCS bucket (gs://bucket) has a [storage class](https://cloud.google.com/storage/docs/storage-classes) and [bucket location](https://cloud.google.com/storage/docs/bucket-locations) that affects availability, latency and price. The location should be close to GCE availability zone. Dataflow uses `--stagingLocation` for job jars, temporary files and BigQuery I/O.
