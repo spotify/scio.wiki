@@ -11,8 +11,8 @@ Check out [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-co
 ### What are availability zone, bucket and dataset location?
 
 - GCE [availability zone](https://cloud.google.com/compute/docs/zones) is where the Google Cloud Dataflow service spins up VM instances for your job, e.g. `us-east1-a`.
-- Each GCS bucket (gs://bucket) has a [storage class](https://cloud.google.com/storage/docs/storage-classes) and [bucket location](https://cloud.google.com/storage/docs/bucket-locations) that affects availability, latency and price. The location should be close to GCE availability zone.
-- Each BigQuery dataset has a location (e.g. `US`, `EU`) and every table inside are stored in the same location. Tables in a join query must be from the same region and one can only import/export tables to a GCS bucket in the same location. A staging dataset is needed for `ScioContext#bigQuerySelect` and its location is determined by `-Dbigquery.staging_dataset.location`.
+- Each GCS bucket (gs://bucket) has a [storage class](https://cloud.google.com/storage/docs/storage-classes) and [bucket location](https://cloud.google.com/storage/docs/bucket-locations) that affects availability, latency and price. The location should be close to GCE availability zone. Dataflow uses `--stagingLocation` for job jars, temporary files and BigQuery I/O.
+- Each BigQuery dataset has a location (e.g. `US`, `EU`) and every table inside are stored in the same location. Tables in a `JOIN` must be from the same region. Also one can only import/export tables to a GCS bucket in the same location. Scio will create a staging dataset for `ScioContext#bigQuerySelect` and `@BigQueryType.fromQuery` in `-Dbigquery.staging_dataset.location`. This location should be the same as that of your `--stagingLocation` GCS bucket.
 
 Because of these limitations and performance reasons, make sure `--zone`, `--stagingLocation` and `-Dbigquery.staging_dataset.location` are consistent.
 
