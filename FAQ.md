@@ -89,3 +89,18 @@ sbt -Dbigquery.connect_timeout=30000 -Dbigquery.read_timeout=30000
 ### Why are my transforms named `main@{NativeMethodAccessorImpl.java:-2}` in the UI?
 
 Scio traverses JVM stack trace to figure out the proper name of each transform, i.e. `flatMap@{UserAnalysis.scala:30}` but may get confused if your jobs are under the `com.spotify.scio` package. Move them to a different package, e.g. `com.spotify.analytics` to fix the issue.
+
+### Invalid default BigQuery credentials
+
+If you don't specify secret credential file for BigQuery[1], Scio will use your default credentials (via [GoogleCredential.getApplicationDefault](https://github.com/google/google-auth-library-java/blob/master/oauth2_http/java/com/google/auth/oauth2/GoogleCredentials.java#L40)), which:
+
+```
+Returns the Application Default Credentials which are credentials that identify and
+authorize the whole application. This is the built-in service account if running on Google
+Compute Engine or the credentials file from the path in the environment variable
+GOOGLE_APPLICATION_CREDENTIALS.
+```
+
+If you have issues with your default credentials - double check value of `GOOGLE_APPLICATION_CREDENTIALS` environment variable. It may happen that you have some out dated credential file.
+
+[1] Keep in mind that you can specify your credential file via `-Dbigquery.secret` or `GOOGLE_APPLICATION_CREDENTIALS` environment variable.
