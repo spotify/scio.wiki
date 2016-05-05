@@ -92,7 +92,7 @@ Scio traverses JVM stack trace to figure out the proper name of each transform, 
 
 ### Invalid default BigQuery credentials
 
-If you don't specify secret credential file for BigQuery `[1]`, Scio will use your default credentials (via [GoogleCredential.getApplicationDefault](https://github.com/google/google-auth-library-java/blob/master/oauth2_http/java/com/google/auth/oauth2/GoogleCredentials.java#L40)), which:
+If you don't specify a secret credential file for BigQuery `[1]`, Scio will use your default credentials (via [GoogleCredential.getApplicationDefault](https://github.com/google/google-auth-library-java/blob/master/oauth2_http/java/com/google/auth/oauth2/GoogleCredentials.java#L40)), which:
 
 ```
 Returns the Application Default Credentials which are credentials that identify and
@@ -101,6 +101,6 @@ Compute Engine or the credentials file from the path in the environment variable
 GOOGLE_APPLICATION_CREDENTIALS.
 ```
 
-If you have issues with your default credentials - double check value of `GOOGLE_APPLICATION_CREDENTIALS` environment variable. It may happen that you have some out dated credential file.
+If you have issues with your default credentials, double check the `GOOGLE_APPLICATION_CREDENTIALS` environment variable. It's possible that you have some outdated credential file.
 
 `[1]` Keep in mind that you can specify your credential file via `-Dbigquery.secret` or `GOOGLE_APPLICATION_CREDENTIALS` environment variable.
