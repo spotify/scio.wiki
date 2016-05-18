@@ -18,3 +18,4 @@
   - [[Algebird]]
 - Development
   - [[Style Guide]]
+  - [[How to Release]]
