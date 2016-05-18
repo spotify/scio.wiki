@@ -1,0 +1,5 @@
+- Run `sbt release` and follow the instructions
+- Go to [oss.sonatype.org](https://oss.sonatype.org/), find the staging repository, "close" and "release"
+- `git push --tags`
+- `git push`
+- Pick a release name from [here](https://en.wikipedia.org/wiki/List_of_Latin_phrases_(full))
