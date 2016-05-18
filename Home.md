@@ -17,6 +17,7 @@ Scio is a Scala API for [Google Cloud Dataflow](https://github.com/GoogleCloudPl
   - [[Algebird]]
 - Development
   - [[Style Guide]]
+  - [[How to Release]]
 - Further readings
   - [The world beyond batch: Streaming 101](https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-101)
   - [The world beyond batch: Streaming 102](https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-102)
