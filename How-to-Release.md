@@ -2,7 +2,6 @@
 - Go to [oss.sonatype.org](https://oss.sonatype.org/), find the staging repository, "close" and "release"
 - `git push`
 - `git push --tags`
-- Wait until the tag build is complete
 - Pick a release name from [here](https://en.wikipedia.org/wiki/List_of_Latin_phrases_(full))
-- Update release notes with name and change log
+- When the tag build completes, update release notes with name and change log
 - Send announcement to scio-users@spotify.com and scio-user@googlegroups.com
