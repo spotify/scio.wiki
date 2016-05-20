@@ -104,3 +104,7 @@ GOOGLE_APPLICATION_CREDENTIALS.
 If you have issues with your default credentials, double check the `GOOGLE_APPLICATION_CREDENTIALS` environment variable. It's possible that you have some outdated credential file.
 
 `[1]` Keep in mind that you can specify your credential file via `-Dbigquery.secret` or `GOOGLE_APPLICATION_CREDENTIALS` environment variable.
+
+### SBT running out of memory
+
+SBT might run out of memory sometimes and show an `OutOfMemoryError: Metaspace` error. Override default memory setting with `-mem <integer>`, e.g. `sbt -mem 1024`.
