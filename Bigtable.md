@@ -1,4 +1,4 @@
-First, please read Google's official [doc](https://cloud.google.com/bigtable/docs/creating-cluster). Make sure you have hbase client setup and proper version of `alpn-boot`.
+First please read Google's official [doc](https://cloud.google.com/bigtable/docs/how-to). Make sure you have hbase client setup and proper version of `alpn-boot`.
 
 ### Bigtable example
 
