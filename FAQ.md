@@ -71,6 +71,8 @@ case class Result(user: String, score: Int)
 p.map(kv => Result(kv._1, kv._2)).saveAsTypedBigQuery(args("output"))
 ```
 
+Note that Scio uses macro paradise plugin to implement annotations. You need to add Macro Paradise plugin to your scala compiler as described here [http://docs.scala-lang.org/overviews/macros/paradise.html](http://docs.scala-lang.org/overviews/macros/paradise.html)
+
 ## Common issues
 
 ### How do I fix `SocketTimeoutException` with BigQuery?
