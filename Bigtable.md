@@ -6,7 +6,7 @@ This depends on APIs from `scio-bigtable` and imports from `com.spotify.scio.big
 
 Look at example [here](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/BigtableExample.scala).
 
-### Common pitfalls 
+## Common pitfalls 
 
 #### Size of the cluster vs Dataflow cluster
 
