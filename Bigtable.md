@@ -11,3 +11,11 @@ Look at example [here](https://github.com/spotify/scio/blob/master/scio-examples
 #### Size of the cluster vs Dataflow cluster
 
 As a general note when writing to Bigtable from Dataflow you should at most use the # of Bigtable nodes you have * 3 cpus. Otherwise Bigtable will be overwhelmed and throttle the writes (and the reads)
+
+#### Cell compression
+
+Bigtable doesn't compress cell values > 256Kb
+
+#### BigtableIO
+
+The BigtableIO included in the Dataflow SDK is not recommended for use. It is not written by the Bigtable team and is significantly less performant than the HBase Bigtable Dataflow connector. Please see the example above for the recommended API.
