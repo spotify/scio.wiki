@@ -57,11 +57,17 @@ $ java -cp scio-repl/target/scala-2.11/scio-repl-0.1.4-SNAPSHOT.jar:scio-hdfs/ta
 
 ## Common issues
 
-### java.io.IOException: No FileSystem for scheme: hdfs
+#### Permission denied: user=root, access=WRITE, inode=...
+
+```org.apache.hadoop.ipc.RemoteException(org.apache.hadoop.security.AccessControlException): Permission denied: user=root, access=WRITE, inode=... ```
+
+By default your Dataflow job is run as `root` user on worker containers. If you are using Simple Authentication for HDFS, Scio provides a parameter in HDFS sink methods to specify remote user via `username` parameter.
+
+#### java.io.IOException: No FileSystem for scheme: hdfs
 
 This is a common issue with fat jars built with [sbt-assembly](https://github.com/sbt/sbt-assembly) plugin. It's related to Hadoop filesystem registration services file - there are multiple jars that provide the same file with configuration, in your case most probably only one is picked (and it's not the one holding configuration for HDFS filesystem).
 
-##### Possible solutions
+###### Possible solutions
 
 * 1st solution - if you are using [sbt-assembly](https://github.com/sbt/sbt-assembly) plugin - merge those service files, so in your sbt merge configuration add strategy to filter distinct lines, like this:
 
