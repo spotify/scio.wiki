@@ -110,3 +110,7 @@ If you have issues with your default credentials, double check the `GOOGLE_APPLI
 ### SBT running out of memory
 
 SBT might run out of memory sometimes and show an `OutOfMemoryError: Metaspace` error. Override default memory setting with `-mem <integer>`, e.g. `sbt -mem 1024`.
+
+### RESOURCE_EXHAUSTED: IO error: No space left on disk
+
+These errors usually indicate that you have allocated insufficient local disk space to process your job. If you are running your job with default settings, your job is running on 3 workers, each with 250 GB of local disk space. Consider modifying the default settings to increase the number of workers available to your job (via `--numWorkers`), to increase the default disk size per worker (via `--diskSizeGb`).
