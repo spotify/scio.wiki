@@ -4,6 +4,8 @@ The Scio REPL is an extension of the Scala REPL, with added functionality that a
 
 ## Quick start
 
+### Prebuild REPL jar
+
 The easiest way to start with Scio REPL is to download the latest release jar and run it:
 
 ```
@@ -29,7 +31,7 @@ scio>
 
 A [`ScioContext`](http://spotify.github.io/scio/#com.spotify.scio.ScioContext) is created on REPL startup as `sc` and a starting point to most operations. Use `tab` completion, history and other REPL goodies to play around.
 
-You can also build it from source.
+### Start from SBT console (ONLY scala `2.11.x`)
 
 ```
 $ git clone git@github.com:spotify/scio.git
@@ -41,7 +43,23 @@ Receiving objects: 100% (9336/9336), 1.76 MiB | 0 bytes/s, done.
 Resolving deltas: 100% (3509/3509), done.
 Checking connectivity... done.
 $ cd scio
-$ sbt "project scio-repl" assembly
+$ sbt run
+
+### Build REPL jar manually
+
+You can also build REPL jar from source.
+
+```
+$ git clone git@github.com:spotify/scio.git
+Cloning into 'scio'...
+remote: Counting objects: 9336, done.
+remote: Compressing objects: 100% (275/275), done.
+remote: Total 9336 (delta 139), reused 0 (delta 0), pack-reused 8830
+Receiving objects: 100% (9336/9336), 1.76 MiB | 0 bytes/s, done.
+Resolving deltas: 100% (3509/3509), done.
+Checking connectivity... done.
+$ cd scio
+$ sbt scio-repl/assembly
 ```
 
 ## Tutorial
