@@ -44,6 +44,7 @@ Resolving deltas: 100% (3509/3509), done.
 Checking connectivity... done.
 $ cd scio
 $ sbt run
+```
 
 ### Build REPL jar manually
 
