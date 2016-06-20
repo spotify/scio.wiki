@@ -26,4 +26,4 @@ Your row keys should not contain common parts at the beginning of the key, doing
 
 #### Performance
 
-Read Google [doc|https://cloud.google.com/bigtable/docs/performance].
+Read Google [doc](https://cloud.google.com/bigtable/docs/performance).
