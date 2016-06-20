@@ -9,13 +9,13 @@ Scio is a Scala API for [Google Cloud Dataflow](https://github.com/GoogleCloudPl
 - [[Scio REPL]] - tutorial for the interactive Scio REPL
 - [[Scio, Scalding and Spark]] - comparison of these frameworks
 - [[FAQ]] - frequently asked questions
-- IO
+- IO:
   - [[Type safe BigQuery]] - tutorial for the type safe BigQuery API
   - [[HDFS]] - using Scio with HDFS files
   - [[Bigtable]] - using Scio with Bigtable
-- Extras
+- Extras:
   - [[Algebird]]
-- Development
+- Development:
   - [[Style Guide]]
   - [[How to Release]]
 - Further readings
