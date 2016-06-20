@@ -19,3 +19,7 @@ Bigtable doesn't compress cell values > 256Kb
 #### BigtableIO
 
 The BigtableIO included in the Dataflow SDK is not recommended for use. It is not written by the Bigtable team and is significantly less performant than the HBase Bigtable Dataflow connector. Please see the example above for the recommended API.
+
+#### Key structure
+
+You row keys should not contain common parts at the beginning, doing so would overload specific Bigtable nodes. For example, if you key is identifiable by user and date - do you use `date\user-id`, instead use `user-id/date` or even better in case of `date` use Bigtable `version/timestamp`.
