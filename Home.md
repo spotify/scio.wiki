@@ -77,8 +77,8 @@ To use Scio in your SBT project, add the following to `build.sbt`. The compiler 
 
 ```scala
 libraryDependencies ++= Seq(
-  "com.spotify" %% "scio-core" % "0.1.6",
-  "com.spotify" %% "scio-test" % "0.1.6" % "test"
+  "com.spotify" %% "scio-core" % "0.1.7",
+  "com.spotify" %% "scio-test" % "0.1.7" % "test"
 )
 
 addCompilerPlugin("org.scalamacros" % "paradise" % "2.1.0" cross CrossVersion.full)
