@@ -10,7 +10,7 @@
 - [[Scio REPL]]
 - [[Scio, Scalding and Spark]]
 - [[FAQ]]
-- [IO - guideline](https://github.com/spotify/scio/wiki/Scio-guideline):
+- [IO - guideline](https://github.com/spotify/scio/wiki/Scio-data-guideline):
   - [[Type Safe BigQuery]]
   - [[HDFS]]
   - [[Bigtable]]
