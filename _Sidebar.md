@@ -10,12 +10,12 @@
 - [[Scio REPL]]
 - [[Scio, Scalding and Spark]]
 - [[FAQ]]
-- IO
+- IO:
   - [[Type Safe BigQuery]]
   - [[HDFS]]
   - [[Bigtable]]
 - Extras:
   - [[Algebird]]
-- Development
+- Development:
   - [[Style Guide]]
   - [[How to Release]]
