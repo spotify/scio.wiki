@@ -36,6 +36,6 @@ Bigtable [white paper](http://static.googleusercontent.com/media/research.google
 
 Bigtable is replicated only within a single zone. Bigtable does not support transactions, that said all operations are atomic at the row level.
 
-Think of Datastore as distributed, persistent, fully managed key-value store, with support for transactions. Datastore is replicated across multiple datacenters thus making it theoretically more available than Bigtable (as of today).
+Think of Datastore as distributed, persistent, fully managed key-value store, with support for transactions. Datastore is replicated across multiple datacenters thus making it theoretically more available than Bigtable (as of today). [White paper](http://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf).
 
 Read more about Bigtable [here](https://cloud.google.com/bigtable/docs/concepts), and more about Datastore over [here](https://cloud.google.com/datastore/docs/concepts/overview).
