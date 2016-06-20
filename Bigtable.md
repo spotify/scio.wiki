@@ -23,3 +23,7 @@ The BigtableIO included in the Dataflow SDK is not recommended for use. It is no
 #### Key structure
 
 Your row keys should not contain common parts at the beginning of the key, doing so would overload specific Bigtable nodes. For example, if your row is identifiable by `user-id` and `date` key - do you use `date\user-id`, instead use `user-id/date` or even better in case of `date` use Bigtable `version/timestamp`.
+
+#### Performance
+
+Read Google [doc|https://cloud.google.com/bigtable/docs/performance].
