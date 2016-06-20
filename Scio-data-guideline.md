@@ -8,3 +8,7 @@ These are a common guidelines, they should fit most use cases. Think of it as a 
 * use Scio REPL to get familiar with Scio or do a ad-hoc experiments, don't use it as a replacement for unit tests
 * use Bigtable or Datastore (depending on the [requirements](https://github.com/spotify/scio/wiki/Bigtable#bigtable-vs-datastore)) to serve final datasets to your backend
 * in case of a streaming job with periodically updated state - for example metadata log decoration - keep (and update) state in Bigtable and do lookups from the streaming job (read more about [Bigtable key structure](https://github.com/spotify/scio/wiki/Bigtable#key-structure))
+
+#### Long version:
+
+##### Coming soon ...
