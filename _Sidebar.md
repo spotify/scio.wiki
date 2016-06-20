@@ -10,7 +10,7 @@
 - [[Scio REPL]]
 - [[Scio, Scalding and Spark]]
 - [[FAQ]]
-- IO:
+- [IO - guideline]:
   - [[Type Safe BigQuery]]
   - [[HDFS]]
   - [[Bigtable]]
