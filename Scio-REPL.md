@@ -168,7 +168,7 @@ BigQuery client available as 'bq'
 Scio context available as 'sc'
 
 scio> val tornadoes = sc.bigQuerySelect("SELECT tornado, month FROM [clouddataflow-readonly:samples.weather_stations]")
-scio> val counts = tornadoes.flatMap(r => if (r.getBoolean("tornado")) Seq(r.getInt("month")) else Nil).countByValue.map(kv => TableRow("month" -> kv._1, "tornado_count" -> kv._2))
+scio> val counts = tornadoes.flatMap(r => if (r.getBoolean("tornado")) Seq(r.getLong("month")) else Nil).countByValue.map(kv => TableRow("month" -> kv._1, "tornado_count" -> kv._2))
 scio> val result = counts.take(3).materialize
 scio> sc.close()
 scio> result.waitForResult().value.foreach(println)
