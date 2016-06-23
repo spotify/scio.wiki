@@ -351,3 +351,14 @@ Scio context available as 'sc'
 scio> Runtime.getRuntime().maxMemory();
 res1: Long = 1908932608
 ```
+
+### What is the type of a expression?
+
+Use build in `:t` magic, `:t` displays the type of an expression without evaluating it. Example:
+
+```
+scio> :t sc.textFile("README").flatMap(_.split("^[a-zA-Z']")).filter(_.nonEmpty).map(_.length)
+com.spotify.scio.values.SCollection[Int]
+```
+
+Learn more about magic keywords via `scio> :help`
