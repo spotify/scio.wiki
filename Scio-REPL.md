@@ -357,7 +357,7 @@ res1: Long = 1908932608
 Use build in `:t` magic, `:t` displays the type of an expression without evaluating it. Example:
 
 ```
-scio> :t sc.textFile("README").flatMap(_.split("^[a-zA-Z']")).filter(_.nonEmpty).map(_.length)
+scio> :t sc.textFile("README").flatMap(_.split("[^a-zA-Z']+")).filter(_.nonEmpty).map(_.length)
 com.spotify.scio.values.SCollection[Int]
 ```
 
