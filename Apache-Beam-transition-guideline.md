@@ -5,4 +5,4 @@ Right now we have 1 main and 2 feature branches in Scio.
 
 Pull requests should be merged into `master` and regularly merged into `apache-beam` and `sql-2011` branches.
 
-We are also donating Scio to Apache Beam as a [https://github.com/nevillelyh/incubator-beam/tree/neville/scala](Scala DSL). Commits in `scio:apache-beam` should be regularly applied to `incubator-beam`.
+We are also donating Scio to Apache Beam as a [Scala DSL](https://github.com/nevillelyh/incubator-beam/tree/neville/scala). Commits in `scio:apache-beam` should be regularly applied to `incubator-beam`.
