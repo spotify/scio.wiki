@@ -6,11 +6,12 @@
 
 ## Documentation
 
-- [Gettings started](https://github.com/spotify/scio/wiki)
+- [Gettings Started](https://github.com/spotify/scio/wiki)
 - [[Scio REPL]]
 - [[Scio, Scalding and Spark]]
 - [[Scio data guideline]]
 - [[FAQ]]
+- [[Powered By]]
 - IO:
   - [[Type Safe BigQuery]]
   - [[HDFS]]
