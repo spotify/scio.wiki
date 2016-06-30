@@ -114,3 +114,7 @@ SBT might run out of memory sometimes and show an `OutOfMemoryError: Metaspace` 
 ### RESOURCE_EXHAUSTED: IO error: No space left on disk
 
 These errors usually indicate that you have allocated insufficient local disk space to process your job. If you are running your job with default settings, your job is running on 3 workers, each with 250 GB of local disk space. Consider modifying the default settings to increase the number of workers available to your job (via `--numWorkers`), to increase the default disk size per worker (via `--diskSizeGb`).
+
+### Why are doesn't my typed BigQuery datatype update?
+
+If you change a BigQuery table's schema, your `@BigQueryType.fromTable` or similar macro type definiton might not update. To solve this problem, remove the cache of BigQuery metadata in your project by deleting the folder `.bigquery`.
