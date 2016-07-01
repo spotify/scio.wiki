@@ -1,4 +1,4 @@
-First please read Google's official [doc](https://cloud.google.com/bigtable/docs/how-to). Make sure you have hbase client setup and proper version of `alpn-boot`.
+First please read Google's official [doc](https://cloud.google.com/bigtable/docs/how-to).
 
 ### Bigtable example
 
@@ -14,7 +14,7 @@ As a general note when writing to Bigtable from Dataflow you should at most use 
 
 #### Cell compression
 
-Bigtable doesn't compress cell values > 256Kb
+Bigtable doesn't compress cell values > 1Mb
 
 #### BigtableIO
 
