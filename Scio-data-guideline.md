@@ -1,8 +1,9 @@
-These are a common guidelines, they should fit most use cases. Think of it as a reasonable start point - but feel free to tweak these according to your use case and need.
+Here are some common guidelines for building efficient, cost-effective, and maintainable pipelines. They apply to most use cases but feel free to tweak based on your needs.
 
-* whenever possible leverage BigQuery - this includes both columnar storage and SQL engine
-* use BigQuery as an intermediate storage, especially if downstream jobs require full scans (+ column projection), use supernova schema if needed
-* use aggregation/combiner (instead of GroupBy followed by Reduction) whenever possible - keep in mind that your reduction has to be [associative](https://en.wikipedia.org/wiki/Associative_property) and [commutative](https://en.wikipedia.org/wiki/Commutative_property)
-* use Scio REPL to get familiar with Scio or do a ad-hoc experiments, don't use it as a replacement for unit tests
-* use Bigtable or Datastore (depending on the [requirements](https://github.com/spotify/scio/wiki/Bigtable#bigtable-vs-datastore)) to serve final datasets to your backend
-* in case of a streaming job with periodically updated state - for example log decoration with metadata - keep (and update) state in Bigtable, do lookups from the streaming job (read more about [Bigtable key structure](https://github.com/spotify/scio/wiki/Bigtable#key-structure))
+* Leverage BigQuery, especially BigQuery SELECT query as input whenever possible. BigQuery has a very efficient columnar storage engine, can scale independently from Scio/Dataflow clusters and probably cheaper and easier to write than handcrafted Scala/Java pipeline code.
+* Use BigQuery as an intermediate storage, especially if downstream jobs do a lot of slicing and dicing on rows and columns. Feel free to de-normalize data and use wide rows.
+* Prefer combine/aggregate/reduce transforms over groupByKey. Keep in mind that a reduce operation must be [associative](https://en.wikipedia.org/wiki/Associative_property) and [commutative](https://en.wikipedia.org/wiki/Commutative_property).
+* Prefer `sum`/`sumByKey` over `reduce`/`reduceByKey` for basic data types. They use Algebird `Semigroup`s and are often more optimized than hard coded reduce functions.
+* Use Scio REPL to get familiar with Scio and perform ad-hoc experiments, but don't use it as a replacement for unit tests.
+* Use Bigtable or Datastore depending on [requirements](https://github.com/spotify/scio/wiki/Bigtable#bigtable-vs-datastore) for serving pipeline output to production services.
+* For streaming jobs with periodically updated state, i.e. log decoration with metadata, keep (and update) states in Bigtable, and do look ups from the streaming job (read more about [Bigtable key structure](https://github.com/spotify/scio/wiki/Bigtable#key-structure)).
