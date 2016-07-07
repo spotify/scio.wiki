@@ -16,6 +16,8 @@
   - [[Type Safe BigQuery]]
   - [[HDFS]]
   - [[Bigtable]]
+  - [[Avro]]
+  - [[Protobug]]
 - Extras:
   - [[Algebird]]
 - Development:
