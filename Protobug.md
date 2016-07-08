@@ -4,7 +4,8 @@ Scio comes with custom and efficient support for reading Protobuf files via `pro
 
 ```
 # FooBarProto is a Protobuf generated class (must be a subclass of Protobuf's `Message`)
-sc.protobufFile[FooBarProto]("gs://path-to-data/lake/part-*.protobuf.avro").map( message => ... )
+sc.protobufFile[FooBarProto]("gs://path-to-data/lake/part-*.protobuf.avro")
+  .map( message => ... )
 # `message` is of type FooBarProto
 ``` 
 
