@@ -17,7 +17,7 @@
   - [[HDFS]]
   - [[Bigtable]]
   - [[Avro]]
-  - [[Protobug]]
+  - [[Protobuf]]
 - Extras:
   - [[Algebird]]
 - Development:
