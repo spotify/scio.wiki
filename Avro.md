@@ -40,8 +40,8 @@ sc.map(<build generic Avro records>)
 
 ## Rules for schema evolution
 
-* Unless impossible, always provide default value for your fields.
-* New field has to have a default value.
+* Unless impossible, provide default values for your fields.
+* New field must have a default value.
 * You can only delete field which has default value.
 * Do not change data type of an existing fields - if needed add new field to the schema.
 * Do not rename existing fields - if needed use aliases.
