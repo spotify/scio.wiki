@@ -48,6 +48,6 @@ sc.map(<build generic Avro records>)
 
 ## Common issues/guidelines
 
-* Follow Avro guidelines (specifically schema evolution [one](https://github.com/spotify/scio/wiki/Avro#rules-for-schema-evolution))
+* Follow Avro [guidelines](http://avro.apache.org/docs/current/spec.html) (specifically schema evolution [one](https://github.com/spotify/scio/wiki/Avro#rules-for-schema-evolution))
 * Wherever possible use Specific records
 * Use `Builder` pattern to construct Avro records
