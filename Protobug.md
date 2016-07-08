@@ -23,7 +23,9 @@ sc.map(<build a protobuf message>)
   .saveAsProtobufFile("gs://path-to-data/lake/protos-out")
 ```
 
-## ScalaPB
+## Common issues
+
+### ScalaPB
 
 If you end up using [ScalaPB](https://github.com/trueaccord/ScalaPB), make sure to use java based message class as input/output type, Scala based message class does not inherit from Protobuf's Message class. To generate both Scala and Java classes add (to your `build.sbt`):
 
