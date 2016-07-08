@@ -38,10 +38,12 @@ sc.map(<build generic Avro records>)
   .saveAsAvroFile("gs://path-to-data/lake/output", schema = yourAvroSchema)
 ```
 
-## Rules for changing schema
+## Rules for schema evolution
 
-* Fields must have default value. If you do not provide a default value for a field, you cannot delete that field from your schema.
-* Do not change data type of an existing fields - if needed at new field to the schema.
+* Unless impossible, always provide default value for your fields.
+* New field has to have a default value.
+* You can only delete field which has default value.
+* Do not change data type of an existing fields - if needed add new field to the schema.
 * Do not rename existing fields - if needed use aliases.
 
 ## Common issues/guidelines
