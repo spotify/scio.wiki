@@ -31,5 +31,5 @@ If you end up using [ScalaPB](https://github.com/trueaccord/ScalaPB), make sure 
 
 ```scala
 import com.trueaccord.scalapb.{ScalaPbPlugin => PB}
-PB.javaConversions in PB.protobufConfig := true,
+PB.javaConversions in PB.protobufConfig := true
 ```
