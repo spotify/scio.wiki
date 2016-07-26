@@ -73,6 +73,10 @@ p.map(kv => Result(kv._1, kv._2)).saveAsTypedBigQuery(args("output"))
 
 Note that Scio uses [Macro Annotations](http://docs.scala-lang.org/overviews/macros/annotations.html) and [Macro Paradise](http://docs.scala-lang.org/overviews/macros/paradise.html) plugin to implement annotations. You need to add Macro Paradise plugin to your scala compiler as described here [http://docs.scala-lang.org/overviews/macros/paradise.html](http://docs.scala-lang.org/overviews/macros/paradise.html)
 
+### How to make type-safe BigQuery case classes work in IntelliJ IDEA?
+
+See [[BigQueryType and IntelliJ IDEA]]
+
 ## Common issues
 
 ### How do I fix `SocketTimeoutException` with BigQuery?
