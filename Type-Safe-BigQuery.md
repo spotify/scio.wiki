@@ -195,4 +195,4 @@ bq.writeTypedRows("project-id:dataset-id.table-id", rows.toList)
 
 ### BigQueryType and IntelliJ IDEA
 
-See [[BigQueryType and IntelliJ IDEA]] for making IntelliJ happy with type safe BigQuery.
+See [[FAQ#how-to-make-intellij-idea-work-with-type-safe-bigquery-classes]] for making IntelliJ happy with type safe BigQuery.
