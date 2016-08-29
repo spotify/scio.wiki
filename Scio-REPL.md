@@ -18,14 +18,14 @@ brew install scio
 The easiest way to start with Scio REPL is to download the latest release jar and run it:
 
 ```
-$ wget https://github.com/spotify/scio/releases/download/v0.1.9/scio-repl-0.1.9.jar
-$ java -jar scio-repl-0.1.9.jar
+$ wget https://github.com/spotify/scio/releases/download/v0.2.0/scio-repl-0.2.0.jar
+$ java -jar scio-repl-0.2.0.jar
 Welcome to
                  _____
     ________________(_)_____
     __  ___/  ___/_  /_  __ \
     _(__  )/ /__ _  / / /_/ /
-    /____/ \___/ /_/  \____/   version 0.1.9
+    /____/ \___/ /_/  \____/   version 0.2.0
 
 Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_74)
 Type in expressions to have them evaluated.
@@ -110,7 +110,7 @@ Each Scio context is associated with one and only one pipeline. The previous ins
 To create a Scio context for Google Cloud Dataflow service, add Dataflow pipeline options when starting the REPL. The same options will also be used by `:newScio` when creating new context. For example:
 
 ```
-$ java -jar scio-repl-0.1.9.jar \
+$ java -jar scio-repl-0.2.0.jar \
 > --project=<project-id> \
 > --stagingLocation=<stagin-dir> \
 > --runner=BlockingDataflowPipelineRunner
@@ -119,7 +119,7 @@ Welcome to
     ________________(_)_____
     __  ___/  ___/_  /_  __ \
     _(__  )/ /__ _  / / /_/ /
-    /____/ \___/ /_/  \____/   version 0.1.9
+    /____/ \___/ /_/  \____/   version 0.2.0
 
 Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_74)
 Type in expressions to have them evaluated.
@@ -155,7 +155,7 @@ Local Scio context available as 'lsc'
 In this example we will read some data from BigQuery and process it in Dataflow. We shall count number of tornadoes per month from a public sample dataset. Scio will do its best to find your configured Google Cloud project, but you can also specify it explicitly via `-Dbigquery.project` option.
 
 ```
-$ java -jar -Dbigquery.project=<project-id> scio-repl-0.1.9.jar \
+$ java -jar -Dbigquery.project=<project-id> scio-repl-0.2.0.jar \
 > --project=<project-id> \
 > --stagingLocation=<stagin-dir> \
 > --runner=BlockingDataflowPipelineRunner
@@ -164,7 +164,7 @@ Welcome to
     ________________(_)_____
     __  ___/  ___/_  /_  __ \
     _(__  )/ /__ _  / / /_/ /
-    /____/ \___/ /_/  \____/   version 0.1.9
+    /____/ \___/ /_/  \____/   version 0.2.0
 
 Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_74)
 Type in expressions to have them evaluated.
@@ -251,7 +251,7 @@ scio> sc.close()
 When using REPL and Dataflow service consider using the non-blocking [`DataflowPipelineRunner`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/runners/DataflowPipelineRunner) for a more interactive experience. To start:
 
 ```
-java -jar scio-repl-0.1.9.jar \
+java -jar scio-repl-0.2.0.jar \
 > --project=<project-id> \
 > --stagingLocation=<stagin-dir> \
 > --runner=DataflowPipelineRunner
@@ -260,7 +260,7 @@ Welcome to
     ________________(_)_____
     __  ___/  ___/_  /_  __ \
     _(__  )/ /__ _  / / /_/ /
-    /____/ \___/ /_/  \____/   version 0.1.9
+    /____/ \___/ /_/  \____/   version 0.2.0
 
 Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_74)
 Type in expressions to have them evaluated.
@@ -304,13 +304,13 @@ Whenever possible leverage BigQuery! [`@BigQueryType`](http://spotify.github.io/
  integration with BigQuery inside Scio. Here is example of using the annotations and BigQuery client to read and write typed data directly without Scio context.
 
 ```
-$ java -jar -Dbigquery.project=<project-id> scio-repl-0.1.9.jar
+$ java -jar -Dbigquery.project=<project-id> scio-repl-0.2.0.jar
 Welcome to
                  _____
     ________________(_)_____
     __  ___/  ___/_  /_  __ \
     _(__  )/ /__ _  / / /_/ /
-    /____/ \___/ /_/  \____/   version 0.1.9
+    /____/ \___/ /_/  \____/   version 0.2.0
 
 Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_74)
 Type in expressions to have them evaluated.
@@ -341,13 +341,13 @@ simply increase the size of the heap - be reasonable about the amount of data an
 Example of REPL startup with 2GiB of heap size:
 
 ```
-$ java -Xmx2g -jar scio-repl-0.1.9.jar
+$ java -Xmx2g -jar scio-repl-0.2.0.jar
 Welcome to
                  _____
     ________________(_)_____
     __  ___/  ___/_  /_  __ \
     _(__  )/ /__ _  / / /_/ /
-    /____/ \___/ /_/  \____/   version 0.1.9
+    /____/ \___/ /_/  \____/   version 0.2.0
 
 Using Scala version 2.11.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_74)
 

@@ -52,7 +52,7 @@ $ sbt 'project scio-hdfs' assembly
 ```
 Start Scio REPL:
 ```
-$ java -cp scio-repl/target/scala-2.11/scio-repl-0.1.10-SNAPSHOT.jar:scio-hdfs/target/scala-2.11/scio-hdfs-assembly-0.1.10-SNAPSHOT.jar:hadoop-conf.jar com.spotify.scio.repl.ScioShell
+$ java -cp scio-repl/target/scala-2.11/scio-repl-0.2.1-SNAPSHOT.jar:scio-hdfs/target/scala-2.11/scio-hdfs-assembly-0.2.1-SNAPSHOT.jar:hadoop-conf.jar com.spotify.scio.repl.ScioShell
 ```
 
 ## Common issues
