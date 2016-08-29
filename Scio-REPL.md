@@ -4,7 +4,16 @@ The Scio REPL is an extension of the Scala REPL, with added functionality that a
 
 ## Quick start
 
-### Prebuild REPL jar
+You can either install Scio REPL via our [Homebrew tap](https://github.com/spotify/homebrew-public) on a Mac or download the pre-built jar on other platforms.
+
+### Homebrew
+
+```bash
+brew tap spotify/public
+brew install scio
+```
+
+### Pre-built jar
 
 The easiest way to start with Scio REPL is to download the latest release jar and run it:
 
@@ -30,7 +39,7 @@ scio>
 
 A [`ScioContext`](http://spotify.github.io/scio/#com.spotify.scio.ScioContext) is created on REPL startup as `sc` and a starting point to most operations. Use `tab` completion, history and other REPL goodies to play around.
 
-### Start from SBT console (ONLY scala `2.11.x`)
+### Start from SBT console (Scala `2.11.x` only)
 
 ```
 $ git clone git@github.com:spotify/scio.git
