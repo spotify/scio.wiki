@@ -101,12 +101,12 @@ addCompilerPlugin("org.scalamacros" % "paradise" % "2.1.0" cross CrossVersion.fu
 You may need a few extra settings to use BigQuery queries as pipeline input.
 
 ```
-sbt -Dbigquery.project=<PROJECT-NAME> -Dbigquery.staging_dataset.location=<LOCATION>
+sbt -Dbigquery.project=<PROJECT-NAME>
 ```
 
 - `bigquery.project`: GCP project to make BigQuery requests with at compile time.
-- `bigquery.staging_dataset.location`: Geographical location for BigQuery staging dataset, e.g. `US`, `EU`, must be the same as source tables and GCS buckets.
 - `bigquery.secret`: By default the credential in Google Cloud SDK will be used. A JSON secret file can be used instead with `-Dbigquery.secret=secret.json`.
+- `bigquery.staging_dataset.location`: ~~Geographical location for BigQuery staging dataset, e.g. `US`, `EU`, must be the same as source tables and GCS buckets.~~ This is removed in v0.2.1.
 
 ### Options
 
