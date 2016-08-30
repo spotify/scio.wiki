@@ -11,6 +11,7 @@ You can either install Scio REPL via our [Homebrew tap](https://github.com/spoti
 ```bash
 brew tap spotify/public
 brew install scio
+scio-repl
 ```
 
 ### Pre-built jar
