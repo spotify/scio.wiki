@@ -152,7 +152,7 @@ Due to issue [SCL-8834](https://youtrack.jetbrains.com/oauth?state=%2Fissue%2FSC
 
 #### IDEA Plugin
 
-Inside IntelliJ, `Preferences` -> `Plugins` -> `Browse repositories ...` and search `Scio`. Install the plugin, restart IntelliJ, recompile the project. Plugin requires Scio >= `0.2.2`. More [here](https://github.com/spotify/scio-idea-plugin#scio-idea-plugin).
+Inside IntelliJ, `Preferences` -> `Plugins` -> `Browse repositories ...` and search `Scio`. Install the plugin, restart IntelliJ, recompile the project. Plugin requires Scio >= `0.2.2`. More info [here](https://github.com/spotify/scio-idea-plugin#scio-idea-plugin).
 
 #### Use case class from `@BigQueryType.toTable`
 
