@@ -4,10 +4,19 @@ Scio aims to be a thin wrapper on top of Dataflow/Beam while offering idiomatic 
 
 - [`ScioContext`](http://spotify.github.io/scio/#com.spotify.scio.ScioContext) wraps [`Pipeline`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/Pipeline)
 - [`SCollection`](http://spotify.github.io/scio/#com.spotify.scio.values.SCollection) wraps [`PCollection`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/values/PCollection)
+- [`ScioResult`](http://spotify.github.io/scio/#com.spotify.scio.ScioResult) wraps [`PipelineResult`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/PipelineResult)
 - Most [`PTransform`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/transforms/PTransform) are implemented as idiomatic Scala methods on `SCollection` e.g. `map`, `flatMap`, `filter`, `reduce`.
 - [`PairSCollectionFunctions`](http://spotify.github.io/scio/#com.spotify.scio.values.PairSCollectionFunctions) and [`DoubleSCollectionFunctions`](http://spotify.github.io/scio/#com.spotify.scio.values.DoubleSCollectionFunctions) are specialized version of `SCollection` implemented via the Scala "[pimp my library](https://coderwall.com/p/k_1jzw/scala-s-pimp-my-library-pattern-example)" pattern.
 - An `SCollection[(K, V)]` is automatically converted to a `PairSCollectionFunctions` which provides key-value operations, e.g. `groupByKey`, `reduceByKey`, `cogroup`, `join`.
 - An `SCollection[Double]` is automatically converted to a `DoubleSCollectionFunctions` which provides statistical operations, e.g. `stddev`, `variance`.
+
+## ScioContext, PipelineOptions, Args and ScioResult
+
+- Dataflow/Beam uses [`PipelineOptions`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/options/PipelineOptions.html) and its subclasses to parse command line arguments. Users have to extend the interface for their application level arguments.
+- Scalding uses [`Args`](http://twitter.github.io/scalding/#com.twitter.scalding.Args) to parse application arguments in a more generic and boilerplate free style.
+- `ScioContext` has a `parseArguments` method that takes an `Array[String]` of command line arguments, parses Dataflow/Beam specific ones into a `PipelineOptions`, and application specific ones into an `Args`, and returns the `(PipelineOptions, Args)`.
+- `ContextAndArgs` is a short cut to create a `(ScioContext, Args)`.
+- `ScioResult` can be used to access accumulator values and job state.
 
 ## IO
 
