@@ -17,6 +17,7 @@ Scio is being donated to Apache Beam as a Scala DSL ([BEAM-302](https://issues.a
 ## Documentation
 - [ScalaDocs](http://spotify.github.com/scio) - current API documentation
 - [[Scio REPL]] - tutorial for the interactive Scio REPL
+- [[Scio, Dataflow and Beam]] - how Scio concepts map to Dataflow and Beam
 - [[Scio, Scalding and Spark]] - comparison of these frameworks
 - [[Scio data guideline]] - guideline for common problems
 - [[FAQ]] - frequently asked questions
