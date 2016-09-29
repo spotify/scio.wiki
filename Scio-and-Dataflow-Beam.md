@@ -1,4 +1,4 @@
-Scio aims to be a thin wrapper on top of Dataflow/Beam while offering idiomatic Scala style API. Also see [[Scio,-Scalding-and-Spark]] for a comparison of these similar APIs.
+Scio aims to be a thin wrapper on top of Dataflow/Beam while offering idiomatic Scala style API. Also see this [page](Scio,-Scalding-and-Spark) for a comparison of these similar APIs.
 
 ## Basics
 
