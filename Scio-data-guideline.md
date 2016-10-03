@@ -7,3 +7,4 @@ Here are some common guidelines for building efficient, cost-effective, and main
 * Use Scio REPL to get familiar with Scio and perform ad-hoc experiments, but don't use it as a replacement for unit tests.
 * Use Bigtable or Datastore depending on [requirements](https://github.com/spotify/scio/wiki/Bigtable#bigtable-vs-datastore) for serving pipeline output to production services.
 * For streaming jobs with periodically updated state, i.e. log decoration with metadata, keep (and update) states in Bigtable, and do look ups from the streaming job (read more about [Bigtable key structure](https://github.com/spotify/scio/wiki/Bigtable#key-structure)).
+* If doing expensive joins, and you see the job getting stuck, try changing the machine type to n1-standard-4 and reducing the number of max workers.
