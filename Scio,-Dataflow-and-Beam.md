@@ -18,12 +18,6 @@ Scio aims to be a thin wrapper on top of Dataflow/Beam while offering idiomatic 
 - `ContextAndArgs` is a short cut to create a `(ScioContext, Args)`.
 - `ScioResult` can be used to access accumulator values and job state.
 
-## ByKey operations
-
-- Dataflow/Beam `ByKey` transforms require `PCollection[KV[K, V]]` inputs while Scio uses `SCollection[(K, V)]`
-- Hence every `ByKey` transform in `PairSCollectionFunctions` converts Scala `(K, V)` to `KV[K, V]` before and vice versa afterwards. However these are lightweight wrappers and the JVM should be able to optimize them.
-- `PairSCollectionFunctions` also converts `java.lang.Iterable[V]` and `java.util.List[V]` to `scala.Iterable[V]` in some cases.
-
 ## IO
 
 - Most [`IO`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/io/package-summary.html) Read transforms are implemented as methods on `ScioContext`, e.g. `avroFile`, `textFile`, `bigQueryTable`.
@@ -31,7 +25,13 @@ Scio aims to be a thin wrapper on top of Dataflow/Beam while offering idiomatic 
 - These IO operations also detects when the `ScioContext` is running in a [`JobTest`](http://spotify.github.io/scio/#com.spotify.scio.testing.JobTest$) and manages test IO in memory.
 - Write options also return a `Future[Tap[T]]` where [`Tap`](http://spotify.github.io/scio/#com.spotify.scio.io.Tap) abstract away the logic of reading the dataset directly as an `Iterator[T]` or re-opening it in another `ScioContext`. The `Future` is complete once the job finishes. This can be used to do light weight pipeline orchestration e.g. [WordCountOrchestration.scala](../tree/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/WordCountOrchestration.scala).
 
-## Coder
+## ByKey operations
+
+- Dataflow/Beam `ByKey` transforms require `PCollection[KV[K, V]]` inputs while Scio uses `SCollection[(K, V)]`
+- Hence every `ByKey` transform in `PairSCollectionFunctions` converts Scala `(K, V)` to `KV[K, V]` before and vice versa afterwards. However these are lightweight wrappers and the JVM should be able to optimize them.
+- `PairSCollectionFunctions` also converts `java.lang.Iterable[V]` and `java.util.List[V]` to `scala.Iterable[V]` in some cases.
+
+## Coders
 
 - Dataflow/Beam uses [`Coder`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/coders/Coder) for (de)serializing elements in a `PCollection` during shuffle. There are built-in coders for Java primitive types, collections, and common types in GCP like Avro, ProtoBuf, BigQuery `TableRow`, Datastore `Entity`.
 - `PCollection` uses [`TypeToken`](https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/reflect/TypeToken.html) from [Guava reflection](https://github.com/google/guava/wiki/ReflectionExplained) and [`TypeDescriptor`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/values/TypeDescriptor) to workaround Java type erasure and retrieve type information of elements. This may not always work but there is a `PCollection#setCoder` method to override.
