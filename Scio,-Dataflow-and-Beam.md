@@ -18,6 +18,12 @@ Scio aims to be a thin wrapper on top of Dataflow/Beam while offering idiomatic 
 - `ContextAndArgs` is a short cut to create a `(ScioContext, Args)`.
 - `ScioResult` can be used to access accumulator values and job state.
 
+## ByKey operations
+
+- Dataflow/Beam `ByKey` transforms require `PCollection[KV[K, V]]` inputs while Scio uses `SCollection[(K, V)]`
+- Hence every `ByKey` transform in `PairSCollectionFunctions` converts Scala `(K, V)` to `KV[K, V]` before and vice versa afterwards. However these are lightweight wrappers and the JVM should be able to optimize them.
+- `PairSCollectionFunctions` also converts `java.lang.Iterable[V]` and `java.util.List[V]` to `scala.Iterable[V]` in some cases.
+
 ## IO
 
 - Most [`IO`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/io/package-summary.html) Read transforms are implemented as methods on `ScioContext`, e.g. `avroFile`, `textFile`, `bigQueryTable`.
@@ -27,7 +33,7 @@ Scio aims to be a thin wrapper on top of Dataflow/Beam while offering idiomatic 
 
 ## Coder
 
-- Dataflow uses [`Coder`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/coders/Coder) for (de)serializing elements in a `PCollection` during shuffle. There are built-in coders for Java primitive types, collections, and common types in GCP like Avro, ProtoBuf, BigQuery `TableRow`, Datastore `Entity`.
+- Dataflow/Beam uses [`Coder`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/coders/Coder) for (de)serializing elements in a `PCollection` during shuffle. There are built-in coders for Java primitive types, collections, and common types in GCP like Avro, ProtoBuf, BigQuery `TableRow`, Datastore `Entity`.
 - `PCollection` uses [`TypeToken`](https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/reflect/TypeToken.html) from [Guava reflection](https://github.com/google/guava/wiki/ReflectionExplained) and [`TypeDescriptor`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/values/TypeDescriptor) to workaround Java type erasure and retrieve type information of elements. This may not always work but there is a `PCollection#setCoder` method to override.
 - Twitter's [chill](https://github.com/twitter/chill) library uses [kryo](https://github.com/EsotericSoftware/kryo) to automatically derive serializers for Java types and also includes serializers for common Scala types. Scio fallbacks to [`KryoAtomicCoder`](https://github.com/spotify/scio/blob/master/scio-core/src/main/scala/com/spotify/scio/coders/KryoAtomicCoder.scala) when a built-in one isn't available.
 - A coder may be non-deterministic if `Coder#verifyDeterministic` throws an exception. Any data type with such a coder cannot be used as a key in `ByKey` operations. However `KryoAtomicCoder` assumes all types are deterministic for simplicity so it's up to the user's discretion to not avoid non-deterministic types e.g. tuples or case classes with doubles as keys.
