@@ -122,4 +122,11 @@ For pipeline execution parameters and optimization, see the following documents.
 - [Specifying Pipeline Execution Parameters](https://cloud.google.com/dataflow/pipelines/specifying-exec-params)
 - [Service Optimization and Execution](https://cloud.google.com/dataflow/service/dataflow-service-desc)
 
-More Dataflow pipeline specific options available can be found in [`DataflowPipelineOptions`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/options/DataflowPipelineOptions) and super interfaces. Some more useful ones are from [`DataflowPipelineWorkerPoolOptions`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/options/DataflowPipelineWorkerPoolOptions), including `numWorkers`, `maxNumWorkers`, `diskSizeGb`, `workerMachineType` and `network`.
+The defaults should work well for most cases but we sometimes tune the following parameters manually.
+- `workerMachineType` - start with smaller types like `n1-standard-1` and go up if you run into memory problem. `n1-standard-4` works well for a lot of our memory hungry jobs.
+- `maxNumWorkers` - avoid setting it to too high, i.e. 1000 or close to quota, since that reduces available instances for other jobs and more workers means more expensive shuffle.
+- `diskSizeGb` - increase this if you run into disk space problem during shuffle, or alternatively optimize code by replacing `groupByKey` with `reduceByKey` or `sumByKey`.
+- `workerDiskType` - specify SSD for jobs with really expensive shuffles. See a list of disk types [here](https://cloud.google.com/compute/docs/reference/latest/diskTypes). Also see this [page](https://cloud.google.com/compute/docs/disks/performance) about persistent disk size and type.
+- `network` - specify this if you use VPN to communicate with external services, e.g. HDFS on an on-premise cluster.
+
+More Dataflow pipeline specific options available can be found in [`DataflowPipelineOptions`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/options/DataflowPipelineOptions) and super interfaces. Some more useful ones are from [`DataflowPipelineWorkerPoolOptions`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/options/DataflowPipelineWorkerPoolOptions).
