@@ -111,17 +111,15 @@ sbt -Dbigquery.project=<PROJECT-NAME>
 
 ### Options
 
-The following options can be specified when running a job on Google Cloud Dataflow service.
+The following options should be specified when running a job on Google Cloud Dataflow service.
 
-- `--project` - Google Cloud Platform project id to use when launching jobs.
-- `--stagingLocation` - GCS path for staging local files, e.g. `gs://bucket/object`. Must be a valid Cloud Storage URL, beginning with the prefix "gs://".
-- `--zone` - GCE [availability zone](https://cloud.google.com/compute/docs/zones) for launching workers. It should be in the same region as the BigQuery datasets and GCS bucket.
+- `--project` - The project ID for your Google Cloud Project. This is required if you want to run your pipeline using the Cloud Dataflow managed service.
+- `--stagingLocation` - Google Cloud Storage path for staging local files. Must be a valid Cloud Storage URL, beginning with `gs://`.
+- `--zone` - The Compute Engine [availability zone](https://cloud.google.com/compute/docs/zones) for launching worker instances to run your pipeline.
 
-More Dataflow pipeline specific options available can be found in [`DataflowPipelineOptions`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/options/DataflowPipelineOptions) and super interfaces. Some more useful ones are from [`DataflowPipelineWorkerPoolOptions`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/options/DataflowPipelineWorkerPoolOptions):
+For pipeline execution parameters and optimization, see the following documents.
 
-- `--numWorkers`: Number of workers to use when executing the Dataflow job.
-- `--autoscalingAlgorithm`: [Experimental] The autoscaling algorithm to use for the workerpool. `NONE`: does not change the size of the worker pool. `THROUGHPUT_BASED`: Autoscale the workerpool based on throughput (up to maxNumWorkers). (default=`NONE`)
-- `--maxNumWorkers`: [Experimental] The maximum number of workers to use when using workerpool autoscaling. (default=20)
-- `--diskSizeGb`: Remote worker disk size, in gigabytes, or 0 to use the default size.
-- `--workerMachineType`: Machine type to create Dataflow worker VMs as. See [machine-types](https://cloud.google.com/compute/docs/machine-types) for a list of valid options. If unset, the Dataflow service will choose a reasonable default.
-- `--network`/`--subnetwork`: GCE [network/subnetwork](https://cloud.google.com/compute/docs/networking) for launching workers.
+- [Specifying Pipeline Execution Parameters](https://cloud.google.com/dataflow/pipelines/specifying-exec-params)
+- [Service Optimization and Execution](https://cloud.google.com/dataflow/service/dataflow-service-desc)
+
+More Dataflow pipeline specific options available can be found in [`DataflowPipelineOptions`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/options/DataflowPipelineOptions) and super interfaces. Some more useful ones are from [`DataflowPipelineWorkerPoolOptions`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/options/DataflowPipelineWorkerPoolOptions), including `numWorkers`, `maxNumWorkers`, `diskSizeGb`, `workerMachineType` and `network`.
