@@ -43,8 +43,8 @@ For more examples see:
 
 ### What are the different types of joins and their performance implication?
 
-- Inner (`a.join(b)`), left (`a.leftOuterJoin(b)`), outer (`a.fullOuterJoin(b)`) performs better with a large LHS. So `a` should be the larger data set with potentially more hot keys, i.e. key with many values.
-- `join`/`leftOuterJoin` may be replaced by `hashJoin`/`leftHashJoin` if the RHS is small enough to fit in memory (e.g. < 1GB). The RHS is used as a multi-map side input for the LHS.
+- Inner (`a.join(b)`), left (`a.leftOuterJoin(b)`), outer (`a.fullOuterJoin(b)`) performs better with a large LHS. So `a` should be the larger data set with potentially more hot keys, i.e. key with many values. Every key-value pair from every input is shuffled.
+- `join`/`leftOuterJoin` may be replaced by `hashJoin`/`leftHashJoin` if the RHS is small enough to fit in memory (e.g. < 1GB). The RHS is used as a multi-map side input for the LHS. No shuffle is performed.
 - Consider `skewedJoin` if some keys on the LHS are extremely hot.
 - Consider `cogroup` if you need to access value groups of each key.
 - [`MultiJoin`](http://spotify.github.io/scio/#com.spotify.scio.util.MultiJoin$) supports inner, left, outer join and cogroup of up to 22 inputs.
