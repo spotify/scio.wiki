@@ -41,6 +41,14 @@ For more examples see:
 - https://github.com/spotify/scio/tree/master/scio-examples/src/test/scala/com/spotify/scio/examples
 - https://github.com/spotify/big-data-rosetta-code/tree/master/src/test/scala/com/spotify/bdrc/testing
 
+### What are the different types of joins and their performance implication?
+
+- Inner (`a.join(b)`), left (`a.leftOuterJoin(b)`), outer (`a.fullOuterJoin(b)`) favors large LHS. So `a` should be the larger data set with potentially more hot keys (key with many values).
+- `join`/`leftOuterJoin` may be replaced by `hashJoin`/`leftHashJoin` if the RHS is small enough to fit in memory (e.g. < 1GB). The RHS is used as a multi-map side input for the LHS.
+- Consider `skewedJoin` if some keys on the LHS are extremely hot.
+- Consider `cogroup` if you need to access value groups of each key.
+- [`MultiJoin`](http://spotify.github.io/scio/#com.spotify.scio.util.MultiJoin$) supports inner, left, outer join and cogroup of up to 22 inputs.
+
 ### How do I use [Algebird](https://github.com/twitter/algebird) in Scio?
 
 Algebird is Twitter's abstract algebra library for parallel aggregation and approximation. One can use Algebird `Aggregator`s and `Semigroup`s with `SCollection[T]` and `SCollection[(K, V)]`. See this [wiki page](https://github.com/spotify/scio/wiki/Algebird) for more details.
