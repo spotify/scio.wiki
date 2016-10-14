@@ -43,11 +43,12 @@ For more examples see:
 
 ### What are the different types of joins and their performance implication?
 
-- Inner (`a.join(b)`), left (`a.leftOuterJoin(b)`), outer (`a.fullOuterJoin(b)`) favors large LHS. So `a` should be the larger data set with potentially more hot keys (key with many values).
+- Inner (`a.join(b)`), left (`a.leftOuterJoin(b)`), outer (`a.fullOuterJoin(b)`) performs better with a large LHS. So `a` should be the larger data set with potentially more hot keys, i.e. key with many values.
 - `join`/`leftOuterJoin` may be replaced by `hashJoin`/`leftHashJoin` if the RHS is small enough to fit in memory (e.g. < 1GB). The RHS is used as a multi-map side input for the LHS.
 - Consider `skewedJoin` if some keys on the LHS are extremely hot.
 - Consider `cogroup` if you need to access value groups of each key.
 - [`MultiJoin`](http://spotify.github.io/scio/#com.spotify.scio.util.MultiJoin$) supports inner, left, outer join and cogroup of up to 22 inputs.
+- For multi-joins larger inputs should be on the left, e.g. `a >= b >= c >= d` in `MultiJoin(a, b, c, d)`.
 
 ### How do I use [Algebird](https://github.com/twitter/algebird) in Scio?
 
