@@ -2,6 +2,7 @@
 - Go to [oss.sonatype.org](https://oss.sonatype.org/), find the staging repository, "close" and "release"
 - `git push`
 - `git push --tags`
+- Run `sbt ghpagesPushSite` to update documentation
 - Pick a release name from [here](https://en.wikipedia.org/wiki/List_of_Latin_phrases_(full))
 - When the tag build completes, update release notes with name and change log
 - Update [homebrew formula](https://github.com/spotify/homebrew-public/blob/master/scio.rb)
