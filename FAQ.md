@@ -48,7 +48,7 @@ For more examples see:
 - Consider `skewedJoin` if some keys on the LHS are extremely hot.
 - Consider `cogroup` if you need to access value groups of each key.
 - [`MultiJoin`](http://spotify.github.io/scio/#com.spotify.scio.util.MultiJoin$) supports inner, left, outer join and cogroup of up to 22 inputs.
-- For multi-joins larger inputs should be on the left, e.g. `a >= b >= c >= d` in `MultiJoin(a, b, c, d)`.
+- For multi-joins larger inputs should be on the left, e.g. `size(a) >= size(b) >= size(c) >= size(d)` in `MultiJoin(a, b, c, d)`.
 
 ### How do I use [Algebird](https://github.com/twitter/algebird) in Scio?
 
