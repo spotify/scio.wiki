@@ -6,7 +6,7 @@
 
 ## Documentation
 
-- [Gettings Started](https://github.com/spotify/scio/wiki)
+- [Getting Started](https://github.com/spotify/scio/wiki)
 - [[Scio REPL]]
 - [[Scio, Dataflow and Beam]]
 - [[Scio, Scalding and Spark]]
