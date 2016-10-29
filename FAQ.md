@@ -79,11 +79,13 @@ Also see this [blog article](https://dzone.com/articles/scala-comprehensions-opt
 
 Scio exposes a few things to allow easy integration with native Dataflow Java SDK API, notably:
 
-- `ScioContext#applyTransform` to apply a `PTransform[_ >: PBegin, PCollection[T]]` (source) and get a `SCollection[T]`.
+- `ScioContext#customInput` to apply a `PTransform[_ >: PBegin, PCollection[T]]` (source) and get a `SCollection[T]`.
 - `SCollection#applyTransform` to apply a `PTransform[_ >: PCollection[T], PCollection[U]]` and get a `SCollection[U]`
-- `SCollection#applyTransform` to apply a `PTransform[_ >: PCollection[T], PDone]` (sink) and get a `PDone`.
+- `SCollection#saveAsCustomOutput` to apply a `PTransform[_ >: PCollection[T], PDone]` (sink) and get a `Future[Tap[T]]`.
 
 See [DataflowExample.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/DataflowExample.scala) for more details.
+
+Custom I/O can also be tested via the [`JobTest`](http://spotify.github.io/scio/#com.spotify.scio.testing.JobTest$) harness.
 
 ### What does "Cannot prove that `T1` <:< `T2`" mean?
 
