@@ -155,7 +155,7 @@ scio> println(Row.toPrettyString(2))
   thunder: Boolean,
   tornado: Boolean)
 ```
-In addition, `BigQueryType.fromTable` and `BigQueryTable.fromQuery` generate `table: TableReference` and `query: String` respectively that refers to parameters in the original annotation.
+In addition, `BigQueryType.fromTable` and `BigQueryTable.fromQuery` generate `table: String` and `query: String` respectively that refers to parameters in the original annotation.
 
 ## Using type safe BigQuery
 
