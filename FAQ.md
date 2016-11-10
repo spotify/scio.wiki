@@ -27,6 +27,18 @@ Because of these limitations and performance reasons, make sure `--zone`, `--sta
 
 ## Programming questions
 
+### How do I combine multiple input sources (eg. different BigQuery tables, files located in different GCS buckets)?
+
+You can combine `SCollection`s from different sources into one using the companion method `SCollection.unionAll`, for example:
+
+```
+val (sc, args) = ContextAndArgs(cmdlineArgs)
+
+val collections = Seq("gs://bucket1/data/*.avro", "gs://bucket2/data/*.avro")
+    .map(sc.avroFile[SchemaType](_))
+val all = SCollection.unionAll(collections)
+```
+
 ### How do I unit test pipelines?
 
 Any Scala or Java unit testing frameworks can be used with Scio but we provide some utilities for ScalaTest.
