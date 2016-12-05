@@ -21,6 +21,7 @@
   - [[Protobuf]]
 - Extras:
   - [[Algebird]]
+- [[War stories]]
 - Development:
   - [[Style Guide]]
   - [[How to Release]]
