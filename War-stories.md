@@ -1,4 +1,4 @@
-Anecdote from people that have been through some s...tories.
+Anecdotes from people that have been through some s...tories.
 
 # Template
 
