@@ -117,6 +117,23 @@ p.map(kv => Result(kv._1, kv._2)).saveAsTypedBigQuery(args("output"))
 
 Note that Scio uses [Macro Annotations](http://docs.scala-lang.org/overviews/macros/annotations.html) and [Macro Paradise](http://docs.scala-lang.org/overviews/macros/paradise.html) plugin to implement annotations. You need to add Macro Paradise plugin to your scala compiler as described here [http://docs.scala-lang.org/overviews/macros/paradise.html](http://docs.scala-lang.org/overviews/macros/paradise.html)
 
+### How do I use custom Kryo serializers?
+
+Define a registrar class that extends `IKryoRegistrar` and annotate it with `@KryoRegistrar`. Note that the class name must ends with `KryoRegistrar`, i.e. `MyKryoRegistrar` for Scio to find it.
+
+```
+import com.twitter.chill._
+
+@KryoRegistrar
+class MyKryoRegistrar extends IKryoRegistrar {
+  override def apply(k: Kryo): Unit = {
+    // register serializers for additional classes here
+    k.forClass(new UserRecordSerializer)
+    k.forClass(new AccountRecordSerializer)
+    ...
+  }
+}
+```
 ## Common issues
 
 ### How do I fix `SocketTimeoutException` with BigQuery?
