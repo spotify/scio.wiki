@@ -31,7 +31,7 @@ Because of these limitations and performance reasons, make sure `--zone`, `--sta
 
 You can combine `SCollection`s from different sources into one using the companion method `SCollection.unionAll`, for example:
 
-```
+```scala
 val (sc, args) = ContextAndArgs(cmdlineArgs)
 
 val collections = Seq("gs://bucket1/data/*.avro", "gs://bucket2/data/*.avro")
@@ -121,7 +121,7 @@ Note that Scio uses [Macro Annotations](http://docs.scala-lang.org/overviews/mac
 
 Define a registrar class that extends `IKryoRegistrar` and annotate it with `@KryoRegistrar`. Note that the class name must ends with `KryoRegistrar`, i.e. `MyKryoRegistrar` for Scio to find it.
 
-```
+```scala
 import com.twitter.chill._
 
 @KryoRegistrar
@@ -209,7 +209,7 @@ case class Tornado(tornado: Option[Boolean], month: Long)
 
 You can then paste the `@BigQueryType.toTable` code into your pipeline and use it with `sc.typedBigQuery`.
 
-```
+```scala
 @BigQueryType.toTable
 case class Tornado(tornado: Option[Boolean], month: Long)
 
