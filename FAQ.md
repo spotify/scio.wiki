@@ -136,9 +136,9 @@ class MyKryoRegistrar extends IKryoRegistrar {
 ```
 ## Common issues
 
-### How do I fix `java.io.IOException: Unable to create parent directories of /Applications/IntelliJ IDEA CE.app/Contents/bin/.bigquery/0009a2d435df7fabc48871c7ffcaed9f.schema.json`
+### How do I fix `java.io.IOException: Unable to create parent directories of /Applications/IntelliJ IDEA CE.app/Contents/bin/.bigquery/012345abcdef.schema.json`
 
-This happens when you have IntelliJ bundled with its own JVM. To fix, you can manually configure the bigquery .cache directory as a JVM compiler parameter. On the bottom right of the IntelliJ window, click the icon that looks like a clock, and then "Configure...". Then, edit the JVM parameters to include the line `-Dbigquery.cache.directory=</path/to/repository>/.bigquery`. Then, restart the compile server by clicking on the clock icon -> Stop, and then Start.
+This usually happens to people who run IntelliJ with its bundled JVM. You can either install JDK from [java.com](http://www.java.com/), or override the bigquery `.cache` directory as a JVM compiler parameter. On the bottom right of the IntelliJ window, click the icon that looks like a clock, and then "Configure...". Then, edit the JVM parameters to include the line `-Dbigquery.cache.directory=</path/to/repository>/.bigquery`. Then, restart the compile server by clicking on the clock icon -> Stop, and then Start.
 
 ### How do I fix `SocketTimeoutException` with BigQuery?
 
