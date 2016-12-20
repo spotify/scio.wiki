@@ -77,6 +77,13 @@ This annotation works the other way around. Instead of generating class definiti
 case class Result(user: String, url: String, time: Long)
 ```
 
+Fields in the case class can also be annotated with `@description` which propagates to BigQuery schema.
+
+```scala
+@BigQueryType.toTable
+case class Result(user: String, url: String, @description("Milliseconds since Unix epoch") time: Long)
+```
+
 ### Annotation parameters
 
 Note that due to the nature of Scala macros, only string literals and multi-line strings with optional `.stripMargin` are allowed as parameters to `BigQueryType.fromTable`, `BigQueryType.fromQuery` and `BigQueryType.fromSchema`.
