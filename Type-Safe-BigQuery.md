@@ -81,7 +81,8 @@ Fields in the case class can also be annotated with `@description` which propaga
 
 ```scala
 @BigQueryType.toTable
-case class Result(user: String, url: String, @description("Milliseconds since Unix epoch") time: Long)
+case class Result(user: String, url: String,
+                  @description("Milliseconds since Unix epoch") time: Long)
 ```
 
 ### Annotation parameters
