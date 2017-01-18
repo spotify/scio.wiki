@@ -45,6 +45,12 @@ Scio is being donated to Apache Beam as a Scala DSL ([BEAM-302](https://issues.a
 
 First install the [Google Cloud SDK](https://cloud.google.com/sdk/) and create a [Google Cloud Storage](https://cloud.google.com/storage/) bucket for your project, e.g. `gs://my-bucket`. Make sure it's in the same region as the [BigQuery](https://cloud.google.com/bigquery/) datasets you want to access and where you want Dataflow to launch workers on GCE.
 
+Scio may need Google Cloud's application default credentials when for features like BigQuery. Run the following command to set it up.
+
+```bash
+gcloud auth application-default login
+```
+
 ### Building Scio
 
 Scio is built using [SBT](http://www.scala-sbt.org/). To build Scio and publish artifacts locally, run:
