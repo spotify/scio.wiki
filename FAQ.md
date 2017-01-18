@@ -159,13 +159,19 @@ Scio traverses JVM stack trace to figure out the proper name of each transform, 
 
 ### Invalid default BigQuery credentials
 
-If you don't specify a secret credential file for BigQuery `[1]`, Scio will use your default credentials (via [GoogleCredential.getApplicationDefault](https://github.com/google/google-auth-library-java/blob/master/oauth2_http/java/com/google/auth/oauth2/GoogleCredentials.java#L40)), which:
+If you don't specify a secret credential file for BigQuery `[1]`, Scio will use your default credentials (via [GoogleCredential.getApplicationDefault](https://github.com/google/google-auth-library-java/blob/master/oauth2_http/java/com/google/auth/oauth2/GoogleCredentials.java#L57)), which:
 
-> Returns the Application Default Credentials which are credentials that identify and authorize the whole application. This is the built-in service account if running on Google Compute Engine or the credentials file from the path in the environment variable GOOGLE_APPLICATION_CREDENTIALS.
+> Returns the Application Default Credentials which are used to identify and authorize the whole application. The following are searched (in order) to find the Application Default Credentials:
+- Credentials file pointed to by the {@code GOOGLE_APPLICATION_CREDENTIALS} environment variable
+- Credentials provided by the Google Cloud SDK
+- `gcloud auth application-default login` command
+- Google App Engine built-in credentials
+- Google Cloud Shell built-in credentials
+- Google Compute Engine built-in credentials
 
-If you have issues with your default credentials, double check the `GOOGLE_APPLICATION_CREDENTIALS` environment variable. It's possible that you have some outdated credential file.
+The easiest way to configure it on your local machine is to use the `gcloud auth application-default login` command.
 
-`[1]` Keep in mind that you can specify your credential file via `-Dbigquery.secret` or `GOOGLE_APPLICATION_CREDENTIALS` environment variable.
+`[1]` Keep in mind that you can specify your credential file via `-Dbigquery.secret`.
 
 ### SBT running out of memory
 
