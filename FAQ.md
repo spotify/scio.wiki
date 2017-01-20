@@ -145,7 +145,7 @@ sc.textFile(...)
    .withName("BigWords").filter(_.length > 6)
 ```
 
-In this example, the `map`'s transform name is "MakeUpper" and the filter's is "BigWords". If we later decided that we want to count 6 letter words as "big" too, then we can change it to `_.length > 5`, and because the transform name is the same the job can be updated on the fly. 
+In this example, the `map`'s transform name is "MakeUpper" and the `filter`'s is "BigWords". If we later decided that we want to count 6 letter words as "big" too, then we can change it to `_.length > 5`, and because the transform name is the same the job can be updated on the fly. 
 
 ## Common issues
 
