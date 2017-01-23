@@ -97,7 +97,7 @@ Scio exposes a few things to allow easy integration with native Dataflow Java SD
 
 See [DataflowExample.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/DataflowExample.scala) for more details. Custom I/O can also be tested via the [`JobTest`](http://spotify.github.io/scio/#com.spotify.scio.testing.JobTest$) harness.
 
-### What does "Cannot prove that `T1` <:< `T2`" mean?
+### What does "`Cannot prove that T1 <:< T2`" mean?
 
 Some sink methods have an implicit argument like this which means element type `T` of `SCollection[T]` must be a sub-type of `TableRow` in order to save it to BigQuery. You have to map out elements to the required type before saving.
 
