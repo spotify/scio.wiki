@@ -1,5 +1,6 @@
 Starting from version 0.3.0, Scio will move from Google Cloud [Dataflow Java SDK](https://github.com/GoogleCloudPlatform/DataflowJavaSDK) to [Apache Beam](https://beam.apache.org/) as its core dependencies and will introduce a few breaking changes.
 
+- See this [page](https://cloud.google.com/dataflow/release-notes/release-notes-java-2) for a list of breaking changes from Dataflow Java SDK to Beam
 - `DataflowPipelineRunner` is renamed to `DataflowRunner`
 - Custom IO, i.e. `ScioContext#customInput` and `SCollection#saveAsCustomOutput` now require a `name: String` parameter
 - `BlockingDataflowPipelineRunner` is removed and `ScioContext#close()` will not block execution; use `sc.close().waitUntilFinish()` to retain the blocking behavior
