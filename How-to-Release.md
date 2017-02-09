@@ -1,6 +1,8 @@
 - Run `sbt release` and follow the instructions
-- Go to [oss.sonatype.org](https://oss.sonatype.org/), find the staging repository, "close" and "release"
+- Go to [oss.sonatype.org](https://oss.sonatype.org/), find the staging repository, "close"
 - `git push --tags origin master`
+- Wait for circleci to upload new release artifacts
+- Go to [oss.sonatype.org](https://oss.sonatype.org/), find the closed staging repository, "release"
 - Run `sbt ghpagesPushSite` to update documentation
 - Pick a release name from [here](https://en.wikipedia.org/wiki/List_of_Latin_phrases_(full)) or [here](https://en.wikipedia.org/wiki/List_of_songs_with_Latin_lyrics)
 - When the tag build completes, update release notes with name and change log
