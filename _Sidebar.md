@@ -21,7 +21,9 @@
   - [[Protobuf]]
 - Extras:
   - [[Algebird]]
-- [[War stories]]
 - Development:
   - [[Style Guide]]
   - [[How to Release]]
+- Misc:
+  - [[Apache Beam]]
+  - [[War stories]]
