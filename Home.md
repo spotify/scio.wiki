@@ -26,11 +26,17 @@ Starting from version 0.3.0, Scio move from Dataflow Java SDK to Beam as its cor
   - [[Type safe BigQuery]] - tutorial for the type safe BigQuery API
   - [[HDFS]] - using Scio with HDFS files
   - [[Bigtable]] - using Scio with Bigtable
+  - [[Avro]] - using Scio with Avro files
+  - [[Protobuf]] - using Scio with Protobuf
 - Extras:
   - [[Algebird]]
 - Development:
   - [[Style Guide]]
   - [[How to Release]]
+- Misc:
+  - [[Apache Beam]]
+  - [[War stories]]
+
 - Further readings
   - [The world beyond batch: Streaming 101](https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-101)
   - [The world beyond batch: Streaming 102](https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-102)
