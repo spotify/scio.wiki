@@ -35,7 +35,6 @@ Starting from version 0.3.0, Scio move from Dataflow Java SDK to Beam as its cor
   - [[How to Release]]
 - Misc:
   - [[Apache Beam]]
-  - [[War stories]]
 
 - Further readings
   - [The world beyond batch: Streaming 101](https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-101)
