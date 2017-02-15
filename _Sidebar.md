@@ -26,4 +26,3 @@
   - [[How to Release]]
 - Misc:
   - [[Apache Beam]]
-  - [[War stories]]
