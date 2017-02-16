@@ -8,4 +8,4 @@ Starting from version 0.3.0, Scio will move from Google Cloud [Dataflow Java SDK
 - Custom IO, i.e. `ScioContext#customInput` and `SCollection#saveAsCustomOutput` require a `name: String` parameter
 - `BlockingDataflowPipelineRunner` is removed and `ScioContext#close()` will not block execution; use `sc.close().waitUntilFinish()` to retain the blocking behavior
 - `scio-bigtable` no longer depends on HBase and uses native Bigtable API
-- Type safe BigQuery API is promoted from experimental to stable and included in `import com.spotify.scio.bigquery._`
+- Type safe BigQuery is now stable API; use `import com.spotify.scio.bigquery._` instead of `com.spotify.scio.experimental._`
