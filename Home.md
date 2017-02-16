@@ -13,6 +13,7 @@ Starting from version 0.3.0, Scio move from Dataflow Java SDK to Beam as its cor
 ## Getting help
 - Chat [![Join the chat at https://gitter.im/spotify/scio](https://badges.gitter.im/spotify/scio.svg)](https://gitter.im/spotify/scio?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 - [Scio Google Group](https://groups.google.com/forum/#!forum/scio-user)
+- Use [spotify-scio](http://stackoverflow.com/questions/tagged/spotify-scio) tag on Stack Overflow
 
 ## Documentation
 - [ScalaDocs](http://spotify.github.com/scio) - current API documentation
