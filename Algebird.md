@@ -6,7 +6,7 @@ See [AlgebirdSpec.scala](https://github.com/spotify/scio/blob/master/scio-exampl
 
 ### Algebird in REPL
 
-```
+```scala
 scio> import com.twitter.algebird._
 scio> import com.twitter.algebird.CMSHasherImplicits._
 scio> val words = sc.textFile("README.md").
