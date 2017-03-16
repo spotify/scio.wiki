@@ -69,7 +69,7 @@ sbt publish-local
 
 ### Running the Examples
 
-You can execute the examples locally from SBT. By default pipelines will be executed using the [`DirectPipelineRunner`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/runners/DirectPipelineRunner) and local filesystem will be used for input and output.
+You can execute the examples locally from SBT. By default pipelines will be executed using the [`DirectRunner`](https://beam.apache.org/documentation/sdks/javadoc/0.6.0/org/apache/beam/runners/direct/DirectRunner.html) and local filesystem will be used for input and output.
 
 ```
 neville@localhost scio $ sbt
@@ -81,7 +81,7 @@ neville@localhost scio $ sbt
 
 Note that unlike Hadoop, Scio or Dataflow input should be file patterns and not directories, i.e. `gs://bucket/path/part-*.txt` and not `gs://bucket/path`. Output on the other hand should be directories just like Hadoop, so `gs://bucket/path` will produce files like `gs://bucket/path/part-00000-of-00005.txt`.
 
-Use the [`BlockingDataflowPipelineRunner`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/runners/BlockingDataflowPipelineRunner) or [`DataflowPipelineRunner`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/runners/DataflowPipelineRunner) to execute pipelines on Google Cloud Dataflow service using managed resources in the Google Cloud Platform. The former will block the main process on `ScioContext#close()` until job completes while the latter will submit the job and return immediately.
+Use the [`DataflowRunner`](https://beam.apache.org/documentation/sdks/javadoc/0.6.0/org/apache/beam/runners/dataflow/DataflowRunner.html) to execute pipelines on Google Cloud Dataflow service using managed resources in the Google Cloud Platform.
 
 ```
 neville@localhost scio $ sbt -Dbigquery.project=<BILLING_PROJECT>
@@ -89,12 +89,12 @@ neville@localhost scio $ sbt -Dbigquery.project=<BILLING_PROJECT>
 > project scio-examples
 [info] ...
 > runMain com.spotify.scio.examples.WordCount
---project=<PROJECT ID> --stagingLocation=<GCS URI>
---zone=<GCE AVAILABILITY ZONE> --runner=DataflowPipelineRunner
+--project=<PROJECT ID>
+--zone=<GCE AVAILABILITY ZONE> --runner=DataflowRunner
 --input=<FILE PATTERN> --output=<DIRECTORY>
 ```
 
-The Cloud Platform `project` refers to its name (not number). The `stagingLocation` should be in the form of `gs://bucket/path/to/staging/directory`. GCE availability `zone` should be in the same region as the BigQuery datasets and GCS bucket.
+The Cloud Platform `project` refers to its name (not number). GCE availability `zone` should be in the same region as the BigQuery datasets and GCS bucket.
 
 ### SBT setup
 
@@ -102,8 +102,8 @@ To use Scio in your SBT project, add the following to `build.sbt`. The compiler 
 
 ```scala
 libraryDependencies ++= Seq(
-  "com.spotify" %% "scio-core" % "0.2.0",
-  "com.spotify" %% "scio-test" % "0.2.0" % "test"
+  "com.spotify" %% "scio-core" % "0.3.0",
+  "com.spotify" %% "scio-test" % "0.3.0" % "test"
 )
 
 addCompilerPlugin("org.scalamacros" % "paradise" % "2.1.0" cross CrossVersion.full)
@@ -126,7 +126,6 @@ sbt -Dbigquery.project=<PROJECT-NAME>
 The following options should be specified when running a job on Google Cloud Dataflow service.
 
 - `--project` - The project ID for your Google Cloud Project. This is required if you want to run your pipeline using the Cloud Dataflow managed service.
-- `--stagingLocation` - Google Cloud Storage path for staging local files. Must be a valid Cloud Storage URL, beginning with `gs://`.
 - `--zone` - The Compute Engine [availability zone](https://cloud.google.com/compute/docs/zones) for launching worker instances to run your pipeline.
 
 For pipeline execution parameters and optimization, see the following documents.
@@ -141,4 +140,4 @@ The defaults should work well for most cases but we sometimes tune the following
 - `workerDiskType` - specify SSD for jobs with really expensive shuffles. See a list of disk types [here](https://cloud.google.com/compute/docs/reference/latest/diskTypes). Also see this [page](https://cloud.google.com/compute/docs/disks/performance) about persistent disk size and type.
 - `network` - specify this if you use VPN to communicate with external services, e.g. HDFS on an on-premise cluster.
 
-More Dataflow pipeline specific options available can be found in [`DataflowPipelineOptions`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/options/DataflowPipelineOptions) and super interfaces. Some more useful ones are from [`DataflowPipelineWorkerPoolOptions`](https://cloud.google.com/dataflow/java-sdk/JavaDoc/com/google/cloud/dataflow/sdk/options/DataflowPipelineWorkerPoolOptions).
+More Dataflow pipeline specific options available can be found in [`DataflowPipelineOptions`](https://beam.apache.org/documentation/sdks/javadoc/0.6.0/org/apache/beam/runners/dataflow/options/DataflowPipelineOptions.html) and super interfaces. Some more useful ones are from [`DataflowPipelineWorkerPoolOptions`](https://beam.apache.org/documentation/sdks/javadoc/0.6.0/org/apache/beam/runners/dataflow/options/DataflowPipelineWorkerPoolOptions.html).

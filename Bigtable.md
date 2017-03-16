@@ -2,11 +2,11 @@ First please read Google's official [doc](https://cloud.google.com/bigtable/docs
 
 ### Bigtable example
 
-This depends on APIs from `scio-bigtable` and imports from `com.spotify.scio.bigtable._`. It also depends on an early release of `com.google.cloud.bigtable:bigtable-hbase-dataflow` and may change in the future.
+This depends on APIs from `scio-bigtable` and imports from `com.spotify.scio.bigtable._`.
 
 Look at example [here](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/BigtableExample.scala).
 
-## Common issues 
+## Common issues
 
 #### Size of the cluster vs Dataflow cluster
 
@@ -30,7 +30,7 @@ Read Google [doc](https://cloud.google.com/bigtable/docs/performance).
 
 ### Bigtable vs Datastore
 
-If you require replacement for Cassandra, Bigtable is probable the most straightforward replacement in GCP. 
+If you require replacement for Cassandra, Bigtable is probable the most straightforward replacement in GCP.
 Bigtable [white paper](http://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf). To quote the paper - think of Bigtable as:
 > a sparse, distributed, persistent multidimensional sorted map. The map is indexed by a row key, column key, and a timestamp; each value in the map is an uninterpreted array of bytes.
 
