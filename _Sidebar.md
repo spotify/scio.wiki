@@ -24,5 +24,6 @@
 - Development:
   - [[Style Guide]]
   - [[How to Release]]
+  - [[Design Philosophy]]
 - Misc:
   - [[Apache Beam]]
