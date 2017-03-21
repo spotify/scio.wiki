@@ -5,7 +5,7 @@ We learned a lot building and improving Scio. The project was inspired by Spark 
   - `.countByValue` is clearer and more efficient than `.map((_, 1L)).sumByKey` than `.map((_, 1L)).reduceByKey(_+_)`.
   - Case classes and `Option`s are much safer and easier than JSON-based `TableRow`s with `Object`s and nulls, despite the effort we went through to make it work.
   - One can `.sum` types with built-in `Semigroup`s easily and correctly.
-  - Conversely there is no `.groupAll` since it could incur huge performance penalty and is essentially `.groupBy(_ => ())`. It's easier to ask than making the wrong assumption and use it wrong (because it's there).
+  - Conversely there is no `.groupAll` since it could incur huge performance penalty and is essentially `.groupBy(_ => ())`. It's easier to ask than making the wrong assumption and use it wrong (_because it's there_).
 
 - **Make common use cases simple**
   - We have syntactic sugar for most common IO modules e.g. `ScioContext#textFile`, `SCollection#saveAsBigQuery` but don't cover all possible parameters.
