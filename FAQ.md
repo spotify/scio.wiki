@@ -18,7 +18,7 @@ Because of these limitations and performance reasons, make sure `--zone`, `--sta
 
 ### How stable is the type safe BigQuery API?
 
-[[Type Safe BigQuery]] API is experimental right now but used by a few teams at Spotify and considered quite stable. There are several caveats however.
+[[Type Safe BigQuery]] API is considered stable and widely used at Spotify. There are several caveats however.
 
 - Both [legacy](https://cloud.google.com/bigquery/query-reference) and [SQL](https://cloud.google.com/bigquery/sql-reference/) syntax are supported although the SQL syntax is **highly recommended**
 - The system will detect legacy or SQL syntax and choose the correct one
@@ -149,7 +149,7 @@ In this example, the `map`'s transform name is "MakeUpper" and the `filter`'s is
 
 ### How do I unit test BigQuery queries?
 
-BigQuery doesn't provide a way to unit test query logic locally, but we can query the service directly in an integration test. Take a look at [https://github.com/spotify/scio/blob/master/scio-bigquery/src/it/scala/com/spotify/scio/bigquery/BigQueryIT.scala](BigQueryIT.scala). `MockBigQuery` will create temporary tables on the service, feed them with mock data, and substitute table references in your query string with the mocked ones.
+BigQuery doesn't provide a way to unit test query logic locally, but we can query the service directly in an integration test. Take a look at [BigQueryIT.scala](https://github.com/spotify/scio/blob/master/scio-bigquery/src/it/scala/com/spotify/scio/bigquery/BigQueryIT.scala). `MockBigQuery` will create temporary tables on the service, feed them with mock data, and substitute table references in your query string with the mocked ones.
 
 ## Common issues
 
