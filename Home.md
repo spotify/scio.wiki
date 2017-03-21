@@ -33,6 +33,7 @@ Scio 0.3.0 and future versions depend on Apache Beam (`org.apache.beam`) while e
 - Development:
   - [[Style Guide]]
   - [[How to Release]]
+  - [[Design Philosophy]]
 - Misc:
   - [[Apache Beam]]
 
