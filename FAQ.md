@@ -2,7 +2,7 @@
 
 ### What's the status of Scio?
 
-Scio is currently under heavy development so bear in mind that there might be breaking API changes and some features are experimental. However it's already being used by a few teams within Spotify for production data pipelines running on [Google Cloud Dataflow](https://cloud.google.com/dataflow/) service.
+Scio is widely being used for production data pipelines at Spotify and is our preferred framework for building new pipelines on Google Cloud. We run Scio on [Google Cloud Dataflow](https://cloud.google.com/dataflow/) service in both batch and streaming modes. However it's still under heavy development and there might be minor breaking API changes from time to time.
 
 ### How does Scio API compare to that of Scalding or Spark?
 
