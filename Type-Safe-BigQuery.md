@@ -172,7 +172,7 @@ In addition, `BigQueryType.fromTable` and `BigQueryTable.fromQuery` generate `ta
 To enable type safe BigQuery for `ScioContext`:
 
 ```scala
-import com.spotify.scio.experimental._
+import com.spotify.scio.bigquery._
 
 @BigQueryType.fromQuery("SELECT tornado, month FROM [publicdata:samples.gsod]")
 class Row
