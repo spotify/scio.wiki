@@ -199,7 +199,7 @@ sbt -Dbigquery.connect_timeout=30000 -Dbigquery.read_timeout=30000
 
 Scio traverses JVM stack trace to figure out the proper name of each transform, i.e. `flatMap@{UserAnalysis.scala:30}` but may get confused if your jobs are under the `com.spotify.scio` package. Move them to a different package, e.g. `com.spotify.analytics` to fix the issue.
 
-### Invalid default BigQuery credentials
+### How do I fix invalid default BigQuery credentials?
 
 If you don't specify a secret credential file for BigQuery `[1]`, Scio will use your default credentials (via [GoogleCredential.getApplicationDefault](https://github.com/google/google-auth-library-java/blob/master/oauth2_http/java/com/google/auth/oauth2/GoogleCredentials.java#L57)), which:
 
