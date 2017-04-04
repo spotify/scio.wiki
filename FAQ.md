@@ -195,7 +195,7 @@ It can be fixed by increasing the timeout settings (default 20s).
 sbt -Dbigquery.connect_timeout=30000 -Dbigquery.read_timeout=30000
 ```
 
-### Why do I see transforms named "main@{NativeMethodAccessorImpl.java:-2}"?
+### Why do I see names like "main@{NativeMethodAccessorImpl.java:-2}" in the UI?
 
 Scio traverses JVM stack trace to figure out the proper name of each transform, i.e. `flatMap@{UserAnalysis.scala:30}` but may get confused if your jobs are under the `com.spotify.scio` package. Move them to a different package, e.g. `com.spotify.analytics` to fix the issue.
 
