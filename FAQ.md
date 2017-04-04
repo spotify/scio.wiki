@@ -36,8 +36,9 @@ Because of these limitations and performance reasons, make sure `--zone`, `--sta
 
 ## Programming questions
 
-### How do I combine multiple input sources (eg. different BigQuery tables, files located in different GCS buckets)?
+### How do I combine multiple input sources?
 
+How do I combine multiple input sources, e.g. different BigQuery tables, files located in different GCS buckets?
 You can combine `SCollection`s from different sources into one using the companion method `SCollection.unionAll`, for example:
 
 ```scala
@@ -50,7 +51,7 @@ val all = SCollection.unionAll(collections)
 
 ### How do I unit test pipelines?
 
-Any Scala or Java unit testing frameworks can be used with Scio but we provide some utilities for ScalaTest.
+Any Scala or Java unit testing frameworks can be used with Scio but we provide some utilities for [ScalaTest](http://www.scalatest.org/).
 
 - [PipelineTestUtils](https://github.com/spotify/scio/blob/master/scio-test/src/main/scala/com/spotify/scio/testing/PipelineTestUtils.scala) - utilities for testing parts of a pipeline
 - [JobTest](https://github.com/spotify/scio/blob/master/scio-core/src/main/scala/com/spotify/scio/testing/JobTest.scala) - for testing pipelines end-to-end with complete arguments and IO coverage
