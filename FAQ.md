@@ -96,7 +96,7 @@ val e = for (u <- row.getUser; e <- u.getUser) yield e  // Option[String]
 e.foreach(doSomething)
 ```
 
-Also see this [blog article](https://dzone.com/articles/scala-comprehensions-options).
+Also see these [slides](http://www.lyh.me/slides/for-yield.html) and this [blog article](https://dzone.com/articles/scala-comprehensions-options).
 
 ### How do I use Beam's Java API in Scio?
 
