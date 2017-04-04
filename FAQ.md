@@ -178,9 +178,9 @@ BigQuery doesn't provide a way to unit test query logic locally, but we can quer
 
 ## Common issues
 
-### How do I fix "IOException: Unable to create parent directories" in IntelliJ IDEA?
+### How do I fix "Unable to create parent directories" error in IntelliJ?
 
-You might get an error message like `java.io.IOException: Unable to create parent directories of /Applications/IntelliJ IDEA CE.app/Contents/bin/.bigquery/012345abcdef.schema.json`. This usually happens to people who run IntelliJ with its bundled JVM. You can either install JDK from [java.com](http://www.java.com/), or override the bigquery `.cache` directory as a JVM compiler parameter. On the bottom right of the IntelliJ window, click the icon that looks like a clock, and then "Configure...". Then, edit the JVM parameters to include the line `-Dbigquery.cache.directory=</path/to/repository>/.bigquery`. Then, restart the compile server by clicking on the clock icon -> Stop, and then Start.
+You might get an error message like `java.io.IOException: Unable to create parent directories of /Applications/IntelliJ IDEA CE.app/Contents/bin/.bigquery/012345abcdef.schema.json`. This usually happens to people who run IntelliJ IDEA with its bundled JVM. You can either install JDK from [java.com](http://www.java.com/), or override the bigquery `.cache` directory as a JVM compiler parameter. On the bottom right of the IntelliJ window, click the icon that looks like a clock, and then "Configure...". Then, edit the JVM parameters to include the line `-Dbigquery.cache.directory=</path/to/repository>/.bigquery`. Then, restart the compile server by clicking on the clock icon -> Stop, and then Start.
 
 ### How do I fix `SocketTimeoutException` with BigQuery?
 
