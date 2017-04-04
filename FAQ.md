@@ -71,6 +71,7 @@ For more examples see:
 - Consider `cogroup` if you need to access value groups of each key.
 - [`MultiJoin`](http://spotify.github.io/scio/#com.spotify.scio.util.MultiJoin$) supports inner, left, outer join and cogroup of up to 22 inputs.
 - For multi-joins larger inputs should be on the left, e.g. `size(a) >= size(b) >= size(c) >= size(d)` in `MultiJoin(a, b, c, d)`.
+- Check out these [slides](http://www.lyh.me/slides/joins.html) for more information on joins.
 
 ### How do I use [Algebird](https://github.com/twitter/algebird) in Scio?
 
