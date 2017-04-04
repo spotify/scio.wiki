@@ -1,6 +1,8 @@
 # Table of Contents
 
 - [General questions](#general-questions)
+- [Programming questions](#programming-questions)
+- [Common issues](#common-issues)
 
 ## General questions
 
