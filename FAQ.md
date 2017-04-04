@@ -215,15 +215,15 @@ The easiest way to configure it on your local machine is to use the `gcloud auth
 
 `[1]` Keep in mind that you can specify your credential file via `-Dbigquery.secret`.
 
-### SBT running out of memory
+### How do I keep SBT from running out of memory?
 
 SBT might run out of memory sometimes and show an `OutOfMemoryError: Metaspace` error. Override default memory setting with `-mem <integer>`, e.g. `sbt -mem 1024`.
 
-### RESOURCE_EXHAUSTED: IO error: No space left on disk
+### How do I fix "RESOURCE_EXHAUSTED" error?
 
-These errors usually indicate that you have allocated insufficient local disk space to process your job. If you are running your job with default settings, your job is running on 3 workers, each with 250 GB of local disk space. Consider modifying the default settings to increase the number of workers available to your job (via `--numWorkers`), to increase the default disk size per worker (via `--diskSizeGb`).
+You might see errors like `RESOURCE_EXHAUSTED: IO error: No space left on disk` in a job. They usually indicate that you have allocated insufficient local disk space to process your job. If you are running your job with default settings, your job is running on 3 workers, each with 250 GB of local disk space. Consider modifying the default settings to increase the number of workers available to your job (via `--numWorkers`), to increase the default disk size per worker (via `--diskSizeGb`).
 
-### `scala.App` trait vs `main` method
+### Can I use "scala.App" trait instead of "main" method?
 
 Your Scio applications should define a `main` method instead of extending `scala.App`. Applications extending `scala.App` due to delayed initialization and closure cleaning may not work properly.
 
