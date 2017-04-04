@@ -14,6 +14,10 @@ Scio is widely being used for production data pipelines at Spotify and is our pr
 
 Check out [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-code) for some snippets. Also check out the wiki page on [[Scio, Scalding and Spark]].
 
+### Who's using Scio?
+
+Spotify uses Scio for all new data pipelines running on Google Cloud Platform, including music recommendation, monetization, artist insights and business analysis. We also use BigQuery, Bigtable and Datastore heavily with Scio. We use Scio in both batch and streaming mode. There're 150+ developers and 350+ pipelines as of early 2017. For a complete list of users, see the [[powered by]] page.
+
 ### What are GCE availability zone and GCS bucket location?
 
 - GCE [availability zone](https://cloud.google.com/compute/docs/zones) is where the Google Cloud Dataflow service spins up VM instances for your job, e.g. `us-east1-a`.
