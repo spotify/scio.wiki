@@ -14,10 +14,13 @@ Scio is widely being used for production data pipelines at Spotify and is our pr
 
 Check out [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-code) for some snippets. Also check out the wiki page on [[Scio, Scalding and Spark]].
 
-### What are GCE availability zone, GCS bucket location and BigQuery dataset location?
+### What are GCE availability zone and GCS bucket location?
 
 - GCE [availability zone](https://cloud.google.com/compute/docs/zones) is where the Google Cloud Dataflow service spins up VM instances for your job, e.g. `us-east1-a`.
 - Each GCS bucket (`gs://bucket`) has a [storage class](https://cloud.google.com/storage/docs/storage-classes) and [bucket location](https://cloud.google.com/storage/docs/bucket-locations) that affects availability, latency and price. The location should be close to GCE availability zone. Dataflow uses `--stagingLocation` for job jars, temporary files and BigQuery I/O.
+
+### What is BigQuery dataset location?
+
 - Each BigQuery dataset has a location (e.g. `US`, `EU`) and every table inside are stored in the same location. Tables in a `JOIN` must be from the same region. Also one can only import/export tables to a GCS bucket in the same location. Starting from v0.2.1, Scio will detect the dataset location of a query and create a staging dataset for `ScioContext#bigQuerySelect` and `@BigQueryType.fromQuery`. This location should be the same as that of your `--stagingLocation` GCS bucket. The old `-Dbigquery.staging_dataset.location` flag is removed.
 
 Because of these limitations and performance reasons, make sure `--zone`, `--stagingLocation` and ~~`-Dbigquery.staging_dataset.location`~~ location of BigQuery datasets are consistent.
