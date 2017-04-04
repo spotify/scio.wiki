@@ -123,13 +123,12 @@ sc.customInput("ReadFromPubsub",
     .maxReadTime(Duration.standardMinutes(10))
 ```
 
-### What does `Cannot prove that T1 <:< T2` mean?
+### What does "Cannot prove that T1 <:< T2" mean?
 
-Some sink methods have an implicit argument like this which means element type `T` of `SCollection[T]` must be a sub-type of `TableRow` in order to save it to BigQuery. You have to map out elements to the required type before saving.
+Sometimes you get an error message like `Cannot prove that T1 <:< T2` when saving an `SCollection`. This is because some sink methods have an implicit argument like this which means element type `T` of `SCollection[T]` must be a sub-type of `TableRow` in order to save it to BigQuery. You have to map out elements to the required type before saving.
 
 ```scala
 def saveAsBigQuery(tableSpec: String)(implicit ev: T <:< TableRow)
-}
 ```
 
 In the case of `saveAsTypedBigQuery` you might get an `Cannot prove that T <:< com.spotify.scio.bigquery.types.BigQueryType.HasAnnotation.` error message. This API requires an `SCollection[T]` where `T` is a case class annotated with `@BigQueryType.toTable`. For example:
@@ -179,9 +178,9 @@ BigQuery doesn't provide a way to unit test query logic locally, but we can quer
 
 ## Common issues
 
-### How do I fix `java.io.IOException: Unable to create parent directories of /Applications/IntelliJ IDEA CE.app/Contents/bin/.bigquery/012345abcdef.schema.json`
+### How do I fix "java.io.IOException" in IntelliJ IDEA?
 
-This usually happens to people who run IntelliJ with its bundled JVM. You can either install JDK from [java.com](http://www.java.com/), or override the bigquery `.cache` directory as a JVM compiler parameter. On the bottom right of the IntelliJ window, click the icon that looks like a clock, and then "Configure...". Then, edit the JVM parameters to include the line `-Dbigquery.cache.directory=</path/to/repository>/.bigquery`. Then, restart the compile server by clicking on the clock icon -> Stop, and then Start.
+You might get an error message like `java.io.IOException: Unable to create parent directories of /Applications/IntelliJ IDEA CE.app/Contents/bin/.bigquery/012345abcdef.schema.json`. This usually happens to people who run IntelliJ with its bundled JVM. You can either install JDK from [java.com](http://www.java.com/), or override the bigquery `.cache` directory as a JVM compiler parameter. On the bottom right of the IntelliJ window, click the icon that looks like a clock, and then "Configure...". Then, edit the JVM parameters to include the line `-Dbigquery.cache.directory=</path/to/repository>/.bigquery`. Then, restart the compile server by clicking on the clock icon -> Stop, and then Start.
 
 ### How do I fix `SocketTimeoutException` with BigQuery?
 
