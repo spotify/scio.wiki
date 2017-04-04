@@ -1,3 +1,7 @@
+# Table of Contents
+
+- [#general-questions](General questions)
+
 ## General questions
 
 ### What's the status of Scio?
