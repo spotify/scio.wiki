@@ -97,6 +97,21 @@ Scio exposes a few things to allow easy integration with native Dataflow Java SD
 
 See [DataflowExample.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/DataflowExample.scala) for more details. Custom I/O can also be tested via the [`JobTest`](http://spotify.github.io/scio/#com.spotify.scio.testing.JobTest$) harness.
 
+### How do I read Pubsub input in a local pipeline?
+
+You can use a custom `PubsubIO` transform and specify `maxNumRecord` & `maxReadTime` in order not to blow up local JVM.
+
+```scala
+sc.customInput("ReadFromPubsub",
+  PubsubIO.read()
+    .topic("projects/data-university/topics/data-university")
+    .idLabel("id")
+    .timestampLabel("ts")
+    .withCoder(StringUtf8Coder.of())
+    .maxNumRecords(50)
+    .maxReadTime(Duration.standardMinutes(10))
+```
+
 ### What does `Cannot prove that T1 <:< T2` mean?
 
 Some sink methods have an implicit argument like this which means element type `T` of `SCollection[T]` must be a sub-type of `TableRow` in order to save it to BigQuery. You have to map out elements to the required type before saving.
