@@ -63,7 +63,7 @@ For more examples see:
 - https://github.com/spotify/scio/tree/master/scio-examples/src/test/scala/com/spotify/scio/examples
 - https://github.com/spotify/big-data-rosetta-code/tree/master/src/test/scala/com/spotify/bdrc/testing
 
-### What are the different types of joins and their performance implication?
+### What are the different types of joins and performance implication?
 
 - Inner (`a.join(b)`), left (`a.leftOuterJoin(b)`), outer (`a.fullOuterJoin(b)`) performs better with a large LHS. So `a` should be the larger data set with potentially more hot keys, i.e. key with many values. Every key-value pair from every input is shuffled.
 - `join`/`leftOuterJoin` may be replaced by `hashJoin`/`leftHashJoin` if the RHS is small enough to fit in memory (e.g. < 1GB). The RHS is used as a multi-map side input for the LHS. No shuffle is performed.
@@ -182,7 +182,7 @@ BigQuery doesn't provide a way to unit test query logic locally, but we can quer
 
 You might get an error message like `java.io.IOException: Unable to create parent directories of /Applications/IntelliJ IDEA CE.app/Contents/bin/.bigquery/012345abcdef.schema.json`. This usually happens to people who run IntelliJ IDEA with its bundled JVM. You can either install JDK from [java.com](http://www.java.com/), or override the bigquery `.cache` directory as a JVM compiler parameter. On the bottom right of the IntelliJ window, click the icon that looks like a clock, and then "Configure...". Then, edit the JVM parameters to include the line `-Dbigquery.cache.directory=</path/to/repository>/.bigquery`. Then, restart the compile server by clicking on the clock icon -> Stop, and then Start.
 
-### How do I fix `SocketTimeoutException` with BigQuery?
+### How do I fix SocketTimeoutException with BigQuery?
 
 BigQuery requests may sometimes timeout, i.e. for complex queries over many tables.
 ```
@@ -195,7 +195,7 @@ It can be fixed by increasing the timeout settings (default 20s).
 sbt -Dbigquery.connect_timeout=30000 -Dbigquery.read_timeout=30000
 ```
 
-### Why are my transforms named `main@{NativeMethodAccessorImpl.java:-2}` in the UI?
+### Why are transforms named "main@{NativeMethodAccessorImpl.java:-2}" in the UI?
 
 Scio traverses JVM stack trace to figure out the proper name of each transform, i.e. `flatMap@{UserAnalysis.scala:30}` but may get confused if your jobs are under the `com.spotify.scio` package. Move them to a different package, e.g. `com.spotify.analytics` to fix the issue.
 
