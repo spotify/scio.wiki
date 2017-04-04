@@ -110,7 +110,7 @@ See [BeamExample.scala](https://github.com/spotify/scio/blob/master/scio-example
 
 ### How do I read Pubsub input in a local pipeline?
 
-You can use a custom `PubsubIO` transform and specify `maxNumRecord` & `maxReadTime` in order not to blow up local JVM.
+You can use a custom [`PubsubIO`](https://beam.apache.org/documentation/sdks/javadoc/0.6.0/org/apache/beam/sdk/io/PubsubIO.html) transform and specify `maxNumRecord` & `maxReadTime` in order not to blow up local JVM.
 
 ```scala
 sc.customInput("ReadFromPubsub",
