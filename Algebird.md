@@ -2,7 +2,7 @@
 - `aggregate` and `sum` on `SCollection[T]` ([ScalaDoc](http://spotify.github.io/scio/#com.spotify.scio.values.SCollection))
 - `aggregateByKey` and `sumByKey` on `SCollection[(K, V)]` ([ScalaDoc](http://spotify.github.io/scio/#com.spotify.scio.values.PairSCollectionFunctions))
 
-See [AlgebirdSpec.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/test/scala/com/spotify/scio/examples/extra/AlgebirdSpec.scala) and [Algebird wiki](https://github.com/twitter/algebird/wiki) for more details.
+See [AlgebirdSpec.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/test/scala/com/spotify/scio/examples/extra/AlgebirdSpec.scala) and [Algebird wiki](https://github.com/twitter/algebird/wiki) for more details. Also see these [slides](http://www.lyh.me/slides/semigroups.html) on semigroups.
 
 ### Algebird in REPL
 
