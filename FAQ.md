@@ -73,11 +73,11 @@ For more examples see:
 - For multi-joins larger inputs should be on the left, e.g. `size(a) >= size(b) >= size(c) >= size(d)` in `MultiJoin(a, b, c, d)`.
 - Check out these [slides](http://www.lyh.me/slides/joins.html) for more information on joins.
 
-### How do I use [Algebird](https://github.com/twitter/algebird) in Scio?
+### How do I use Algebird in Scio?
 
-Algebird is Twitter's abstract algebra library for parallel aggregation and approximation. One can use Algebird `Aggregator`s and `Semigroup`s with `SCollection[T]` and `SCollection[(K, V)]`. See this [wiki page](https://github.com/spotify/scio/wiki/Algebird) for more details.
+[Algebird](https://github.com/twitter/algebird) is Twitter's abstract algebra library for parallel aggregation and approximation. One can use Algebird `Aggregator`s and `Semigroup`s with `SCollection[T]` and `SCollection[(K, V)]`. See this [wiki page](https://github.com/spotify/scio/wiki/Algebird) for more details.
 
-### How do I work with nested `Option[T]`s in type safe BigQuery?
+### How do I work with nested Options in type safe BigQuery?
 
 Any nullable field in BigQuery is translated to `Option[T]` by the type safe BigQuery API and it can be clunky to work with rows with multiple or nested fields. For example:
 
