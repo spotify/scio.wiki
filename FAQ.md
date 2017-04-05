@@ -180,6 +180,10 @@ In this example, the `map`'s transform name is "MakeUpper" and the `filter`'s is
 
 BigQuery doesn't provide a way to unit test query logic locally, but we can query the service directly in an integration test. Take a look at [BigQueryIT.scala](https://github.com/spotify/scio/blob/master/scio-bigquery/src/it/scala/com/spotify/scio/bigquery/BigQueryIT.scala). `MockBigQuery` will create temporary tables on the service, feed them with mock data, and substitute table references in your query string with the mocked ones.
 
+### How do I reduce Datastore boilerplate?
+
+Datastore `Entity` class is actually generated from [Protobuf](https://github.com/googleapis/googleapis/blob/master/google/datastore/v1/entity.proto) which uses the builder pattern and very boilerplate heavy. You can use the [shapeless-datatype](https://github.com/nevillelyh/shapeless-datatype#datastoretype) library to seamlessly convert bewteen case classes and `Entity`s. See [ShapelessDatastoreExample.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/ShapelessDatastoreExample.scala) for an example job and [ShapelessDatastoreExampleTest.scala](https://github.com/spotify/scio/blob/a254de70962ec6df6d42884e7f213c88313a4e96/scio-examples/src/test/scala/com/spotify/scio/examples/extra/ShapelessDatastoreExampleTest.scala) for tests.
+
 ## Common issues
 
 ### How do I fix "Unable to create parent directories" error in IntelliJ?
