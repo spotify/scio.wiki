@@ -53,7 +53,7 @@ Receiving objects: 100% (9336/9336), 1.76 MiB | 0 bytes/s, done.
 Resolving deltas: 100% (3509/3509), done.
 Checking connectivity... done.
 $ cd scio
-$ sbt run
+$ sbt scio-repl/run
 ```
 
 ### Build REPL jar manually
