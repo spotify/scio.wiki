@@ -1,7 +1,7 @@
 # Table of Contents
 
 - [General questions](#general-questions)
-- [Configuration questions](#Configuration-questions)
+- [Configuration questions](#configuration-questions)
 - [Programming questions](#programming-questions)
 - [Common issues](#common-issues)
 
