@@ -168,6 +168,13 @@ BigQuery doesn't provide a way to unit test query logic locally, but we can quer
 
 Datastore `Entity` class is actually generated from [Protobuf](https://github.com/googleapis/googleapis/blob/master/google/datastore/v1/entity.proto) which uses the builder pattern and very boilerplate heavy. You can use the [shapeless-datatype](https://github.com/nevillelyh/shapeless-datatype#datastoretype) library to seamlessly convert bewteen case classes and `Entity`s. See [ShapelessDatastoreExample.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/ShapelessDatastoreExample.scala) for an example job and [ShapelessDatastoreExampleTest.scala](https://github.com/spotify/scio/blob/a254de70962ec6df6d42884e7f213c88313a4e96/scio-examples/src/test/scala/com/spotify/scio/examples/extra/ShapelessDatastoreExampleTest.scala) for tests.
 
+### How do I read and write GCS files outside of a ScioContext?
+
+You can get a [`GcsUtil`](https://beam.apache.org/documentation/sdks/javadoc/0.6.0/org/apache/beam/sdk/util/GcsUtil.html) instance from `ScioContext`, which can be used to open GCS files in read or write mode.
+
+```scala
+val gcsUtil = sc.optionsAs[GcsOptions].getGcsUtil
+```
 ## Common issues
 
 ### How do I fix "Unable to create parent directories" error in IntelliJ?
