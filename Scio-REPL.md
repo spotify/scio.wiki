@@ -17,10 +17,9 @@ scio-repl
 
 ### Pre-built jar
 
-To download pre-built jar of Scio REPL, pick version from [release page](https://github.com/spotify/scio/releases), and run (make sure to replace `<version>` with the version you are interested in):
+To download pre-built jar of Scio REPL, find version you are interested in on the [release page](https://github.com/spotify/scio/releases).
 
 ```
-$ wget https://github.com/spotify/scio/releases/download/v<version>/scio-repl-<version>.jar
 $ java -jar scio-repl-<version>.jar
 Welcome to
                  _____
