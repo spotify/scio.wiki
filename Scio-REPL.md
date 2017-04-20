@@ -17,11 +17,11 @@ scio-repl
 
 ### Pre-built jar
 
-The easiest way to start with Scio REPL is to download the latest release jar and run it:
+To download pre-build jar of Scio REPL, pick your version from [release page](https://github.com/spotify/scio/releases), and run:
 
 ```
-$ wget https://github.com/spotify/scio/releases/download/v0.3.0/scio-repl-0.3.0.jar
-$ java -jar scio-repl-0.3.0.jar
+$ wget https://github.com/spotify/scio/releases/download/v<version>/scio-repl-<version>.jar
+$ java -jar scio-repl-<version>.jar
 Welcome to
                  _____
     ________________(_)_____
