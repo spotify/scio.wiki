@@ -175,6 +175,24 @@ You can get a [`GcsUtil`](https://beam.apache.org/documentation/sdks/javadoc/0.6
 ```scala
 val gcsUtil = sc.optionsAs[GcsOptions].getGcsUtil
 ```
+
+### How do I use the SNAPSHOT builds?
+
+Commits to Scio master are automatically published to Sonatype via continuous integration. To use the latest SNAPSHOT artifact, add the following line to your `build.sbt`.
+
+```scala
+resolvers += Resolver.sonatypeRepo("snapshots")
+```
+
+Or you can configure SBT globally by adding the following to `~/.sbt/0.13/global.sbt`.
+
+```scala
+resolvers ++= Seq(
+  Resolver.sonatypeRepo("public")
+  // other resolvers
+)
+```
+
 ## Common issues
 
 ### How do I fix "Unable to create parent directories" error in IntelliJ?
