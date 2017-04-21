@@ -188,7 +188,7 @@ Or you can configure SBT globally by adding the following to `~/.sbt/0.13/global
 
 ```scala
 resolvers ++= Seq(
-  Resolver.sonatypeRepo("public")
+  Resolver.sonatypeRepo("snapshots")
   // other resolvers
 )
 ```
