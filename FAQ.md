@@ -240,7 +240,7 @@ Scio traverses JVM stack trace to figure out the proper name of each transform, 
 If you don't specify a secret credential file for BigQuery `[1]`, Scio will use your default credentials (via [GoogleCredential.getApplicationDefault](https://github.com/google/google-auth-library-java/blob/master/oauth2_http/java/com/google/auth/oauth2/GoogleCredentials.java#L57)), which:
 
 > Returns the Application Default Credentials which are used to identify and authorize the whole application. The following are searched (in order) to find the Application Default Credentials:
-- Credentials file pointed to by the {@code GOOGLE_APPLICATION_CREDENTIALS} environment variable
+- Credentials file pointed to by the `GOOGLE_APPLICATION_CREDENTIALS` environment variable
 - Credentials provided by the Google Cloud SDK
 - `gcloud auth application-default login` command
 - Google App Engine built-in credentials
