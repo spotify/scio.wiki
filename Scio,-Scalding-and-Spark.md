@@ -16,9 +16,9 @@ The Scio API is heavily influenced by Spark but there are some minor differences
 Scio has a much simpler abstract data types compared to Scalding.
 
 - Scalding has many abstract data types like [`TypedPipe`](https://twitter.github.io/scalding/api/#com.twitter.scalding.typed.TypedPipe), [`Grouped`](https://twitter.github.io/scalding/api/index.html#com.twitter.scalding.typed.Grouped), [`CoGrouped`](https://twitter.github.io/scalding/api/index.html#com.twitter.scalding.typed.CoGrouped), [`SortedGrouped`](https://twitter.github.io/scalding/api/index.html#com.twitter.scalding.typed.SortedGrouped).
-- Most of them are intermediate and enable some optimizations or wrap around [Cascading](http://www.cascading.org/)'s data model.
+- Many of them are intermediate and enable some optimizations or wrap around [Cascading](http://www.cascading.org/)'s data model.
 - As a result many Scalding operations are lazily evaluated, for example in `pipe.groupBy(keyFn).reduce(mergeFn)`, `mergeFn` is lifted into `groupBy` to operate on the map side as well.
-- Scio on the other hand, has only one main data type `SCollection[T]`, and `SCollection[(K, V)]` is a specialized variation when the elements are key-value pairs.
+- Scio on the other hand, has only one main data type `SCollection[T]` and `SCollection[(K, V)]` is a specialized variation when the elements are key-value pairs.
 - All Scio operations are strictly evaluated, for example `p.groupBy(keyFn)` returns `(K, Iterable[T])` where the values are immediately grouped, whereas `p.reduceByKey(_ + _)` groups `(K, V)` pairs on `K` and reduces values.
 
 Some features may look familiar to Scalding users.
