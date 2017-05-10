@@ -313,3 +313,7 @@ There is multiple options here:
  * use `debug()` method on an `SCollection` to print its content as the data flows through the DAG during the execution (after the `close` or `closeAndCollect`)
  * use debugger and setup break points - make sure to break inside of your functions to stop control at the execution not the pipeline construction time
  * in [scio-repl](https://github.com/spotify/scio/wiki/Scio-REPL) use `closeAndCollect()` to close the context and materialize the content of an `SCollection`
+
+### How to create Dataflow job template?
+
+For Apache Beam based Scio (version >= `0.3.0`) use `DataflowRunner` and specify `templateLocation` option. For example in CLI `--templateLocation=gs://<bucket>/jobs/Job1.template`. Read more about templates [here](https://cloud.google.com/dataflow/docs/templates/overview).
