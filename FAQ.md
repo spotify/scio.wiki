@@ -316,4 +316,4 @@ There is multiple options here:
 
 ### How to create Dataflow job template?
 
-For Apache Beam based Scio (version >= `0.3.0`) use `DataflowRunner` and specify `templateLocation` option. For example in CLI `--templateLocation=gs://<bucket>/jobs/Job1.template`. Read more about templates [here](https://cloud.google.com/dataflow/docs/templates/overview).
+For Apache Beam based Scio (version >= `0.3.0`) use `DataflowRunner` and specify `templateLocation` option. For example in CLI `--templateLocation=gs://<bucket>/jobs/job1`. Read more about templates [here](https://cloud.google.com/dataflow/docs/templates/overview).
