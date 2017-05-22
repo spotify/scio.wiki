@@ -6,3 +6,4 @@ Here is a list of organizations using Scio in production.
 | [Big Viking Games](https://www.bigvikinggames.com/) | Streaming event collection and ETL using Pub/Sub and BigQuery |-|
 | [Algolia](https://www.algolia.com/) | Log collection and analytics using Bigtable, Cloud Storage & Pub/sub |-|
 | [Hypefactors](https://www.hypefactors.com/) | Natural language processing / media monitoring. Also using PubSub, GCS and ElasticSearch with Scio. |-|
+| [Discord](https://discordapp.com/) | Streaming event collection, sessionization, and enrichment using Pub/Sub, BigQuery, and Bigtable. |-|
