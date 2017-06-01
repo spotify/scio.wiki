@@ -362,7 +362,7 @@ scio> Runtime.getRuntime().maxMemory();
 res1: Long = 1908932608
 ```
 
-### What is the type of a expression?
+### What is the type of an expression?
 
 Use build in `:t` magic, `:t` displays the type of an expression without evaluating it. Example:
 
