@@ -193,7 +193,7 @@ resolvers ++= Seq(
 )
 ```
 
-### How do I setup SBT:
+### How do I setup SBT?
 
 Read the [documentation](https://github.com/spotify/scio/wiki#sbtgiter8-setup).
 
