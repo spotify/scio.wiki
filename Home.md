@@ -5,9 +5,9 @@ Scio
 
 > Verb: I can, know, understand, have knowledge.
 
-Scio is a Scala API for [Apache Beam](http://beam.incubator.apache.org/) and [Google Cloud Dataflow](https://github.com/GoogleCloudPlatform/DataflowJavaSDK) inspired by [Apache Spark](http://spark.apache.org/) and [Scalding](https://github.com/twitter/scalding). See the [current API documentation](http://spotify.github.io/scio/) for more information.
+Scio is a Scala API for [Apache Beam](https://beam.apache.org/) and [Google Cloud Dataflow](https://github.com/GoogleCloudPlatform/DataflowJavaSDK) inspired by [Apache Spark](http://spark.apache.org/) and [Scalding](https://github.com/twitter/scalding). See the [current API documentation](http://spotify.github.io/scio/) for more information.
 
-Scio 0.3.0 and future versions depend on Apache Beam (`org.apache.beam`) while earlier versions depend on Google Cloud Dataflow SDK (`com.google.cloud.dataflow`). See this [page](https://github.com/spotify/scio/wiki/Apache-Beam) for a list of breaking changes.
+Scio `0.3.0` and future versions depend on Apache Beam (`org.apache.beam`) while earlier versions depend on Google Cloud Dataflow SDK (`com.google.cloud.dataflow`). See this [page](https://github.com/spotify/scio/wiki/Apache-Beam) for a list of breaking changes.
 
 ## Getting help
 - Chat [![Join the chat at https://gitter.im/spotify/scio](https://badges.gitter.im/spotify/scio.svg)](https://gitter.im/spotify/scio?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
@@ -99,9 +99,15 @@ neville@localhost scio $ sbt -Dbigquery.project=<BILLING_PROJECT>
 
 The Cloud Platform `project` refers to its name (not number). GCE availability `zone` should be in the same region as the BigQuery datasets and GCS bucket.
 
-### SBT setup
+### SBT/Giter8 setup
 
-To use Scio in your SBT project, add the following to `build.sbt`. The compiler plugin dependency is only needed for the type safe BigQuery API.
+Use Giter8 [scio-template](https://github.com/spotify/scio-template.g8), simply:
+
+```
+sbt new spotify/scio-template.g8
+```
+
+Or add the following to your `build.sbt` (the compiler plugin dependency is only needed for the type safe BigQuery API):
 
 ```scala
 libraryDependencies ++= Seq(
