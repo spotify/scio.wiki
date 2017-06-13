@@ -193,6 +193,10 @@ resolvers ++= Seq(
 )
 ```
 
+### How do I setup SBT:
+
+Read the [documentation](https://github.com/spotify/scio/wiki#sbtgiter8-setup).
+
 ## Common issues
 
 ### How do I fix "Unable to create parent directories" error in IntelliJ?
