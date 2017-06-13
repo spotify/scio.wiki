@@ -5,4 +5,4 @@
 - Pick a release name from [here](https://en.wikipedia.org/wiki/List_of_Latin_phrases_(full)) or [here](https://en.wikipedia.org/wiki/List_of_songs_with_Latin_lyrics)
 - When the tag build completes, update release notes with name and change log
 - Update [homebrew formula](https://github.com/spotify/homebrew-public/blob/master/scio.rb)
-- Send announcement to scio-users@spotify.com and scio-user@googlegroups.com
+- Send announcement to scio-users@spotify.com and scio-users@googlegroups.com
