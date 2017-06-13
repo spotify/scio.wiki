@@ -48,6 +48,21 @@ class Row
 val newQuery = Row.query.format(args(0))
 ```
 
+There's also a `$LATEST` placeholder for table partitions. The latest common partition for all tables with the placeholder will be used.
+
+```scala
+// generate schema at compile time from the latest date available in both my-project:log1.log_* and my-project:log2.log_*
+@BigQueryType.fromQuery(
+  "SELECT user, url, action FROM [my-project:log1.log_%s] JOIN [my-project:log2.log_%s] USING user",
+  "$LATEST", "$LATEST")
+class Row
+
+// generate new query strings at runtime
+val newQuery = Row.query.format(args(0), args(0))
+```
+
+```
+
 ### BigQueryType.fromSchema
 
 This annotation gets schema from a string parameter and is useful in tests.
