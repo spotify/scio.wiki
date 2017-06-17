@@ -1,6 +1,6 @@
 Here is a list of organizations using Scio in production.
 
-| **Organization** | **Scio Use Case** | **Code** |
+| **Organization** | **Use Case** | **Code** |
 |:------------|:----------------------|:---------|
 | [Spotify](https://www.spotify.com/) | Everything including music recommendation, monetization, artist insights and business analysis. We also use BigQuery, Bigtable and Datastore heavily with Scio. | [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-code), [Ratatool](https://github.com/spotify/ratatool), [Featran](https://github.com/spotify/featran) |
 | [Big Viking Games](https://www.bigvikinggames.com/) | Streaming event collection and ETL using Pub/Sub and BigQuery |-|
