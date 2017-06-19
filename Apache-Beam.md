@@ -1,6 +1,8 @@
-Starting from version 0.3.0, Scio will move from Google Cloud [Dataflow Java SDK](https://github.com/GoogleCloudPlatform/DataflowJavaSDK) to [Apache Beam](https://beam.apache.org/) as its core dependencies and will introduce a few breaking changes.
+Starting from version 0.3.0, Scio moved from Google Cloud [Dataflow Java SDK](https://github.com/GoogleCloudPlatform/DataflowJavaSDK) to [Apache Beam](https://beam.apache.org/) as its core dependencies and introduced a few breaking changes.
 
-### Breaking changes
+Scio 0.3.x depends on Beam 0.6.0 (last pre-stable release) and Scio 0.4.x depends on Beam 2.0.0 (first stable release). Breaking changes in these releases are documented below.
+
+### Breaking changes since Scio 0.3.0
 
 - See this [page](https://cloud.google.com/dataflow/release-notes/release-notes-java-2) for a list of breaking changes from Dataflow Java SDK to Beam
 - Scala 2.10 is dropped, 2.11 and 2.12 are the supported Scala binary versions
@@ -12,3 +14,7 @@ Starting from version 0.3.0, Scio will move from Google Cloud [Dataflow Java SDK
 - Type safe BigQuery is now stable API; use `import com.spotify.scio.bigquery._` instead of `import com.spotify.scio.experimental._`
 - `scio-bigtable` no longer depends on HBase and uses Protobuf based Bigtable API; check out the updated [example](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/BigtableExample.scala)
 - Custom IO, i.e. `ScioContext#customInput` and `SCollection#saveAsCustomOutput` require a `name: String` parameter
+
+### Breaking changes since Scio 0.4.0
+
+- Accumulators are replaced by the new metrics API, see [MetricsExample.scala](https://github.com/spotify/scio/blob/beam-2.0/scio-examples/src/main/scala/com/spotify/scio/examples/extra/MetricsExample.scala) for more
