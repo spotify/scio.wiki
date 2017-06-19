@@ -339,3 +339,17 @@ object MyScioJob {
   }
 }
 ```
+
+Alternatively, you can just dynamically refer to the metric by name instead:
+
+```
+def main(cmdlineArgs: Array[String]) = {
+  val sc = ContextAndArgs(cmdlineArgs)
+  val counter = ScioMetrics.counter("intCount")
+
+  sc.checkpoint(args("checkpoint")) {
+    sc.materialize(Seq(1, 2, 3)).map(x => ScioMetrics.counter("intCount").inc(); c)
+  }
+  sc.close()
+}
+```
