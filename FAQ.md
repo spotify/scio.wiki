@@ -321,3 +321,21 @@ There is multiple options here:
 ### How to create Dataflow job template?
 
 For Apache Beam based Scio (version >= `0.3.0`) use `DataflowRunner` and specify `templateLocation` option. For example in CLI `--templateLocation=gs://<bucket>/job1`. Read more about templates [here](https://cloud.google.com/dataflow/docs/templates/overview).
+
+### I get a `NullPointerException` when trying to update a metric inside a checkpoint function. Help!
+
+This is a known issue, and it is probably a bug with the way closures are prepared for serialization. For now, a workaround is to declare metrics as fields of the object itself, rather than a val in `main`:
+
+```
+object MyScioJob {
+  val counter = ScioMetrics.counter("intCount")
+
+  def main(cmdlineArgs: Array[String]) = {
+    val sc = ContextAndArgs(cmdlineArgs)
+    sc.checkpoint(args("checkpoint")) {
+      sc.materialize(Seq(1, 2, 3)).map(x => counter.inc(); c)
+    }
+    sc.close()
+  }
+}
+```
