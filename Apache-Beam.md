@@ -18,3 +18,4 @@ Scio 0.3.x depends on Beam 0.6.0 (last pre-stable release) and Scio 0.4.x depend
 ### Breaking changes since Scio 0.4.0
 
 - Accumulators are replaced by the new metrics API, see [MetricsExample.scala](https://github.com/spotify/scio/blob/beam-2.0/scio-examples/src/main/scala/com/spotify/scio/examples/extra/MetricsExample.scala) for more
+- `com.spotify.scio.hdfs` package is removed, regular file IO API should now support both GCS and HDFS if `scio-hdfs` is included as a dependency.
