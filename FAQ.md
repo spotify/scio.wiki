@@ -326,7 +326,7 @@ For Apache Beam based Scio (version >= `0.3.0`) use `DataflowRunner` and specify
 
 This is a known issue, and it is probably a bug with the way closures are prepared for serialization. For now, a workaround is to declare metrics as fields of the object itself, rather than a val in `main`:
 
-```
+```scala
 object MyScioJob {
   val counter = ScioMetrics.counter("intCount")
 
@@ -342,13 +342,13 @@ object MyScioJob {
 
 Alternatively, you can just dynamically refer to the metric by name instead:
 
-```
+```scala
 def main(cmdlineArgs: Array[String]) = {
   val sc = ContextAndArgs(cmdlineArgs)
-  val counter = ScioMetrics.counter("intCount")
 
   sc.checkpoint(args("checkpoint")) {
-    sc.materialize(Seq(1, 2, 3)).map(x => ScioMetrics.counter("intCount").inc(); c)
+    val counter = ScioMetrics.counter("intCount")
+    sc.materialize(Seq(1, 2, 3)).map(x => counter.inc(); c)
   }
   sc.close()
 }
