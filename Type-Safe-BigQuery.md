@@ -61,8 +61,6 @@ class Row
 val newQuery = Row.query.format(args(0), args(0))
 ```
 
-```
-
 ### BigQueryType.fromSchema
 
 This annotation gets schema from a string parameter and is useful in tests.
