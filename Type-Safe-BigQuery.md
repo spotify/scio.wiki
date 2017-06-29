@@ -100,6 +100,8 @@ case class Result(user: String,
                   @description("Milliseconds since Unix epoch") time: Long)
 ```
 
+User defined companion objects may interfere with macro code generation so for now do not provide one to a case class annotated with `@BigQueryType.toTable`, i.e. `object Result`.
+
 ### Annotation parameters
 
 Note that due to the nature of Scala macros, only string literals and multi-line strings with optional `.stripMargin` are allowed as parameters to `BigQueryType.fromTable`, `BigQueryType.fromQuery` and `BigQueryType.fromSchema`.
