@@ -81,6 +81,25 @@ val collections = Seq("gs://bucket1/data/*.avro", "gs://bucket2/data/*.avro")
 val all = SCollection.unionAll(collections)
 ```
 
+### How do I log in Scio?
+
+You can log in a Scio job with most common logging libraries but `slf4j` is included as a dependency. Define the logger instance as a member of the job `object` and use it inside a lambda.
+
+```scala
+object MyJob {
+  private val logger = LoggerFactory.getLogger(this.getClass)
+  def main(cmdlineArgs: Array[String]): Unit = {
+    // ...
+    sc.parallelize(1 to 100)
+      .map { i =>
+        logger.info(s"Element $i")
+        i * i
+      }
+    // ...
+  }
+}
+```
+
 ### How do I use Algebird in Scio?
 
 [Algebird](https://github.com/twitter/algebird) is Twitter's abstract algebra library for parallel aggregation and approximation. One can use Algebird `Aggregator`s and `Semigroup`s with `SCollection[T]` and `SCollection[(K, V)]`. See this [wiki page](https://github.com/spotify/scio/wiki/Algebird) for more details.
