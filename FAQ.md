@@ -177,6 +177,22 @@ You can get a [`GcsUtil`](https://beam.apache.org/documentation/sdks/javadoc/0.6
 val gcsUtil = sc.optionsAs[GcsOptions].getGcsUtil
 ```
 
+### How do I throttle Bigtable writes?
+
+Currently Dataflow autoscaling may not work well with large writes BigtableIO. Specifically It does not take into account Bigtable IO rate limits and may scale up more workers and end up hitting the limit and eventually fail the job. As a workaround, you can enable throttling for Bigtable writes in Scio 0.4.0-alpha2 or later.
+
+```scala
+val btOptions = new BigtableOptions.Builder()
+  .setProjectId(btProjectId)
+  .setInstanceId(btInstanceId)
+  .setBulkOptions(new BulkOptions.Builder()
+    .enableBulkMutationThrottling()
+    .setBulkMutationRpcTargetMs(10) // lower latency threshold, default is 100
+    .build())
+  .build()
+data.saveAsBigtable(btOptions, btTableId)
+```
+
 ### How do I use the SNAPSHOT builds?
 
 Commits to Scio master are automatically published to Sonatype via continuous integration. To use the latest SNAPSHOT artifact, add the following line to your `build.sbt`.
@@ -194,9 +210,9 @@ resolvers ++= Seq(
 )
 ```
 
-### How do I setup SBT?
+### How do I setup a new SBT project?
 
-Read the [documentation](https://github.com/spotify/scio/wiki#sbtgiter8-setup).
+Read the [documentation](https://github.com/spotify/scio/wiki#sbt-project-setup).
 
 ## Common issues
 
