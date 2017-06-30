@@ -17,7 +17,7 @@ Check out [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-co
 
 ### Who's using Scio?
 
-Spotify uses Scio for all new data pipelines running on Google Cloud Platform, including music recommendation, monetization, artist insights and business analysis. We also use BigQuery, Bigtable and Datastore heavily with Scio. We use Scio in both batch and streaming mode. There're 150+ developers and 350+ pipelines as of early 2017. For a complete list of users, see the [[powered by]] page.
+Spotify uses Scio for all new data pipelines running on Google Cloud Platform, including music recommendation, monetization, artist insights and business analysis. We also use BigQuery, Bigtable and Datastore heavily with Scio. We use Scio in both batch and streaming mode. There're 200+ developers and 600+ production pipelines as of mid 2017. For a complete list of users, see the [[powered by]] page.
 
 ### How stable is the type safe BigQuery API?
 
