@@ -99,9 +99,9 @@ neville@localhost scio $ sbt -Dbigquery.project=<BILLING_PROJECT>
 
 The Cloud Platform `project` refers to its name (not number). GCE availability `zone` should be in the same region as the BigQuery datasets and GCS bucket.
 
-### SBT/Giter8 setup
+### SBT project setup
 
-Use Giter8 [scio-template](https://github.com/spotify/scio-template.g8), simply:
+To create a new SBT project using Giter8 [scio-template](https://github.com/spotify/scio-template.g8), simply:
 
 ```
 sbt new spotify/scio-template.g8
