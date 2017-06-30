@@ -86,6 +86,7 @@ val all = SCollection.unionAll(collections)
 You can log in a Scio job with most common logging libraries but `slf4j` is included as a dependency. Define the logger instance as a member of the job `object` and use it inside a lambda.
 
 ```scala
+import org.slf4j.LoggerFactory
 object MyJob {
   private val logger = LoggerFactory.getLogger(this.getClass)
   def main(cmdlineArgs: Array[String]): Unit = {
