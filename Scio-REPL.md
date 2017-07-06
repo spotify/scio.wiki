@@ -159,7 +159,7 @@ In this example we will read some data from BigQuery and process it in Dataflow.
 $ java -jar -Dbigquery.project=<project-id> scio-repl-0.3.2.jar \
 > --project=<project-id> \
 > --stagingLocation=<stagin-dir> \
-> --runner=BlockingDataflowPipelineRunner
+> --runner=DataflowRunner
 Welcome to
                  _____
     ________________(_)_____
@@ -255,7 +255,7 @@ When using REPL and Dataflow service consider using the non-blocking [`DataflowR
 java -jar scio-repl-0.3.2.jar \
 > --project=<project-id> \
 > --stagingLocation=<stagin-dir> \
-> --runner=DataflowPipelineRunner
+> --runner=DataflowRunner
 Welcome to
                  _____
     ________________(_)_____
@@ -297,7 +297,7 @@ scio> :newLocalScio lc
 Scio context available as 'lc'
 ```
 
-You can use those in combination with `DataflowPipelineRunner` to run multiple pipelines in the same session or wire them with for comprehension over futures.
+You can use those in combination with `DataflowRunner` to run multiple pipelines in the same session or wire them with for comprehension over futures.
 
 ### BigQuery client
 
