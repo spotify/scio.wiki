@@ -114,7 +114,7 @@ To create a Scio context for Google Cloud Dataflow service, add Dataflow pipelin
 $ java -jar scio-repl-0.3.2.jar \
 > --project=<project-id> \
 > --stagingLocation=<stagin-dir> \
-> --runner=BlockingDataflowPipelineRunner
+> --runner=DataflowRunner
 Welcome to
                  _____
     ________________(_)_____
