@@ -185,6 +185,10 @@ sc.textFile(...)
 
 In this example, the `map`'s transform name is "MakeUpper" and the `filter`'s is "BigWords". If we later decided that we want to count 6 letter words as "big" too, then we can change it to `_.length > 5`, and because the transform name is the same the job can be updated on the fly. 
 
+### How do I force a specific BigQuery dialect?
+
+By default Scio tries to automatically detect a BigQuery query's dialect but this can be overridden by starting the query string with either `#standardsql` or `#legacysql` comment.
+
 ### How do I unit test BigQuery queries?
 
 BigQuery doesn't provide a way to unit test query logic locally, but we can query the service directly in an integration test. Take a look at [BigQueryIT.scala](https://github.com/spotify/scio/blob/master/scio-bigquery/src/it/scala/com/spotify/scio/bigquery/BigQueryIT.scala). `MockBigQuery` will create temporary tables on the service, feed them with mock data, and substitute table references in your query string with the mocked ones.
