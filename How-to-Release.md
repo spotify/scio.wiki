@@ -1,7 +1,43 @@
+### Release procedure
+
 - Run `sbt release` and follow the instructions
 - Go to [oss.sonatype.org](https://oss.sonatype.org/), find the staging repository, "close" and "release"
 - Run `sbt ghpagesPushSite` to update documentation
 - Pick a release name from [here](https://en.wikipedia.org/wiki/List_of_Latin_phrases_(full)) or [here](https://en.wikipedia.org/wiki/List_of_songs_with_Latin_lyrics)
 - When the tag build completes, update release notes with name and change log
+- Update the list of release names below
 - Update [homebrew formula](https://github.com/spotify/homebrew-public/blob/master/scio.rb)
 - Send announcement to scio-users@spotify.com and scio-users@googlegroups.com
+
+### Past release names
+- 0.3.4 - _"Sectumsempra"_
+- 0.3.3 - _"Petrificus totalus"_
+- 0.3.2 - _"Ut tensio sic vis"_
+- 0.3.1 - _"Expecto patronum"_
+- 0.3.0 - _"Lux et veritas"_
+- 0.2.13 - _"Ex luna scientia"_
+- 0.2.12 - _"In extremo"_
+- 0.2.11 - _"Saltatio mortis"_
+- 0.2.10 - _"De Mysteriis Dom Sathanas"_
+- 0.2.9 - _"Hoc tempore atque nunc et semper"_
+- 0.2.8 - _"Consummatum est"_
+- 0.2.7 - _"Crescat scientia vita excolatur"_
+- 0.2.6 - _"Sensu lato"_
+- 0.2.5 - _"Imperium in imperio"_
+- 0.2.4 - _"Ab imo pectore"_
+- 0.2.3 - _"Aurea mediocritas"_
+- 0.2.2 - _"Intelligenti pauca"_
+- 0.2.1 - _"Sedes incertae"_
+- 0.2.0 - _"Nulli secundus"_
+- 0.1.11 - _"In silico"_
+- 0.1.10 - _"Memento vivere"_
+- 0.1.9 - _"Lucem sequimur"_
+- 0.1.8 - _"Nemo saltat sobrius"_
+- 0.1.7 - _"Spem gregis"_
+- 0.1.6 - _"Sic infit"_
+- 0.1.5 - _"Ad astra"_
+- 0.1.4 - _"Ad arbitrium"_
+- 0.1.3 - _"Ut cognoscant te"_
+- 0.1.2 - _"Sapere aude"_
+- 0.1.1 - _"Festina lente"_
+- 0.1.0 - _"Scio me nihil scire"_
