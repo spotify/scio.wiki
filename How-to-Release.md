@@ -10,34 +10,34 @@
 - Send announcement to scio-users@spotify.com and scio-users@googlegroups.com
 
 ### Past release names
-- 0.3.4 - _"Sectumsempra"_
-- 0.3.3 - _"Petrificus totalus"_
-- 0.3.2 - _"Ut tensio sic vis"_
-- 0.3.1 - _"Expecto patronum"_
-- 0.3.0 - _"Lux et veritas"_
-- 0.2.13 - _"Ex luna scientia"_
-- 0.2.12 - _"In extremo"_
-- 0.2.11 - _"Saltatio mortis"_
-- 0.2.10 - _"De Mysteriis Dom Sathanas"_
-- 0.2.9 - _"Hoc tempore atque nunc et semper"_
-- 0.2.8 - _"Consummatum est"_
-- 0.2.7 - _"Crescat scientia vita excolatur"_
-- 0.2.6 - _"Sensu lato"_
-- 0.2.5 - _"Imperium in imperio"_
-- 0.2.4 - _"Ab imo pectore"_
-- 0.2.3 - _"Aurea mediocritas"_
-- 0.2.2 - _"Intelligenti pauca"_
-- 0.2.1 - _"Sedes incertae"_
-- 0.2.0 - _"Nulli secundus"_
-- 0.1.11 - _"In silico"_
-- 0.1.10 - _"Memento vivere"_
-- 0.1.9 - _"Lucem sequimur"_
-- 0.1.8 - _"Nemo saltat sobrius"_
-- 0.1.7 - _"Spem gregis"_
-- 0.1.6 - _"Sic infit"_
-- 0.1.5 - _"Ad astra"_
-- 0.1.4 - _"Ad arbitrium"_
-- 0.1.3 - _"Ut cognoscant te"_
-- 0.1.2 - _"Sapere aude"_
-- 0.1.1 - _"Festina lente"_
-- 0.1.0 - _"Scio me nihil scire"_
+- [v0.3.4](https://github.com/spotify/scio/releases/tag/v0.3.4) - _"Sectumsempra"_
+- [v0.3.3](https://github.com/spotify/scio/releases/tag/v0.3.3) - _"Petrificus totalus"_
+- [v0.3.2](https://github.com/spotify/scio/releases/tag/v0.3.2) - _"Ut tensio sic vis"_
+- [v0.3.1](https://github.com/spotify/scio/releases/tag/v0.3.1) - _"Expecto patronum"_
+- [v0.3.0](https://github.com/spotify/scio/releases/tag/v0.3.0) - _"Lux et veritas"_
+- [v0.2.13](https://github.com/spotify/scio/releases/tag/v0.2.13) - _"Ex luna scientia"_
+- [v0.2.12](https://github.com/spotify/scio/releases/tag/v0.2.12) - _"In extremo"_
+- [v0.2.11](https://github.com/spotify/scio/releases/tag/v0.2.11) - _"Saltatio mortis"_
+- [v0.2.10](https://github.com/spotify/scio/releases/tag/v0.2.10) - _"De Mysteriis Dom Sathanas"_
+- [v0.2.9](https://github.com/spotify/scio/releases/tag/v0.2.9) - _"Hoc tempore atque nunc et semper"_
+- [v0.2.8](https://github.com/spotify/scio/releases/tag/v0.2.8) - _"Consummatum est"_
+- [v0.2.7](https://github.com/spotify/scio/releases/tag/v0.2.7) - _"Crescat scientia vita excolatur"_
+- [v0.2.6](https://github.com/spotify/scio/releases/tag/v0.2.6) - _"Sensu lato"_
+- [v0.2.5](https://github.com/spotify/scio/releases/tag/v0.2.5) - _"Imperium in imperio"_
+- [v0.2.4](https://github.com/spotify/scio/releases/tag/v0.2.4) - _"Ab imo pectore"_
+- [v0.2.3](https://github.com/spotify/scio/releases/tag/v0.2.3) - _"Aurea mediocritas"_
+- [v0.2.2](https://github.com/spotify/scio/releases/tag/v0.2.2) - _"Intelligenti pauca"_
+- [v0.2.1](https://github.com/spotify/scio/releases/tag/v0.2.1) - _"Sedes incertae"_
+- [v0.2.0](https://github.com/spotify/scio/releases/tag/v0.2.0) - _"Nulli secundus"_
+- [v0.1.11](https://github.com/spotify/scio/releases/tag/v0.1.11) - _"In silico"_
+- [v0.1.10](https://github.com/spotify/scio/releases/tag/v0.1.10) - _"Memento vivere"_
+- [v0.1.9](https://github.com/spotify/scio/releases/tag/v0.1.9) - _"Lucem sequimur"_
+- [v0.1.8](https://github.com/spotify/scio/releases/tag/v0.1.8) - _"Nemo saltat sobrius"_
+- [v0.1.7](https://github.com/spotify/scio/releases/tag/v0.1.7) - _"Spem gregis"_
+- [v0.1.6](https://github.com/spotify/scio/releases/tag/v0.1.6) - _"Sic infit"_
+- [v0.1.5](https://github.com/spotify/scio/releases/tag/v0.1.5) - _"Ad astra"_
+- [v0.1.4](https://github.com/spotify/scio/releases/tag/v0.1.4) - _"Ad arbitrium"_
+- [v0.1.3](https://github.com/spotify/scio/releases/tag/v0.1.3) - _"Ut cognoscant te"_
+- [v0.1.2](https://github.com/spotify/scio/releases/tag/v0.1.2) - _"Sapere aude"_
+- [v0.1.1](https://github.com/spotify/scio/releases/tag/v0.1.1) - _"Festina lente"_
+- [v0.1.0](https://github.com/spotify/scio/releases/tag/v0.1.0) - _"Scio me nihil scire"_
