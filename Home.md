@@ -111,8 +111,8 @@ Or add the following to your `build.sbt` (the compiler plugin dependency is only
 
 ```scala
 libraryDependencies ++= Seq(
-  "com.spotify" %% "scio-core" % "0.3.2",
-  "com.spotify" %% "scio-test" % "0.3.2" % "test"
+  "com.spotify" %% "scio-core" % "0.3.4",
+  "com.spotify" %% "scio-test" % "0.3.4" % "test"
 )
 
 addCompilerPlugin("org.scalamacros" % "paradise" % "2.1.0" cross CrossVersion.full)
