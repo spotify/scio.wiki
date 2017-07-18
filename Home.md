@@ -153,3 +153,4 @@ More Dataflow pipeline specific options available can be found in [`DataflowPipe
 There are a few more experimental settings that might help specific scenarios:
 - `--experiments=shuffle_mode=service` - use external shuffle service instead of local disk
 - `--experiments=enable_custom_bigquery_sink` - new custom sink that works around certain limitations when writing to BigQuery
+- `--experiments=worker_region-<REGION>` - use specified Google Cloud region instead of zone for more flexible capacity
