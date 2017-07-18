@@ -15,6 +15,8 @@ The type safe BigQuery API in Scio represents rows as case classes and generates
 - Records are mapped to nested case classes
 - Timestamps are mapped to Joda Time [`Instant`](http://www.joda.org/joda-time/apidocs/org/joda/time/class-use/Instant.html)
 
+See documentation for [BigQueryType](http://spotify.github.io/scio/#com.spotify.scio.bigquery.types.BigQueryType$) for the complete list of supported types.
+
 ## Type annotations
 
 There are 4 annotations for type safe code generation.
