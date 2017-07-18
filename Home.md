@@ -149,3 +149,7 @@ The defaults should work well for most cases but we sometimes tune the following
 - `network` - specify this if you use VPN to communicate with external services, e.g. HDFS on an on-premise cluster.
 
 More Dataflow pipeline specific options available can be found in [`DataflowPipelineOptions`](https://beam.apache.org/documentation/sdks/javadoc/0.6.0/org/apache/beam/runners/dataflow/options/DataflowPipelineOptions.html) and super interfaces. Some more useful ones are from [`DataflowPipelineWorkerPoolOptions`](https://beam.apache.org/documentation/sdks/javadoc/0.6.0/org/apache/beam/runners/dataflow/options/DataflowPipelineWorkerPoolOptions.html).
+
+There are a few more experimental settings that might help specific scenarios:
+- `--experiments=shuffle_mode=service` - use external shuffle service instead of local disk
+- `--experiments=enable_custom_bigquery_sink` - new custom sink that works around certain limitations when writing to BigQuery
