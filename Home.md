@@ -1,6 +1,8 @@
 Scio
 ====
 
+![Scio Logo](https://raw.github.com/spotify/scio/master/logo/logo.png)
+
 > Ecclesiastical Latin IPA: /ˈʃi.o/, [ˈʃiː.o], [ˈʃi.i̯o]
 
 > Verb: I can, know, understand, have knowledge.
