@@ -1,6 +1,15 @@
 ### Prerequisites
 
 - Sign up for a Sonatype account [here](https://issues.sonatype.org/secure/Signup!default.jspa)
+- Add Sonatype credentials to `~/.sbt/0.13/credentials.sbt`
+```
+credentials ++= Seq(
+  Credentials(
+    "Sonatype Nexus Repository Manager",
+    "oss.sonatype.org",
+    "$USERNAME",
+    "$PASSWORD"))
+```
 - Ask for permissions to push to com.spotify domain like in this [ticket](https://issues.sonatype.org/browse/OSSRH-20689)
 - Create a PGP key, for example on [keybase.io](https://keybase.io/)
 
