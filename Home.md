@@ -52,6 +52,7 @@ Example Scio pipelines and tests can be found under [scio-examples](https://gith
   - [Ratatool](https://github.com/spotify/ratatool) - A tool for random data sampling and generation, which includes [BigDiffy](https://github.com/spotify/ratatool/blob/master/src/main/scala/com/spotify/ratatool/diffy/BigDiffy.scala), a Scio library for pairwise field-level statistical diff of data sets. See [slides](http://www.lyh.me/slides/bigdiffy.html) for more.
   - [Featran](https://github.com/spotify/featran) - A Scala library for feature transformation.
 - Presentations
+  - [Scio - Moving to Google Cloud A Spotify Story](https://www.slideshare.net/sinisalyh/scio-moving-to-google-cloud-a-spotify-story) - Philly ETE 2017 Talk
   - [Scio - A Scala API for Google Cloud Dataflow & Apache Beam](http://www.slideshare.net/sinisalyh/scio-a-scala-api-for-google-cloud-dataflow-apache-beam) - Scala by the Bay 2016 Talk
   - [From stream to recommendation with Cloud Pub/Sub and Cloud Dataflow](https://www.youtube.com/watch?v=xT6tQAIywFQ) - GCP NEXT 16 Talk
   - [Apache Beam Presentation Materials](http://beam.incubator.apache.org/presentation-materials/)
