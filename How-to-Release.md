@@ -1,3 +1,9 @@
+### Prerequisites
+
+- Sign up for a Sonatype account [here](https://issues.sonatype.org/secure/Signup!default.jspa)
+- Ask for permissions to push to com.spotify domain like in this [ticket](https://issues.sonatype.org/browse/OSSRH-20689)
+- Create a PGP key, for example on [keybase.io](https://keybase.io/)
+
 ### Release procedure
 
 - Run `sbt release` and follow the instructions
@@ -8,6 +14,7 @@
 - When the tag build completes, update release notes with name and change log
 - Update [homebrew formula](https://github.com/spotify/homebrew-public/blob/master/scio.rb)
 - Send announcement to scio-users@spotify.com and scio-users@googlegroups.com
+- Announce on internal Slack and public Gitter [room](gitter.im/spotify/scio)
 
 ### Past release names
 - [v0.3.4](https://github.com/spotify/scio/releases/tag/v0.3.4) - _"Sectumsempra"_
