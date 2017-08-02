@@ -1,6 +1,4 @@
-Scio aims to be a thin wrapper on top of Beam/Dataflow while offering idiomatic Scala style API. Also see this [page](Scio,-Scalding-and-Spark) for a comparison of these similar APIs.
-
-Make sure you check out the [Beam Programming Guide](https://beam.apache.org/documentation/programming-guide/) to understand the conceptual programming model behind Beam and Scio.
+Scio aims to be a thin wrapper on top of Beam/Dataflow while offering idiomatic Scala style API. Make sure you check out the [Beam Programming Guide](https://beam.apache.org/documentation/programming-guide/) to understand the conceptual programming model behind Beam and Scio. Also see this [page](Scio,-Scalding-and-Spark) for a comparison of these similar APIs.
 
 ## Basics
 
