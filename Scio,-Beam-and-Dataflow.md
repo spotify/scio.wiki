@@ -1,4 +1,4 @@
-Check out the [Beam Programming Guide](https://beam.apache.org/documentation/programming-guide/) first for a detailed explanation of the Beam programming model and concepts. Also see this comparison between [Scio, Scalding and Spark](Scio,-Scalding-and-Spark) APIs.
+Check out the [Beam Programming Guide](https://beam.apache.org/documentation/programming-guide/) first for a detailed explanation of the Beam programming model and concepts. Also see this comparison between [[Scio, Scalding and Spark]] APIs.
 
 Scio aims to be a thin wrapper on top of Beam while offering idiomatic Scala style API.
 
