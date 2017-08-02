@@ -10,7 +10,7 @@
 
 - [Getting Started](https://github.com/spotify/scio/wiki)
 - [[Scio REPL]]
-- [[Scio, Dataflow and Beam]]
+- [[Scio, Beam and Dataflow]]
 - [[Scio, Scalding and Spark]]
 - [[Scio data guideline]]
 - [[FAQ]]
