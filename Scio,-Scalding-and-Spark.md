@@ -1,3 +1,5 @@
+Check out the [Beam Programming Guide](https://beam.apache.org/documentation/programming-guide/) first for a detailed explanation of the Beam programming model and concepts. Also read more about the relationship between [Scio, Dataflow and Beam](https://github.com/spotify/scio/wiki/Scio,-Dataflow-and-Beam).
+
 ## Scio and Spark
 
 The Dataflow programming model is fundamentally different from that of Spark. Read this Google [blog article](https://cloud.google.com/dataflow/blog/dataflow-beam-and-spark-comparison) for more details.
