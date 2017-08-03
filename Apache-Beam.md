@@ -19,3 +19,20 @@ Scio 0.3.x depends on Beam 0.6.0 (last pre-stable release) and Scio 0.4.x depend
 
 - Accumulators are replaced by the new metrics API, see [MetricsExample.scala](https://github.com/spotify/scio/blob/beam-2.0/scio-examples/src/main/scala/com/spotify/scio/examples/extra/MetricsExample.scala) for more
 - `com.spotify.scio.hdfs` package and related APIs (`ScioContext#hdfs*`, `SCollection#saveAsHdfs*`) are removed, regular file IO API should now support both GCS and HDFS (if `scio-hdfs` is included as a dependency).
+
+### Release cycle and backport procedures
+
+Scio has a frequent release cycle, roughly every 2-4 weeks, as compared to months for the upstream Apache Beam. We also aim to stay a step ahead by pulling changes from upstream and contributing new ones back.
+
+Let's call the Beam version that Scio depends on `current`, and upstream master `latest`. Here're the procedures for backporting changes.
+
+For changes available in `latest` but not in `current`:
+- Copy Java files from `latest` to Scio repo
+- Rename classes and modify as necessary
+- Release Scio
+- Update checklist for the next `current` version like [#633](https://github.com/spotify/scio/issues/633)
+- Remove change once `current` is updated
+
+For changes we want to make to `latest`:
+- Submit pull request to `latest`
+- Follow the steps above once merged
