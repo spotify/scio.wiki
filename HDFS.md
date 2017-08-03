@@ -1,4 +1,4 @@
-## Settings
+## Settings priori to version `0.4.0`
 
 To access HDFS from a Scio job, Hadoop configuration files (`core-site.xml`, `hdfs-site.xml`, etc.) must be available in classpath of both runner's client and workers. There is multiple ways to achieve it:
 
