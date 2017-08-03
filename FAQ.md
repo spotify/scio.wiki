@@ -218,6 +218,33 @@ val btOptions = new BigtableOptions.Builder()
 data.saveAsBigtable(btOptions, btTableId)
 ```
 
+### How do I stream to a Partitioned BigQuery Table?
+Currently there is no way to create a [Partitioned](https://cloud.google.com/bigquery/docs/partitioned-tables) BigQuery Table via Scio/Beam when streaming, however it is possible to stream to a Partitioned Table if it is already created.
+
+This can be done by using fixed windows and using the window bounds to infer date. As of Scio 0.4.0-beta2 this looks as follows:
+```scala
+class DayPartitionFunction() extends SerializableFunction[ValueInSingleWindow[TableRow], TableDestination] {
+  override def apply(input: ValueInSingleWindow[TableRow]): TableDestination = {
+    val partition = DateTimeFormat.forPattern("yyyyMMdd").withZone(DateTimeZone.UTC)
+      .print(input.getWindow.asInstanceOf[IntervalWindow].start())
+    new TableDestination("project:dataset.partitioned$" + partition, "")
+  }
+}
+
+sc.pubsubSubscription("projects/data-university/topics/data-university")
+  .withFixedWindows(30L)
+// Convert to `TableRow`
+  .map(myStringToTableRowConversion: String => TableRow)
+  .saveAsCustomOutput(
+    "SaveAsDayPartitionedBigQuery",
+    BigQueryIO.writeTableRows().to(
+      new DayPartitionFunction())
+      .withWriteDisposition(WriteDisposition.WRITE_APPEND)
+      .withCreateDisposition(CreateDisposition.CREATE_NEVER)
+  )
+```
+In Scio 0.3.X it is possible to achieve the same behaviour using `SerializableFunction[BoundedWindow, String]` and `BigQueryIO.Write.to`. It is also possible to stream to separate tables with a Date suffix by modifying `DayPartitionFunction` and changing the CreateDisposition to `CreateDisposition.CREATE_IF_NEEDED`.
+
 ### How do I use the SNAPSHOT builds?
 
 Commits to Scio master are automatically published to Sonatype via continuous integration. To use the latest SNAPSHOT artifact, add the following line to your `build.sbt`.
