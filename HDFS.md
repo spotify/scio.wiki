@@ -1,8 +1,8 @@
-## Settings from version `0.4.0`
+## Settings from version `0.4.0` and later
 
 Hadoop configuration is loaded from 'core-site.xml' and 'hdfs-site.xml' files based upon the `HADOOP_CONF_DIR` and `YARN_CONF_DIR` environment variables. Set one of them to the location of your Hadoop configuration directory.
 
-## Settings up to version `0.4.0`
+## Settings before version `0.4.0`
 
 To access HDFS from a Scio job, Hadoop configuration files (`core-site.xml`, `hdfs-site.xml`, etc.) must be available in classpath of both runner's client and workers. There is multiple ways to achieve it:
 
