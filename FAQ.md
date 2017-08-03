@@ -198,7 +198,7 @@ Datastore `Entity` class is actually generated from [Protobuf](https://github.co
 
 #### Scio version >= `0.4.0`
 
-Starting from Scio `0.4.0` you can use Beam [Filesystems](https://beam.apache.org/documentation/sdks/javadoc/2.0.0/org/apache/beam/sdk/io/FileSystems.html) abstraction:
+Starting from Scio `0.4.0` you can use Apache Beam [Filesystems](https://beam.apache.org/documentation/sdks/javadoc/2.0.0/org/apache/beam/sdk/io/FileSystems.html) abstraction:
 
 ```scala
 val readmeResource = FileSystems.matchNewResource("gs://<bucket>/README.md") // the path can be any of the supported Filesystems
