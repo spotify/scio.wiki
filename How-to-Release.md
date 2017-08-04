@@ -1,4 +1,4 @@
-### Prerequisites
+## Prerequisites
 
 - Sign up for a Sonatype account [here](https://issues.sonatype.org/secure/Signup!default.jspa)
 - Add Sonatype credentials to `~/.sbt/0.13/credentials.sbt`
@@ -13,7 +13,7 @@ credentials ++= Seq(
 - Ask for permissions to push to com.spotify domain like in this [ticket](https://issues.sonatype.org/browse/OSSRH-20689)
 - Create a PGP key, for example on [keybase.io](https://keybase.io/)
 
-### Release procedure
+## Release procedure
 
 - Run `sbt release` and follow the instructions
 - Go to [oss.sonatype.org](https://oss.sonatype.org/), find the staging repository, "close" and "release"
@@ -25,7 +25,7 @@ credentials ++= Seq(
 - Send announcement to scio-users@spotify.com and scio-users@googlegroups.com
 - Announce on internal Slack and public Gitter [room](gitter.im/spotify/scio)
 
-### Past release names
+## Past release names
 - [v0.3.5](https://github.com/spotify/scio/releases/tag/v0.3.5) - _"Unitas, veritas, carnitas"_
 - [v0.3.4](https://github.com/spotify/scio/releases/tag/v0.3.4) - _"Sectumsempra"_
 - [v0.3.3](https://github.com/spotify/scio/releases/tag/v0.3.3) - _"Petrificus totalus"_
