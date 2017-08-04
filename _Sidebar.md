@@ -4,7 +4,7 @@
 
 - [![Join the chat at https://gitter.im/spotify/scio](https://badges.gitter.im/spotify/scio.svg)](https://gitter.im/spotify/scio)
 - [Google Group](https://groups.google.com/forum/#!forum/scio-users)
-- [spotify-scio](http://stackoverflow.com/questions/tagged/spotify-scio) on Stack Overflow
+- [Stack Overflow](http://stackoverflow.com/questions/tagged/spotify-scio)
 
 ## Documentation
 
