@@ -2,7 +2,7 @@ Starting from version 0.3.0, Scio moved from Google Cloud [Dataflow Java SDK](ht
 
 Scio 0.3.x depends on Beam 0.6.0 (last pre-stable release) and Scio 0.4.x depends on Beam 2.0.0 (first stable release). Breaking changes in these releases are documented below.
 
-### Breaking changes since Scio 0.3.0
+## Breaking changes since Scio 0.3.0
 
 - See this [page](https://cloud.google.com/dataflow/release-notes/release-notes-java-2) for a list of breaking changes from Dataflow Java SDK to Beam
 - Scala 2.10 is dropped, 2.11 and 2.12 are the supported Scala binary versions
@@ -15,12 +15,12 @@ Scio 0.3.x depends on Beam 0.6.0 (last pre-stable release) and Scio 0.4.x depend
 - `scio-bigtable` no longer depends on HBase and uses Protobuf based Bigtable API; check out the updated [example](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/BigtableExample.scala)
 - Custom IO, i.e. `ScioContext#customInput` and `SCollection#saveAsCustomOutput` require a `name: String` parameter
 
-### Breaking changes since Scio 0.4.0
+## Breaking changes since Scio 0.4.0
 
 - Accumulators are replaced by the new metrics API, see [MetricsExample.scala](https://github.com/spotify/scio/blob/beam-2.0/scio-examples/src/main/scala/com/spotify/scio/examples/extra/MetricsExample.scala) for more
 - `com.spotify.scio.hdfs` package and related APIs (`ScioContext#hdfs*`, `SCollection#saveAsHdfs*`) are removed, regular file IO API should now support both GCS and HDFS (if `scio-hdfs` is included as a dependency).
 
-### Release cycle and backport procedures
+## Release cycle and backport procedures
 
 Scio has a frequent release cycle, roughly every 2-4 weeks, as compared to months for the upstream Apache Beam. We also aim to stay a step ahead by pulling changes from upstream and contributing new ones back.
 
