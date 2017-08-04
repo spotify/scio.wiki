@@ -27,6 +27,7 @@ Example Scio pipelines and tests can be found under [scio-examples](https://gith
 - [[Scio, Beam and Dataflow]] - how Scio concepts map to Beam and Dataflow
 - [[Scio, Scalding and Spark]] - comparison of these frameworks
 - [[Scio data guideline]] - guideline for common problems
+- [[Apache Beam]] - notes on Apache Beam compatibility
 - [[FAQ]] - frequently asked questions
 - [[Powered By]] - see who is using Scio in production
 - IO:
@@ -37,12 +38,6 @@ Example Scio pipelines and tests can be found under [scio-examples](https://gith
   - [[Protobuf]] - using Scio with Protobuf
 - Extras:
   - [[Algebird]]
-- Development:
-  - [[Style Guide]]
-  - [[How to Release]]
-  - [[Design Philosophy]]
-- Misc:
-  - [[Apache Beam]]
 
 ## Further Readings
   - [The world beyond batch: Streaming 101](https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-101)
@@ -56,6 +51,11 @@ Example Scio pipelines and tests can be found under [scio-examples](https://gith
   - [Scio - A Scala API for Google Cloud Dataflow & Apache Beam](http://www.slideshare.net/sinisalyh/scio-a-scala-api-for-google-cloud-dataflow-apache-beam) - Scala by the Bay 2016 Talk
   - [From stream to recommendation with Cloud Pub/Sub and Cloud Dataflow](https://www.youtube.com/watch?v=xT6tQAIywFQ) - GCP NEXT 16 Talk
   - [Apache Beam Presentation Materials](http://beam.incubator.apache.org/presentation-materials/)
+
+## Scio Development
+  - [[Style Guide]]
+  - [[How to Release]]
+  - [[Design Philosophy]]
 
 ## Projects using Scio
   - [Featran](https://github.com/spotify/featran) - A Scala feature transformation for data science and machine learning
