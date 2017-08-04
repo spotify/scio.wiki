@@ -24,7 +24,3 @@
   - [[Protobuf]]
 - Extras:
   - [[Algebird]]
-- Development:
-  - [[Style Guide]]
-  - [[How to Release]]
-  - [[Design Philosophy]]
