@@ -1,6 +1,6 @@
 ## Read Avro files
 
-Scio comes with support for reading Avro files. Avro supports Generic or Specific records, Scio supports both via the same method (`avroFile`), but depending on the type parameter.
+Scio comes with support for reading Avro files. Avro supports generic or specific records, Scio supports both via the same method (`avroFile`), but depending on the type parameter.
 
 #### Specific record:
 
@@ -20,7 +20,7 @@ sc.avroFile[GenericRecord]("gs://path-to-data/lake/part-*.avro", yourAvroSchema)
 
 ## Write Avro files
 
-Scio comes with support for writing Avro files. Avro supports Generic or Specific records, Scio supports both via the same method (`saveAsAvroFile`), but depending on the type of the content of `SCollection`.
+Scio comes with support for writing Avro files. Avro supports generic or specific records, Scio supports both via the same method (`saveAsAvroFile`), but depending on the type of the content of `SCollection`.
 
 #### Specific record:
 
@@ -45,11 +45,11 @@ sc.map(<build generic Avro records>)
 * Unless impossible, provide default values for your fields.
 * New field must have a default value.
 * You can only delete field which has default value.
-* Do not change data type of an existing fields - if needed add new field to the schema.
-* Do not rename existing fields - if needed use aliases.
+* Do not change data type of an existing fields. If needed add a new field to the schema.
+* Do not rename existing fields. If needed use aliases.
 
 ## Common issues/guidelines
 
-* Follow Avro [guidelines](http://avro.apache.org/docs/current/spec.html) (specifically schema evolution [one](https://github.com/spotify/scio/wiki/Avro#rules-for-schema-evolution))
-* Wherever possible use Specific records
+* Follow Avro [guidelines](http://avro.apache.org/docs/current/spec.html), especially the one about [schema evolution](https://github.com/spotify/scio/wiki/Avro#rules-for-schema-evolution)
+* Wherever possible use specific records
 * Use `Builder` pattern to construct Avro records
