@@ -13,6 +13,7 @@
 - [[Scio, Beam and Dataflow]]
 - [[Scio, Scalding and Spark]]
 - [[Scio data guideline]]
+- [[Apache Beam]]
 - [[FAQ]]
 - [[Powered By]]
 - IO:
@@ -27,5 +28,3 @@
   - [[Style Guide]]
   - [[How to Release]]
   - [[Design Philosophy]]
-- Misc:
-  - [[Apache Beam]]
