@@ -1,4 +1,4 @@
-## Read Avro file
+## Read Avro files
 
 Scio comes with support for reading Avro files. Avro supports Generic or Specific records, Scio supports both via the same method (`avroFile`), but depending on the type parameter.
 
@@ -18,7 +18,7 @@ sc.avroFile[GenericRecord]("gs://path-to-data/lake/part-*.avro", yourAvroSchema)
 # `record` is of GenericRecord type
 ```
 
-## Write Avro file
+## Write Avro files
 
 Scio comes with support for writing Avro files. Avro supports Generic or Specific records, Scio supports both via the same method (`saveAsAvroFile`), but depending on the type of the content of `SCollection`.
 
