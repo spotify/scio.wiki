@@ -1,6 +1,3 @@
-
-## Getting started
-
 The Scio REPL is an extension of the Scala REPL, with added functionality that allows you to interactively experiment with Scio. Think of it as a playground to try out things.
 
 ## Quick start
