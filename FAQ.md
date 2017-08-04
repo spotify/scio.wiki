@@ -256,7 +256,7 @@ sc.pubsubSubscription("projects/data-university/topics/data-university")
       .withCreateDisposition(CreateDisposition.CREATE_NEVER)
   )
 ```
-In Scio 0.3.X it is possible to achieve the same behaviour using `SerializableFunction[BoundedWindow, String]` and `BigQueryIO.Write.to`. It is also possible to stream to separate tables with a Date suffix by modifying `DayPartitionFunction` and changing the CreateDisposition to `CreateDisposition.CREATE_IF_NEEDED`.
+In Scio 0.3.X it is possible to achieve the same behaviour using `SerializableFunction[BoundedWindow, String]` and `BigQueryIO.Write.to`. It is also possible to stream to separate tables with a Date suffix by modifying `DayPartitionFunction`, specifying the Schema, and changing the CreateDisposition to `CreateDisposition.CREATE_IF_NEEDED`.
 
 ### How do I use the SNAPSHOT builds?
 
