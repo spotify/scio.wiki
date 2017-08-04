@@ -16,9 +16,9 @@ If you are new to Apache Beam and distributed data processing, check out the [Be
 Example Scio pipelines and tests can be found under [scio-examples](https://github.com/spotify/scio/tree/master/scio-examples/src). A lot of them are direct ports from Beam's Java [examples](https://github.com/apache/beam/tree/master/examples). Also see [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-code) for common data processing code snippets in Scio, Scalding and Spark.
 
 ## Getting help
-- Chat [![Join the chat at https://gitter.im/spotify/scio](https://badges.gitter.im/spotify/scio.svg)](https://gitter.im/spotify/scio)
-- [Scio Google Group](https://groups.google.com/forum/#!forum/scio-users)
-- Use [spotify-scio](http://stackoverflow.com/questions/tagged/spotify-scio) tag on Stack Overflow
+- [![Join the chat at https://gitter.im/spotify/scio](https://badges.gitter.im/spotify/scio.svg)](https://gitter.im/spotify/scio)
+- [![Google Group](https://img.shields.io/badge/Google%20Group-scio--users-blue.svg)](https://groups.google.com/forum/#!forum/scio-users)
+- [![Stack Overflow](https://img.shields.io/badge/Stack%20Overflow-spotify--scio-yellow.svg)](http://stackoverflow.com/questions/tagged/spotify-scio)
 
 ## Documentation
 - [ScalaDocs](http://spotify.github.com/scio) - current API documentation
