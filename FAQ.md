@@ -5,6 +5,8 @@ Table of Contents
 * [General questions](#general-questions)
    * [What's the status of Scio?](#whats-the-status-of-scio)
    * [Who's using Scio?](#whos-using-scio)
+   * [What's the relationship between Scio and Apache Beam?](#whats-the-relationship-between-scio-and-apache-beam)
+   * [What's the relationship between Scio and Google Cloud Dataflow?](#whats-the-relationship-between-scio-and-google-cloud-dataflow)
    * [How does Scio compare to Scalding or Spark?](#how-does-scio-compare-to-scalding-or-spark)
    * [What are GCE availability zone and GCS bucket location?](#what-are-gce-availability-zone-and-gcs-bucket-location)
 * [Programming questions](#programming-questions)
@@ -22,6 +24,8 @@ Table of Contents
    * [How do I work with nested Options in type safe BigQuery?](#how-do-i-work-with-nested-options-in-type-safe-bigquery)
    * [How do I unit test BigQuery queries?](#how-do-i-unit-test-bigquery-queries)
    * [How do I stream to a partitioned BigQuery table?](#how-do-i-stream-to-a-partitioned-bigquery-table)
+   * [How do I invalidate cached BigQuery results or disable cache?](#how-do-i-invalidate-cached-bigquery-results-or-disable-cache)
+   * [How does BigQuery determines job priority?](#how-does-bigquery-determines-job-priority)
 * [Streaming questions](#streaming-questions)
    * [How do I update a streaming job?](#how-do-i-update-a-streaming-job)
    * [How do I read Pubsub input in a local pipeline?](#how-do-i-read-pubsub-input-in-a-local-pipeline)
@@ -58,6 +62,14 @@ Spotify uses Scio for all new data pipelines running on Google Cloud Platform, i
 As of mid 2017, there're 200+ developers and 700+ production pipelines. The largest batch job we've seen uses 800 n1-highmem-32 workers (25600 CPUs, 166.4TB RAM) and processes 325 billion rows from Bigtable (240TB). We also have numerous jobs that process 10TB+ of BigQuery data daily. On the streaming front, we have many jobs with 30+ n1-standard-16 workers (480 CPUs, 1.8TB RAM) and SSD disks for real time machine learning or reporting.
 
 For a incomplete list of users, see the [[Powered By]] page.
+
+#### What's the relationship between Scio and Apache Beam?
+
+Scio is a Scala API built on top of [Apache Beam](https://beam.apache.org/)'s Java SDK. Scio aims to offer a concise, idiomatic Scala API for a subset of Beam's features, plus extras we find useful, like REPL, type safe BigQuery, and IO taps.
+
+#### What's the relationship between Scio and Google Cloud Dataflow?
+
+Scio (version before 0.3.0) was originally built on top of Google Cloud Dataflow's [Java SDK](https://github.com/GoogleCloudPlatform/DataflowJavaSDK). Google donated the code base to Apache and renamed it Beam. Cloud Dataflow became one of the supported runners, alongside Apache Flink & Apache Spark. Scio 0.3.x is built on top of Beam 0.6.0 and 0.4.x is built on top of Beam 2.x. Many users run Scio on the Dataflow runner today.
 
 #### How does Scio compare to Scalding or Spark?
 
@@ -207,6 +219,7 @@ Also see these [slides](http://www.lyh.me/slides/for-yield.html) and this [blog 
 BigQuery doesn't provide a way to unit test query logic locally, but we can query the service directly in an integration test. Take a look at [BigQueryIT.scala](https://github.com/spotify/scio/blob/master/scio-bigquery/src/it/scala/com/spotify/scio/bigquery/BigQueryIT.scala). `MockBigQuery` will create temporary tables on the service, feed them with mock data, and substitute table references in your query string with the mocked ones.
 
 #### How do I stream to a partitioned BigQuery table?
+
 Currently there is no way to create a [partitioned](https://cloud.google.com/bigquery/docs/partitioned-tables) BigQuery table via Scio/Beam when streaming, however it is possible to stream to a partitioned table if it is already created.
 
 This can be done by using fixed windows and using the window bounds to infer date. As of Scio 0.4.0-beta2 this looks as follows:
@@ -233,6 +246,14 @@ sc.pubsubSubscription("projects/data-university/topics/data-university")
 ```
 
 In Scio 0.3.X it is possible to achieve the same behaviour using `SerializableFunction[BoundedWindow, String]` and `BigQueryIO.Write.to`. It is also possible to stream to separate tables with a Date suffix by modifying `DayPartitionFunction`, specifying the Schema, and changing the CreateDisposition to `CreateDisposition.CREATE_IF_NEEDED`.
+
+#### How do I invalidate cached BigQuery results or disable cache?
+
+[BigQueryClient](https://github.com/spotify/scio/blob/master/scio-bigquery/src/main/scala/com/spotify/scio/bigquery/BigQueryClient.scala) in Scio caches query result in system property `bigquery.cache.directory`, which defaults to `$PWD/.bigquery`. Use `rm -rf .bigquery` to invalidate all cached results. To disable caching, set system property `bigquery.cache.enabled` to `false`.
+
+#### How does BigQuery determines job priority?
+
+By default Scio runs BigQuery jobs with `BATCH` priority except when in the REPL where it runs with `INTERACTIVE`. To override this, set system property `bigquery.priority` to either `BATCH` or `INTERACTIVE`.
 
 ### Streaming questions
 
