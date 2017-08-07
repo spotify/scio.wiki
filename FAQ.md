@@ -47,7 +47,6 @@ Table of Contents
    * [How do I fix "RESOURCE_EXHAUSTED" error?](#how-do-i-fix-resource_exhausted-error)
    * [Can I use "scala.App" trait instead of "main" method?](#can-i-use-scalaapp-trait-instead-of-main-method)
    * [How to inspect the content of an SCollection?](#how-to-inspect-the-content-of-an-scollection)
-   * [How to fix "NullPointerException" when trying to update a metric inside a checkpoint?](#how-to-fix-nullpointerexception-when-trying-to-update-a-metric-inside-a-checkpoint)
 
 ### General questions
 
