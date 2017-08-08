@@ -111,6 +111,7 @@ Any Scala or Java unit testing frameworks can be used with Scio but we provide s
 - [SCollectionMatchers](https://github.com/spotify/scio/blob/master/scio-test/src/main/scala/com/spotify/scio/testing/SCollectionMatchers.scala) - ScalaTest matchers for `SCollection`
 - [PipelineSpec](https://github.com/spotify/scio/blob/master/scio-test/src/main/scala/com/spotify/scio/testing/PipelineSpec.scala) - shortcut for ScalaTest `FlatSpec` with utilities and matchers
 
+The best place to find example useage of `JobTest` and `SCollectionMatchers` are their respective tests in [JobTestTest](https://github.com/spotify/scio/blob/master/scio-test/src/test/scala/com/spotify/scio/testing/JobTestTest.scala) and [SCollectionMatchersTest](https://github.com/spotify/scio/blob/master/scio-test/src/test/scala/com/spotify/scio/testing/SCollectionMatchersTest.scala).
 For more examples see:
 
 - https://github.com/spotify/scio/tree/master/scio-examples/src/test/scala/com/spotify/scio/examples
