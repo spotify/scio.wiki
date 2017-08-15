@@ -47,7 +47,7 @@ Example Scio pipelines and tests can be found under [scio-examples](https://gith
   - [Scio - Moving to Google Cloud A Spotify Story](https://www.slideshare.net/sinisalyh/scio-moving-to-google-cloud-a-spotify-story) - Philly ETE 2017 Talk
   - [Scio - A Scala API for Google Cloud Dataflow & Apache Beam](http://www.slideshare.net/sinisalyh/scio-a-scala-api-for-google-cloud-dataflow-apache-beam) - Scala by the Bay 2016 Talk
   - [From stream to recommendation with Cloud Pub/Sub and Cloud Dataflow](https://www.youtube.com/watch?v=xT6tQAIywFQ) - GCP NEXT 16 Talk
-  - [Apache Beam Presentation Materials](http://beam.incubator.apache.org/presentation-materials/)
+  - [Apache Beam Presentation Materials](https://beam.apache.org/contribute/presentation-materials/)
 
 ## Scio Development
   - [[Style Guide]]
