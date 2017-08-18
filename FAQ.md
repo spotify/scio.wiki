@@ -11,6 +11,7 @@ Table of Contents
    * [What are GCE availability zone and GCS bucket location?](#what-are-gce-availability-zone-and-gcs-bucket-location)
 * [Programming questions](#programming-questions)
    * [How do I setup a new SBT project?](#how-do-i-setup-a-new-sbt-project)
+   * [How do I deploy Scio jobs to Dataflow?](#how-do-i-deploy-scio-jobs-to-dataflow)
    * [How do I use the SNAPSHOT builds of Scio?](#how-do-i-use-the-snapshot-builds-of-scio)
    * [How do I unit test pipelines?](#how-do-i-unit-test-pipelines)
    * [How do I combine multiple input sources?](#how-do-i-combine-multiple-input-sources)
