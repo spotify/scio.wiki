@@ -85,6 +85,14 @@ Check out [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-co
 
 Read the [documentation](https://github.com/spotify/scio/wiki/Getting-Started#sbt-project-setup).
 
+#### How do I deploy Scio jobs to Dataflow?
+
+When developing locally, you can do `sbt "runMain MyClass ...` or just `runMain MyClass ...` in the SBT console without building any artifacts.
+
+When deploying to the cloud, we recommend using [sbt-pack](https://github.com/xerial/sbt-pack) or [sbt-native-packager](https://github.com/sbt/sbt-native-packager) plugin instead of [sbt-assembly](https://github.com/sbt/sbt-assembly). Unlike assembly, they pack dependency jars in a directory instead of merging them, so that we don't have to deal with merge strategy and dependency jars can be cached by Dataflow service.
+
+At Spotify we pack jars with sbt-pack, build docker images with [sbt-docker](https://github.com/marcuslonnberg/sbt-docker) together with orchestration components e.g. [Luigi](https://github.com/spotify/luigi) or [Airflow](https://github.com/apache/incubator-airflow) and deploy them with [Styx](https://github.com/spotify/styx).
+
 #### How do I use the SNAPSHOT builds of Scio?
 
 Commits to Scio master are automatically published to Sonatype via continuous integration. To use the latest SNAPSHOT artifact, add the following line to your `build.sbt`.
