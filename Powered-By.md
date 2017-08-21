@@ -8,3 +8,4 @@ Here is a list of organizations using Scio in production.
 | [Hypefactors](https://www.hypefactors.com/) | Natural language processing / media monitoring. Also using PubSub, GCS and ElasticSearch with Scio. |-|
 | [Discord](https://discordapp.com/) | Streaming event collection, sessionization, and enrichment using Pub/Sub, BigQuery, and Bigtable. |-|
 | [Dow Jones](https://www.dowjones.com/)| Streaming article events, bulk article extractions and ETL using Pub/Sub, GCS and BigQuery for the [DNA Platform](https://www.dowjones.com/dna).|-|
+| [Honey](https://www.joinhoney.com) | Streaming ETL data pipeline from Pub/Sub to Pub/Sub, BigTable, BigQuery. |-|
