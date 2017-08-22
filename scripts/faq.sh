@@ -1,5 +1,11 @@
 #!/bin/bash
 
+TOKEN="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/token.txt"
+if [ ! -f "$TOKEN" ]; then
+    echo "Cannot find GitHub application token $TOKEN"
+    exit 1
+fi
+
 # filter out existing TOC
 grep -A 1000000 "### General questions" FAQ.md > _body
 
