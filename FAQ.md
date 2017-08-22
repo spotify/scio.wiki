@@ -477,3 +477,13 @@ There is multiple options here:
 - Use `debug()` method on an `SCollection` to print its content as the data flows through the DAG during the execution (after the `close` or `closeAndCollect`)
 - Use a debugger and setup break points - make sure to break inside of your functions to stop control at the execution not the pipeline construction time
 - In [scio-repl](https://github.com/spotify/scio/wiki/Scio-REPL), use `closeAndCollect()` to close the context and materialize the content of an `SCollection`
+
+***
+
+For maintainers, follow the following steps to update the table of contents.
+
+- Clone wiki repo `git clone git@github.com:spotify/scio.wiki`
+- Create a new personal access token under https://github.com/settings/tokens
+- Save new token in `scripts/token.txt`
+- Run `./scripts/faq.sh`
+- Commit and push changes to `FAQ.md`
