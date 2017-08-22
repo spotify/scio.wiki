@@ -26,6 +26,8 @@ credentials ++= Seq(
 - Announce on internal Slack and public Gitter [room](gitter.im/spotify/scio)
 
 ## Past release names
+- [v0.4.0](https://github.com/spotify/scio/releases/tag/v0.4.0) - _"Atelerix albiventris"_
+- [v0.3.6](https://github.com/spotify/scio/releases/tag/v0.3.6) - _"Veritas odit moras"_
 - [v0.3.5](https://github.com/spotify/scio/releases/tag/v0.3.5) - _"Unitas, veritas, carnitas"_
 - [v0.3.4](https://github.com/spotify/scio/releases/tag/v0.3.4) - _"Sectumsempra"_
 - [v0.3.3](https://github.com/spotify/scio/releases/tag/v0.3.3) - _"Petrificus totalus"_
