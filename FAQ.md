@@ -281,7 +281,7 @@ In this example, the `map`'s transform name is "MakeUpper" and the `filter`'s is
 
 #### How do I read Pubsub input in a local pipeline?
 
-You can use a custom [`PubsubIO`](https://beam.apache.org/documentation/sdks/javadoc/0.6.0/org/apache/beam/sdk/io/PubsubIO.html) transform and specify `maxNumRecord` & `maxReadTime` in order not to blow up local JVM.
+You can use a custom [`PubsubIO`](https://beam.apache.org/documentation/sdks/javadoc/2.0.0/org/apache/beam/sdk/io/gcp/pubsub/PubsubIO.html) transform and specify `maxNumRecord` & `maxReadTime` in order not to blow up local JVM.
 
 ```scala
 sc.customInput("ReadFromPubsub",

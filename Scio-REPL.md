@@ -84,7 +84,7 @@ scio> wordCount.waitForResult().value.take(3).foreach(println)
 (Hadoop,6)
 ```
 
-Make sure `README.md` is in the current directory. This example counts words in local file using a local runner ([`DirectRunner`](https://beam.apache.org/documentation/sdks/javadoc/0.6.0/org/apache/beam/runners/direct/DirectRunner.html) and writes result in a local file. The pipeline and actual computation starts on `sc.close()`. The last command take 3 lines from results and prints them.
+Make sure `README.md` is in the current directory. This example counts words in local file using a local runner ([`DirectRunner`](https://beam.apache.org/documentation/sdks/javadoc/2.0.0/org/apache/beam/runners/direct/DirectRunner.html) and writes result in a local file. The pipeline and actual computation starts on `sc.close()`. The last command take 3 lines from results and prints them.
 
 ### Local pipeline ++
 
@@ -246,7 +246,7 @@ scio> sc.close()
 
 ### Running jobs asynchronously
 
-When using REPL and Dataflow service consider using the non-blocking [`DataflowRunner`](https://beam.apache.org/documentation/sdks/javadoc/0.6.0/org/apache/beam/runners/dataflow/DataflowRunner.html) for a more interactive experience. To start:
+When using REPL and Dataflow service consider using the non-blocking [`DataflowRunner`](https://beam.apache.org/documentation/sdks/javadoc/2.0.0/org/apache/beam/runners/dataflow/DataflowRunner.html) for a more interactive experience. To start:
 
 ```
 java -jar scio-repl-0.3.4.jar \

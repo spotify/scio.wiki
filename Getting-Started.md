@@ -18,7 +18,7 @@ sbt publish-local
 
 ## Running the Examples
 
-You can execute the examples locally from SBT. By default pipelines will be executed using the [`DirectRunner`](https://beam.apache.org/documentation/sdks/javadoc/0.6.0/org/apache/beam/runners/direct/DirectRunner.html) and local filesystem will be used for input and output. Have a [look through them](https://github.com/spotify/scio/tree/master/scio-examples/src/main/scala/com/spotify/scio/examples) once you're ready to figure out more, they're a great resource learning to write Scio pipelines!
+You can execute the examples locally from SBT. By default pipelines will be executed using the [`DirectRunner`](https://beam.apache.org/documentation/sdks/javadoc/2.0.0/org/apache/beam/runners/direct/DirectRunner.html) and local filesystem will be used for input and output. Have a [look through them](https://github.com/spotify/scio/tree/master/scio-examples/src/main/scala/com/spotify/scio/examples) once you're ready to figure out more, they're a great resource learning to write Scio pipelines!
 
 ```
 neville@localhost scio $ sbt
@@ -30,7 +30,7 @@ neville@localhost scio $ sbt
 
 Note that unlike Hadoop, Scio or Dataflow input should be file patterns and not directories, i.e. `gs://bucket/path/part-*.txt` and not `gs://bucket/path`. Output on the other hand should be directories just like Hadoop, so `gs://bucket/path` will produce files like `gs://bucket/path/part-00000-of-00005.txt`.
 
-Use the [`DataflowRunner`](https://beam.apache.org/documentation/sdks/javadoc/0.6.0/org/apache/beam/runners/dataflow/DataflowRunner.html) to execute pipelines on Google Cloud Dataflow service using managed resources in the Google Cloud Platform.
+Use the [`DataflowRunner`](https://beam.apache.org/documentation/sdks/javadoc/2.0.0/org/apache/beam/runners/dataflow/DataflowRunner.html) to execute pipelines on Google Cloud Dataflow service using managed resources in the Google Cloud Platform.
 
 ```
 neville@localhost scio $ sbt -Dbigquery.project=<BILLING_PROJECT>
@@ -94,7 +94,7 @@ The defaults should work well for most cases but we sometimes tune the following
 - `--workerDiskType` - specify SSD for jobs with really expensive shuffles. See a list of disk types [here](https://cloud.google.com/compute/docs/reference/latest/diskTypes). Also see this [page](https://cloud.google.com/compute/docs/disks/performance) about persistent disk size and type.
 - `--network` - specify this if you use VPN to communicate with external services, e.g. HDFS on an on-premise cluster.
 
-More Dataflow pipeline specific options available can be found in [`DataflowPipelineOptions`](https://beam.apache.org/documentation/sdks/javadoc/0.6.0/org/apache/beam/runners/dataflow/options/DataflowPipelineOptions.html) and super interfaces. Some more useful ones are from [`DataflowPipelineWorkerPoolOptions`](https://beam.apache.org/documentation/sdks/javadoc/0.6.0/org/apache/beam/runners/dataflow/options/DataflowPipelineWorkerPoolOptions.html).
+More Dataflow pipeline specific options available can be found in [`DataflowPipelineOptions`](https://beam.apache.org/documentation/sdks/javadoc/2.0.0/org/apache/beam/runners/dataflow/options/DataflowPipelineOptions.html) and super interfaces. Some more useful ones are from [`DataflowPipelineWorkerPoolOptions`](https://beam.apache.org/documentation/sdks/javadoc/2.0.0/org/apache/beam/runners/dataflow/options/DataflowPipelineWorkerPoolOptions.html).
 
 [`DataflowWorkerHarnessOptions#getWorkerCacheMb`](https://beam.apache.org/documentation/sdks/javadoc/2.0.0/org/apache/beam/runners/dataflow/options/DataflowWorkerHarnessOptions.html#getWorkerCacheMb--) affects side input performance but needs an extra step to enable. See this [FAQ item](https://github.com/spotify/scio/wiki/FAQ#how-do-i-improve-side-input-performance).
 
