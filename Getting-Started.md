@@ -96,6 +96,8 @@ The defaults should work well for most cases but we sometimes tune the following
 
 More Dataflow pipeline specific options available can be found in [`DataflowPipelineOptions`](https://beam.apache.org/documentation/sdks/javadoc/0.6.0/org/apache/beam/runners/dataflow/options/DataflowPipelineOptions.html) and super interfaces. Some more useful ones are from [`DataflowPipelineWorkerPoolOptions`](https://beam.apache.org/documentation/sdks/javadoc/0.6.0/org/apache/beam/runners/dataflow/options/DataflowPipelineWorkerPoolOptions.html).
 
+[`DataflowWorkerHarnessOptions#getWorkerCacheMb`](https://beam.apache.org/documentation/sdks/javadoc/2.0.0/org/apache/beam/runners/dataflow/options/DataflowWorkerHarnessOptions.html#getWorkerCacheMb--) affects side input performance but needs an extra step to enable. See this [FAQ item](https://github.com/spotify/scio/wiki/FAQ#how-do-i-improve-side-input-performance).
+
 There are a few more experimental settings that might help specific scenarios:
 - `--experiments=shuffle_mode=service` - use external shuffle service instead of local disk
 - `--experiments=enable_custom_bigquery_sink` - new custom sink that works around certain limitations when writing to BigQuery
