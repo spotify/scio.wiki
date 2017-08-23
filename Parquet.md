@@ -7,7 +7,7 @@ import com.spotify.scio.parquet.avro._
 import com.spotify.scio.avro.TestRecord
 
 // Macros for generating column projections and row predicates
-val projection = Projection[TestRecord](_.getIntField, _.getStringField, _.getBooleanField)
+val projection = Projection[TestRecord](_.getIntField, _.getLongField, _.getBooleanField)
 val predicate = Predicate[TestRecord](x => x.getIntField > 100 && x.getBooleanField)
 
 sc.parquetAvroFile[TestRecord]("input.parquet", projection, predicate)
@@ -20,7 +20,7 @@ Note that the result `TestRecord`s are not complete Avro objects. Only the proje
 Also note that `predicate` logic is only applied when reading actual Parquet files but not in `JobTest`. To retain the filter behavior while using mock input, it's recommend that you do the following.
 
 ```scala
-val projection = Projection[TestRecord](_.getIntField, _.getStringField, _.getBooleanField)
+val projection = Projection[TestRecord](_.getIntField, _.getLongField, _.getBooleanField)
 
 // Build both native filter function and Parquet FilterPredicate
 // case class Predicates[T](native: T => Boolean, parquet: FilterPredicate)
