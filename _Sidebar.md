@@ -22,5 +22,6 @@
   - [[Bigtable]]
   - [[Avro]]
   - [[Protobuf]]
+  - [[Parquet]]
 - Extras:
   - [[Algebird]]
