@@ -8,7 +8,7 @@ import com.spotify.scio.avro.TestRecord
 
 // Macros for generating column projections and row predicates
 val projection = Projection[TestRecord](_.getIntField, _.getLongField, _.getBooleanField)
-val predicate = Predicate[TestRecord](x => x.getIntField > 100 && x.getBooleanField)
+val predicate = Predicate[TestRecord](x => x.getIntField > 0 && x.getBooleanField)
 
 sc.parquetAvroFile[TestRecord]("input.parquet", projection, predicate)
   // Map out projected fields right after reading
