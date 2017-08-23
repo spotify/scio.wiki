@@ -33,6 +33,7 @@ Example Scio pipelines and tests can be found under [scio-examples](https://gith
   - [[Bigtable]] - using Scio with Bigtable
   - [[Avro]] - using Scio with Avro files
   - [[Protobuf]] - using Scio with Protobuf
+  - [[Parquet]] - using Scio with Parquet files
 - Extras:
   - [[Algebird]]
 
