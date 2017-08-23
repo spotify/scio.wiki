@@ -24,7 +24,7 @@ val projection = Projection[TestRecord](_.getIntField, _.getLongField, _.getBool
 
 // Build both native filter function and Parquet FilterPredicate
 // case class Predicates[T](native: T => Boolean, parquet: FilterPredicate)
-val predicate = Predicate.build[TestRecord](x => x.getIntField > 100 && x.getBooleanField)
+val predicate = Predicate.build[TestRecord](x => x.getIntField > 0 && x.getBooleanField)
 
 sc.parquetAvroFile[TestRecord]("input.parquet", projection, predicate.parquet)
   // filter natively with the same logic in case of mock input in `JobTest`
