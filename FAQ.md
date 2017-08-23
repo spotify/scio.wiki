@@ -478,6 +478,15 @@ There is multiple options here:
 - Use a debugger and setup break points - make sure to break inside of your functions to stop control at the execution not the pipeline construction time
 - In [scio-repl](https://github.com/spotify/scio/wiki/Scio-REPL), use `closeAndCollect()` to close the context and materialize the content of an `SCollection`
 
+#### How do I improve side input performance?
+
+By default Dataflow workers allocate 100MB (see [DataflowWorkerHarnessOptions#getWorkerCacheMb](https://beam.apache.org/documentation/sdks/javadoc/2.0.0/org/apache/beam/runners/dataflow/options/DataflowWorkerHarnessOptions.html#getWorkerCacheMb--)) of memory for caching side inputs, and falls back to disk or network. Therefore jobs with large side inputs may be slow. To override this default, register `DataflowWorkerHarnessOptions` before parsing command line arguments and then pass `--workerCacheMb=N` when submitting the job.
+
+```scala
+PipelineOptionsFactory.register(classOf[DataflowWorkerHarnessOptions])
+val (sc, args) = ContextAndArgs(cmdlineArgs)
+```
+
 ***
 
 For maintainers, follow the following steps to update the table of contents.
