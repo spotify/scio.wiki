@@ -1,5 +1,9 @@
 Starting from version 0.3.0, Scio moved from Google Cloud [Dataflow Java SDK](https://github.com/GoogleCloudPlatform/DataflowJavaSDK) to [Apache Beam](https://beam.apache.org/) as its core dependencies and introduced a few breaking changes.
 
+- Dataflow Java SDK 1.x.x uses `com.google.cloud.dataflow.sdk` namespace.
+- Apache Beam uses `org.apache.beam.sdk` namespace.
+- Dataflow Java SDK 2.x.x is also based on Apache Beam 2.x.x and uses `org.apache.beam.sdk`.
+
 Scio 0.3.x depends on Beam 0.6.0 (last pre-stable release) and Scio 0.4.x depends on Beam 2.0.0 (first stable release). Breaking changes in these releases are documented below.
 
 ## Breaking changes since Scio 0.3.0
