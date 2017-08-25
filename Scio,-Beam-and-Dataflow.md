@@ -6,8 +6,8 @@ Scio aims to be a thin wrapper on top of Beam while offering idiomatic Scala sty
 
 Early Scio releases depend on Google Cloud [Dataflow Java SDK](https://github.com/GoogleCloudPlatform/DataflowJavaSDK) while later ones depend on [Apache Beam](https://github.com/apache/beam). Check out the [[Apache Beam]] page for migration guides.
 
-| **Scio** | **SDK Dependency** | **SDK Version** | **Description** |
-|:--------:|:------------------:|:---------------:|:----------------|
+| **Scio** | **SDK Dependency** | **SDK Version** | **Description**     |
+|:--------:|:------------------:|:---------------:|:--------------------|
 | 0.1.x    | Dataflow Java SDK  | 1.x.x           | First releases      |
 | 0.2.x    | Dataflow Java SDK  | 1.x.x           | SQL-2011 support    |
 | 0.3.x    | Apache Beam        | 0.6.0           | Pre-release Beam    |
