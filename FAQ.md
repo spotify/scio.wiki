@@ -49,6 +49,7 @@ Table of Contents
    * [Can I use "scala.App" trait instead of "main" method?](#can-i-use-scalaapp-trait-instead-of-main-method)
    * [How to inspect the content of an SCollection?](#how-to-inspect-the-content-of-an-scollection)
    * [How do I improve side input performance?](#how-do-i-improve-side-input-performance)
+   * [How do I control concurrency (number of DoFn threads) in Dataflow workers](#how-do-i-control-concurrency-number-of-dofn-threads-in-dataflow-workers)
 
 ### General questions
 
