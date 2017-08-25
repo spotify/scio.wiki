@@ -2,17 +2,6 @@ Check out the [Beam Programming Guide](https://beam.apache.org/documentation/pro
 
 Scio aims to be a thin wrapper on top of Beam while offering idiomatic Scala style API.
 
-## Version matrix
-
-Early Scio releases depend on Google Cloud [Dataflow Java SDK](https://github.com/GoogleCloudPlatform/DataflowJavaSDK) while later ones depend on [Apache Beam](https://github.com/apache/beam). Check out the [[Apache Beam]] page for migration guides.
-
-| **Scio** | **SDK Dependency** | **SDK Version** | **Description**     |
-|:--------:|:------------------:|:---------------:|:--------------------|
-| 0.1.x    | Dataflow Java SDK  | 1.x.x           | First releases      |
-| 0.2.x    | Dataflow Java SDK  | 1.x.x           | SQL-2011 support    |
-| 0.3.x    | Apache Beam        | 0.6.0           | Pre-release Beam    |
-| 0.4.x    | Apache Beam        | 2.x.x           | Stable Beam release |
-
 ## Basics
 
 - [`ScioContext`](http://spotify.github.io/scio/#com.spotify.scio.ScioContext) wraps [`Pipeline`](https://beam.apache.org/documentation/sdks/javadoc/2.0.0/org/apache/beam/sdk/Pipeline.html)
