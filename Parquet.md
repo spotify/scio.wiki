@@ -1,4 +1,8 @@
-Scio supports reading [Parquet](http://parquet.apache.org/) files as Avro specific records. It also includes [parquet-avro-extra](https://github.com/nevillelyh/parquet-avro-extra) macros for generating column projections and row predicates using idiomatic Scala syntax.
+Scio supports reading and writing [Parquet](http://parquet.apache.org/) files as Avro records. It also includes [parquet-avro-extra](https://github.com/nevillelyh/parquet-avro-extra) macros for generating column projections and row predicates using idiomatic Scala syntax.
+
+## Read Avro Parquet files
+
+When reading Parquet files, only Avro specific records are supported.
 
 To read a Parquet file with column projections and row predicates:
 
@@ -29,4 +33,20 @@ val predicate = Predicate.build[TestRecord](x => x.getIntField > 0 && x.getBoole
 sc.parquetAvroFile[TestRecord]("input.parquet", projection, predicate.parquet)
   // filter natively with the same logic in case of mock input in `JobTest`
   .filter(predicate.native)
+```
+
+## Write Avro Parquet files
+
+Both Avro generic and specific records are supported when writing.
+
+```scala
+import com.spotify.scio.parquet.avro._
+
+# type of Specific Avro records will hold information about schema,
+# therefor Scio will figure out the schema by itself
+sc.map(<build specific Avro records>)
+  .saveAsAvroFile("gs://path-to-data/lake/output")
+
+sc.map(<build Avro generic records>)
+  .saveAsAvroFile("gs://path-to-data/lake/output", schema = yourAvroSchema)
 ```
