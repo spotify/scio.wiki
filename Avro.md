@@ -5,7 +5,7 @@ Scio comes with support for reading Avro files. Avro supports generic or specifi
 ### Specific record:
 
 ```
-# SpecificRecordClass is your Avro generated class
+# SpecificRecordClass is compiled from Avro schema files
 sc.avroFile[SpecificRecordClass]("gs://path-to-data/lake/part-*.avro").map(record => ???)
 # `record` is of your SpecificRecordClass type
 ```
@@ -25,18 +25,17 @@ Scio comes with support for writing Avro files. Avro supports generic or specifi
 ### Specific record:
 
 ```
-# type of Specific Avro records will hold information about schema,
+# type of Avro specific records will hold information about schema,
 # therefor Scio will figure out the schema by itself
-sc.map(<build specific Avro records>)
+sc.map(<build Avro specific records>)
   .saveAsAvroFile("gs://path-to-data/lake/output")
 ```
 
 ### Generic record:
 
 ```
-# given that avro records are generic, Scio can't figure out the schema of records,
-# thus requires additional argument `schema`
-sc.map(<build generic Avro records>)
+# writing Avro generic records requires additional argument `schema`
+sc.map(<build Avro generic records>)
   .saveAsAvroFile("gs://path-to-data/lake/output", schema = yourAvroSchema)
 ```
 
