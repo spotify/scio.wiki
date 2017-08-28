@@ -6,7 +6,8 @@ Scio comes with support for reading Avro files. Avro supports generic or specifi
 
 ```
 # SpecificRecordClass is compiled from Avro schema files
-sc.avroFile[SpecificRecordClass]("gs://path-to-data/lake/part-*.avro").map(record => ???)
+sc.avroFile[SpecificRecordClass]("gs://path-to-data/lake/part-*.avro")
+  .map(record => ???)
 # `record` is of your SpecificRecordClass type
 ```
 
@@ -14,7 +15,8 @@ sc.avroFile[SpecificRecordClass]("gs://path-to-data/lake/part-*.avro").map(recor
 
 ```
 import org.apache.avro.generic.GenericRecord
-sc.avroFile[GenericRecord]("gs://path-to-data/lake/part-*.avro", yourAvroSchema).map(record => ???)
+sc.avroFile[GenericRecord]("gs://path-to-data/lake/part-*.avro", yourAvroSchema)
+  .map(record => ???)
 # `record` is of GenericRecord type
 ```
 
