@@ -493,6 +493,51 @@ val (sc, args) = ContextAndArgs(cmdlineArgs)
 
 By default Google Cloud Dataflow will use as many threads (concurrent DoFns) per worker as appropriate (precise definition is an implementation detail), in same cases you might want to control this. Use `NumberOfWorkerHarnessThreads` option from `DataflowPipelineDebugOptions`. For example to use a single thread per worker on 8 vCPU machine, simply specify 8 vCPU worker machine type, and `--numberOfWorkerHarnessThreads=1` in CLI or set corresponding option in `DataflowPipelineDebugOptions`.
 
+#### How to manually investigate a Cloud Dataflow worker
+
+First find the VM of the worker, the easiest place is through the GCE instance groups:
+
+```
+gcloud compute ssh --project=<project> --zone=<zone> <VM>
+```
+
+Too find the id of batch (for `batch` job) container:
+
+```
+docker ps | grep "batch\|streaming" | awk '{print $1}'
+```
+
+To get into the harness container:
+
+```
+docker exec -it <container-id> /bin/bash
+```
+
+To install java jdk tools:
+
+```
+apt-get update
+apt-get install default-jdk -y
+```
+
+To find java process:
+
+```
+jps
+```
+
+To get GC stats:
+
+```
+jstat -gcutil <pid> 1000 1000
+```
+
+To get stacktrace:
+
+```
+jstack <pid>
+```
+
 ***
 
 For maintainers, follow the following steps to update the table of contents.
