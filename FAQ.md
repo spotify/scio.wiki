@@ -50,6 +50,7 @@ Table of Contents
    * [How to inspect the content of an SCollection?](#how-to-inspect-the-content-of-an-scollection)
    * [How do I improve side input performance?](#how-do-i-improve-side-input-performance)
    * [How do I control concurrency (number of DoFn threads) in Dataflow workers](#how-do-i-control-concurrency-number-of-dofn-threads-in-dataflow-workers)
+   * [How to manually investigate a Cloud Dataflow worker](#how-to-manually-investigate-a-cloud-dataflow-worker)
 
 ### General questions
 
