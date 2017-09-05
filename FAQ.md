@@ -502,7 +502,7 @@ First find the VM of the worker, the easiest place is through the GCE instance g
 gcloud compute ssh --project=<project> --zone=<zone> <VM>
 ```
 
-Too find the id of batch (for `batch` job) container:
+To find the id of batch (for `batch` job) container:
 
 ```
 docker ps | grep "batch\|streaming" | awk '{print $1}'
