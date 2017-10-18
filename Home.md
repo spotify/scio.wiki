@@ -58,7 +58,10 @@ See [Scio Scaladocs](http://spotify.github.io/scio/com/spotify/scio/) for curren
   - [[How to Release]]
   - [[Design Philosophy]]
 
-## Projects using Scio
+## Projects using or related to Scio
   - [Featran](https://github.com/spotify/featran) - A Scala feature transformation for data science and machine learning
-  - [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-code) - code snippets for solving common big data problems in various platforms. Inspired by [Rosetta Code](http://rosettacode.org/).
-  - [Ratatool](https://github.com/spotify/ratatool) - A tool for random data sampling and generation, which includes [BigDiffy](https://github.com/spotify/ratatool/blob/master/src/main/scala/com/spotify/ratatool/diffy/BigDiffy.scala), a Scio library for pairwise field-level statistical diff of data sets. See [slides](http://www.lyh.me/slides/bigdiffy.html) for more.
+  - [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-code) - Code snippets for solving common big data problems in various platforms. Inspired by [Rosetta Code](http://rosettacode.org/)
+  - [Ratatool](https://github.com/spotify/ratatool) - A tool for random data sampling and generation, which includes [BigDiffy](https://github.com/spotify/ratatool/blob/master/src/main/scala/com/spotify/ratatool/diffy/BigDiffy.scala), a Scio library for pairwise field-level statistical diff of data sets ([slides](http://www.lyh.me/slides/bigdiffy.html))
+  - [scio-deep-dive](https://github.com/nevillelyh/scio-deep-dive) - Building Scio from scratch step by step for an internal training session
+  - [scala-flow](https://github.com/zendesk/scala-flow) - A lightweight Scala wrapper for Google Cloud Dataflow from Zendesk
+  - [datasplash](https://github.com/ngrunwald/datasplash) - A Clojure API for Google Cloud Dataflow
