@@ -25,6 +25,7 @@ See [Scio Scaladocs](http://spotify.github.io/scio/com/spotify/scio/) for curren
 - [[Scio REPL]] - tutorial for the interactive Scio REPL
 - [[Scio, Beam and Dataflow]] - how Scio concepts map to Beam and Dataflow
 - [[Scio, Scalding and Spark]] - comparison of these frameworks
+- [[Runners]] - how Scio handles Beam runners and runner specific logic
 - [[Scio data guideline]] - guideline for common problems
 - [[Apache Beam]] - notes on Apache Beam compatibility
 - [[FAQ]] - frequently asked questions
