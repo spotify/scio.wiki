@@ -12,6 +12,7 @@
 - [[Scio REPL]]
 - [[Scio, Beam and Dataflow]]
 - [[Scio, Scalding and Spark]]
+- [[Runners]]
 - [[Scio data guideline]]
 - [[Apache Beam]]
 - [[FAQ]]
