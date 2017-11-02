@@ -1,6 +1,6 @@
 ## Runner dependency
 
-Starting Scio 0.4.4, Beam runner is completely decoupled from `scio-core`. Add Beam runner dependencies to enable execution on specific backends. For example, using Scio 0.4.4 which depends on Beam 2.1.0, you should add the following dependencies to run pipelines locally and on Google Cloud Dataflow.
+Starting Scio 0.4.4, Beam runner is completely decoupled from `scio-core`, which no longer depend on any Beam runner now. Add runner dependencies to enable execution on specific backends. For example, when using Scio 0.4.4 which depends on Beam 2.1.0, you should add the following dependencies to run pipelines locally and on Google Cloud Dataflow.
 
 ```scala
 libraryDependencies ++= Seq(
