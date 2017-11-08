@@ -53,12 +53,14 @@ To create a new SBT project using Giter8 [scio-template](https://github.com/spot
 sbt new spotify/scio-template.g8
 ```
 
-Or add the following to your `build.sbt` (the compiler plugin dependency is only needed for the type safe BigQuery API):
+Or add the following to your `build.sbt`. Replace the direct and Dataflow runner with ones you wish to use. The compiler plugin dependency is only needed for the type safe BigQuery API.
 
 ```scala
 libraryDependencies ++= Seq(
-  "com.spotify" %% "scio-core" % "0.3.4",
-  "com.spotify" %% "scio-test" % "0.3.4" % "test"
+  "com.spotify" %% "scio-core" % "0.4.4",
+  "com.spotify" %% "scio-test" % "0.4.4" % "test",
+  "org.apache.beam" % "beam-runners-direct-java" % "2.1.0",
+  "org.apache.beam" % "beam-runners-google-cloud-dataflow-java" % "2.1.0"
 )
 
 addCompilerPlugin("org.scalamacros" % "paradise" % "2.1.0" cross CrossVersion.full)
