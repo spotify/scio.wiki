@@ -36,7 +36,6 @@ Some features may look familiar to Scalding users.
 
 `SCollection` has a few variations.
 
-- [`SCollectionWithAccumulator`](http://spotify.github.io/scio/api/com/spotify/scio/values/SCollectionWithAccumulator.html) for accessing custom counters similar to those in Hadoop. See [AccumulatorExample.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/AccumulatorExample.scala).
 - [`SCollectionWithSideInput`](http://spotify.github.io/scio/api/com/spotify/scio/values/SCollectionWithSideInput.html) for replicating small `SCollection`s to all left-hand side values in a large `SCollection`.
 - [`SCollectionWithSideOutput`](http://spotify.github.io/scio/api/com/spotify/scio/values/SCollectionWithSideOutput.html) for output to multiple SCollections.
 - [`WindowedSCollection`](http://spotify.github.io/scio/api/com/spotify/scio/values/WindowedSCollection.html) for accessing window information.
