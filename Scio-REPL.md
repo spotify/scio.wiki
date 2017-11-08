@@ -35,7 +35,7 @@ Scio context available as 'sc'
 scio>
 ```
 
-A [`ScioContext`](http://spotify.github.io/scio/#com.spotify.scio.ScioContext) is created on REPL startup as `sc` and a starting point to most operations. Use `tab` completion, history and other REPL goodies to play around.
+A [`ScioContext`](http://spotify.github.io/scio/api/com/spotify/scio/ScioContext.html) is created on REPL startup as `sc` and a starting point to most operations. Use `tab` completion, history and other REPL goodies to play around.
 
 ### Start from SBT console (Scala `2.11.x` only)
 
@@ -135,7 +135,7 @@ scio> wordCount.waitForResult().value.take(3).foreach(println)
 (War,4)
 ```
 
-In this case we are reading data from GCS and performing computation in GCE virtual machines managed by Dataflow service. The last line is an example of reading data from GCS files to local memory after a context is closed. Most write operations in Scio return `Future[Tap[T]]` where a [`Tap[T]`](http://spotify.github.io/scio/#com.spotify.scio.io.Tap) encapsulates some dataset that can be re-opened in another context or directly.
+In this case we are reading data from GCS and performing computation in GCE virtual machines managed by Dataflow service. The last line is an example of reading data from GCS files to local memory after a context is closed. Most write operations in Scio return `Future[Tap[T]]` where a [`Tap[T]`](http://spotify.github.io/scio/api/com/spotify/scio/io/Tap.html) encapsulates some dataset that can be re-opened in another context or directly.
 
 Use `:scioOpts` to view or update Dataflow options inside the REPL. New options will be applied the next time you create a context.
 
@@ -278,7 +278,7 @@ scio> result.state
 res1: org.apache.beam.sdk.PipelineResult.State = RUNNING
 ```
 
-Note that now `sc.close()` doesn't block and wait until job completes and gives back control of the REPL right away. Use [`ScioResult`](http://spotify.github.io/scio/#com.spotify.scio.ScioResult) and `Future[Tap[T]]`s to check for progress, results and orchestrate jobs.
+Note that now `sc.close()` doesn't block and wait until job completes and gives back control of the REPL right away. Use [`ScioResult`](http://spotify.github.io/scio/api/com/spotify/scio/ScioResult.html) and `Future[Tap[T]]`s to check for progress, results and orchestrate jobs.
 
 ### Multiple Scio contexts
 
@@ -298,7 +298,7 @@ You can use those in combination with `DataflowRunner` to run multiple pipelines
 
 ### BigQuery client
 
-Whenever possible leverage BigQuery! [`@BigQueryType`](http://spotify.github.io/scio/#com.spotify.scio.bigquery.types.BigQueryType) annotations enable type safe and civilized
+Whenever possible leverage BigQuery! [`@BigQueryType`](http://spotify.github.io/scio/api/com/spotify/scio/bigquery/types/BigQueryType.html) annotations enable type safe and civilized
  integration with BigQuery inside Scio. Here is example of using the annotations and BigQuery client to read and write typed data directly without Scio context.
 
 ```

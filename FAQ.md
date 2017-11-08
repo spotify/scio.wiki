@@ -170,7 +170,7 @@ Scio exposes a few things to allow easy integration with native Beam Java API, n
 - `SCollection#applyTransform` to apply a `PTransform[_ >: PCollection[T], PCollection[U]]` and get a `SCollection[U]`
 - `SCollection#saveAsCustomOutput` to apply a `PTransform[_ >: PCollection[T], PDone]` (sink) and get a `Future[Tap[T]]`.
 
-See [BeamExample.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/BeamExample.scala) for more details. Custom I/O can also be tested via the [`JobTest`](http://spotify.github.io/scio/#com.spotify.scio.testing.JobTest$) harness.
+See [BeamExample.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/BeamExample.scala) for more details. Custom I/O can also be tested via the [`JobTest`](http://spotify.github.io/scio/api/com/spotify/scio/testing/JobTest$.html) harness.
 
 #### What are the different types of joins and performance implication?
 
@@ -179,7 +179,7 @@ See [BeamExample.scala](https://github.com/spotify/scio/blob/master/scio-example
 - Consider `skewedJoin` if some keys on the LHS are extremely hot.
 - Consider `sparseOuterJoin` if you want a full outer join where RHS is much smaller than LHS, but may not fit in memory.
 - Consider `cogroup` if you need to access value groups of each key.
-- [`MultiJoin`](http://spotify.github.io/scio/#com.spotify.scio.util.MultiJoin$) supports inner, left, outer join and cogroup of up to 22 inputs.
+- [`MultiJoin`](http://spotify.github.io/scio/api/com/spotify/scio/util/MultiJoin$.html) supports inner, left, outer join and cogroup of up to 22 inputs.
 - For multi-joins larger inputs should be on the left, e.g. `size(a) >= size(b) >= size(c) >= size(d)` in `MultiJoin(a, b, c, d)`.
 - Check out these [slides](http://www.lyh.me/slides/joins.html) for more information on joins.
 
