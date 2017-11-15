@@ -12,7 +12,7 @@ Scio `0.3.0` and future versions depend on Apache Beam (`org.apache.beam`) while
 
 Example Scio pipelines and tests can be found under [scio-examples](https://github.com/spotify/scio/tree/master/scio-examples/src). A lot of them are direct ports from Beam's Java [examples](https://github.com/apache/beam/tree/master/examples). See this [page](http://spotify.github.io/scio/examples/) for some of them with side-by-side explanation. Also see [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-code) for common data processing code snippets in Scio, Scalding and Spark.
 
-See [Scio Scaladocs](http://spotify.github.io/scio/api/com/spotify/scio/index.html) for current API documentation.
+See [Scio Scaladocs](http://spotify.github.io/scio) for current API documentation.
 
 ## Getting help
 - [![Join the chat at https://gitter.im/spotify/scio](https://badges.gitter.im/spotify/scio.svg)](https://gitter.im/spotify/scio)
