@@ -18,7 +18,7 @@ sbt publishLocal
 
 ## Running the Examples
 
-You can execute the examples locally from SBT. By default pipelines will be executed using the [`DirectRunner`](https://beam.apache.org/documentation/sdks/javadoc/2.0.0/org/apache/beam/runners/direct/DirectRunner.html) and local filesystem will be used for input and output. Have a [look through them](https://github.com/spotify/scio/tree/master/scio-examples/src/main/scala/com/spotify/scio/examples) once you're ready to figure out more, they're a great resource learning to write Scio pipelines!
+You can execute the examples locally from SBT. By default pipelines will be executed using the [`DirectRunner`](https://beam.apache.org/documentation/sdks/javadoc/2.0.0/org/apache/beam/runners/direct/DirectRunner.html) and local filesystem will be used for input and output. Take a look at the [examples](https://github.com/spotify/scio/tree/master/scio-examples/src/main/scala/com/spotify/scio/examples) to find out more.
 
 ```
 neville@localhost scio $ sbt
