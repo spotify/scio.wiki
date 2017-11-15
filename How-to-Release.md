@@ -14,7 +14,7 @@ credentials ++= Seq(
 - Create a PGP key, for example on [keybase.io](https://keybase.io/)
 
 ## Release procedure
-
+- Run the slow integration tests with `SLOW=true sbt it:test`
 - Run `sbt release` and follow the instructions
 - Go to [oss.sonatype.org](https://oss.sonatype.org/), find the staging repository, "close" and "release"
 - Run `sbt ghpagesPushSite` to update documentation
