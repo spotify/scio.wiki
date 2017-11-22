@@ -360,7 +360,7 @@ class MyKryoRegistrar extends IKryoRegistrar {
 
 Registering just the classes can also improve Kryo performance. In that case, classes will be serialized as numeric IDs instead of fully qualified class names.
 
-```
+```scala
 import com.twitter.chill._
 
 @KryoRegistrar
