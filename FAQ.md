@@ -358,6 +358,20 @@ class MyKryoRegistrar extends IKryoRegistrar {
 }
 ```
 
+Registering just the classes can also improve Kryo performance. In that case, classes will be serialized as numeric IDs instead of fully qualified class names.
+
+```
+import com.twitter.chill._
+
+@KryoRegistrar
+class MyKryoRegistrar extends IKryoRegistrar {
+  override def apply(k: Kryo): Unit = {
+    k.registerClasses(List(classOf[MyRecord1], classOf[MyRecord2]))
+  }
+}
+```
+```
+
 ### Development environment issues
 
 #### How do I keep SBT from running out of memory?
