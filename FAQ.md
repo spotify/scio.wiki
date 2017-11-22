@@ -370,7 +370,6 @@ class MyKryoRegistrar extends IKryoRegistrar {
   }
 }
 ```
-```
 
 ### Development environment issues
 
