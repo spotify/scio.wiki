@@ -17,7 +17,7 @@ credentials ++= Seq(
 - Run the slow integration tests with `SLOW=true sbt it:test`
 - Run `sbt release` and follow the instructions
 - Go to [oss.sonatype.org](https://oss.sonatype.org/), find the staging repository, "close" and "release"
-- Run `sbt ghpagesPushSite` to update documentation
+- Run `./scripts/make-site.sh` to update documentation
 - Pick a release name from [here](https://en.wikipedia.org/wiki/List_of_Latin_phrases_(full)), [here](https://en.wikipedia.org/wiki/List_of_songs_with_Latin_lyrics) or other interesting sources
 - Update the list of release names below
 - When the tag build completes, update release notes with name and change log
@@ -26,6 +26,7 @@ credentials ++= Seq(
 - Announce on internal Slack and public Gitter [room](gitter.im/spotify/scio)
 
 ## Past release names
+- [v0.4.5](https://github.com/spotify/scio/releases/tag/v0.4.5) - _"Felis ferus"_
 - [v0.4.4](https://github.com/spotify/scio/releases/tag/v0.4.4) - _"Erinaceus europaeus"_
 - [v0.4.3](https://github.com/spotify/scio/releases/tag/v0.4.3) - _"Dendrohyrax dorsalis"_
 - [v0.4.2](https://github.com/spotify/scio/releases/tag/v0.4.2) - _"Castor canadensis"_
