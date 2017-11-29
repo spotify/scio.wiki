@@ -26,12 +26,16 @@ credentials ++= Seq(
 - Announce on internal Slack and public Gitter [room](gitter.im/spotify/scio)
 
 ## Past release names
+
+### 0.4.x
 - [v0.4.5](https://github.com/spotify/scio/releases/tag/v0.4.5) - _"Felis ferus"_
 - [v0.4.4](https://github.com/spotify/scio/releases/tag/v0.4.4) - _"Erinaceus europaeus"_
 - [v0.4.3](https://github.com/spotify/scio/releases/tag/v0.4.3) - _"Dendrohyrax dorsalis"_
 - [v0.4.2](https://github.com/spotify/scio/releases/tag/v0.4.2) - _"Castor canadensis"_
 - [v0.4.1](https://github.com/spotify/scio/releases/tag/v0.4.1) - _"Blarina brevicauda"_
 - [v0.4.0](https://github.com/spotify/scio/releases/tag/v0.4.0) - _"Atelerix albiventris"_
+
+### 0.3.x
 - [v0.3.6](https://github.com/spotify/scio/releases/tag/v0.3.6) - _"Veritas odit moras"_
 - [v0.3.5](https://github.com/spotify/scio/releases/tag/v0.3.5) - _"Unitas, veritas, carnitas"_
 - [v0.3.4](https://github.com/spotify/scio/releases/tag/v0.3.4) - _"Sectumsempra"_
@@ -39,6 +43,8 @@ credentials ++= Seq(
 - [v0.3.2](https://github.com/spotify/scio/releases/tag/v0.3.2) - _"Ut tensio sic vis"_
 - [v0.3.1](https://github.com/spotify/scio/releases/tag/v0.3.1) - _"Expecto patronum"_
 - [v0.3.0](https://github.com/spotify/scio/releases/tag/v0.3.0) - _"Lux et veritas"_
+
+### 0.2.x
 - [v0.2.13](https://github.com/spotify/scio/releases/tag/v0.2.13) - _"Ex luna scientia"_
 - [v0.2.12](https://github.com/spotify/scio/releases/tag/v0.2.12) - _"In extremo"_
 - [v0.2.11](https://github.com/spotify/scio/releases/tag/v0.2.11) - _"Saltatio mortis"_
@@ -53,6 +59,8 @@ credentials ++= Seq(
 - [v0.2.2](https://github.com/spotify/scio/releases/tag/v0.2.2) - _"Intelligenti pauca"_
 - [v0.2.1](https://github.com/spotify/scio/releases/tag/v0.2.1) - _"Sedes incertae"_
 - [v0.2.0](https://github.com/spotify/scio/releases/tag/v0.2.0) - _"Nulli secundus"_
+
+### 0.1.x
 - [v0.1.11](https://github.com/spotify/scio/releases/tag/v0.1.11) - _"In silico"_
 - [v0.1.10](https://github.com/spotify/scio/releases/tag/v0.1.10) - _"Memento vivere"_
 - [v0.1.9](https://github.com/spotify/scio/releases/tag/v0.1.9) - _"Lucem sequimur"_
