@@ -194,8 +194,8 @@ You can wait on the `ScioResult` and call the internal `PipelineResult#cancel()`
 
 ```scala
 val r = sc.close()
+import scala.concurrent.duration._
 if (Try(r.waitUntilFinish(1.minute)).isFailure) {
-  import scala.concurrent.duration._
   r.internal.cancel()
 }
 ```
