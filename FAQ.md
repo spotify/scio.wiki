@@ -19,6 +19,7 @@ Table of Contents
    * [How do I use Beam's Java API in Scio?](#how-do-i-use-beams-java-api-in-scio)
    * [What are the different types of joins and performance implication?](#what-are-the-different-types-of-joins-and-performance-implication)
    * [How to create Dataflow job template?](#how-to-create-dataflow-job-template)
+   * [How do I cancel a job after certain time period?](#how-do-i-cancel-a-job-after-certain-time-period)
 * [BigQuery questions](#bigquery-questions)
    * [What is BigQuery dataset location?](#what-is-bigquery-dataset-location)
    * [How stable is the type safe BigQuery API?](#how-stable-is-the-type-safe-bigquery-api)
@@ -189,7 +190,7 @@ For Apache Beam based Scio (version >= `0.3.0`) use `DataflowRunner` and specify
 
 #### How do I cancel a job after certain time period?
 
-You can wait on the `ScioResult` and call the internal `PipelineResult#cancel()` method if a time out exception happens.
+You can wait on the `ScioResult` and call the internal `PipelineResult#cancel()` method if a timeout exception happens.
 
 ```scala
 val r = sc.close()
