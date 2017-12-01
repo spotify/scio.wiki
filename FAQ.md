@@ -187,6 +187,18 @@ See [BeamExample.scala](https://github.com/spotify/scio/blob/master/scio-example
 
 For Apache Beam based Scio (version >= `0.3.0`) use `DataflowRunner` and specify `templateLocation` option. For example in CLI `--templateLocation=gs://<bucket>/job1`. Read more about templates [here](https://cloud.google.com/dataflow/docs/templates/overview).
 
+#### How do I cancel a job after certain time period?
+
+You can wait on the `ScioResult` and call the internal `PipelineResult#cancel()` method if a time out exception happens.
+
+```scala
+val r = sc.close()
+if (Try(r.waitUntilFinish(1.minute)).isFailure) {
+  import scala.concurrent.duration._
+  r.internal.cancel()
+}
+```
+
 ### BigQuery questions
 
 #### What is BigQuery dataset location?
