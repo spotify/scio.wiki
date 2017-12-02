@@ -36,6 +36,7 @@ Table of Contents
    * [How do I reduce Datastore boilerplate?](#how-do-i-reduce-datastore-boilerplate)
    * [How do I throttle Bigtable writes?](#how-do-i-throttle-bigtable-writes)
    * [How do I use custom Kryo serializers?](#how-do-i-use-custom-kryo-serializers)
+   * [What Kryo tuning options are there?](#what-kryo-tuning-options-are-there)
 * [Development environment issues](#development-environment-issues)
    * [How do I keep SBT from running out of memory?](#how-do-i-keep-sbt-from-running-out-of-memory)
    * [How do I fix "Unable to create parent directories" error in IntelliJ?](#how-do-i-fix-unable-to-create-parent-directories-error-in-intellij)
@@ -371,7 +372,7 @@ class MyKryoRegistrar extends IKryoRegistrar {
 }
 ```
 
-Registering just the classes can also improve Kryo performance. In that case, classes will be serialized as numeric IDs instead of fully qualified class names.
+Registering just the classes can also improve Kryo performance. By registering, classes will be serialized as numeric IDs instead of fully qualified class names, hence saving space and network IO while shuffling.
 
 ```scala
 import com.twitter.chill._
@@ -383,6 +384,14 @@ class MyKryoRegistrar extends IKryoRegistrar {
   }
 }
 ```
+
+#### What Kryo tuning options are there?
+
+See [KryoOptions.java](https://github.com/spotify/scio/blob/master/scio-core/src/main/java/com/spotify/scio/options/KryoOptions.java) for a complete list of available Kryo tuning options. These can be passed via command line, for example:
+
+`--kryoBufferSize=1024 --kryoMaxBufferSize=8192 --kryoReferenceTracking=false --kryoRegistrationRequired=true`
+
+Among these, `--kryoRegistrationRequired==true` might be useful when developing to ensure that all data types in the pipeline are registered.
 
 ### Development environment issues
 
