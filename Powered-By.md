@@ -9,3 +9,4 @@ Here is a list of organizations using Scio in production.
 | [Discord](https://discordapp.com/) | Streaming event collection, sessionization, and enrichment using Pub/Sub, BigQuery, and Bigtable. |-|
 | [Dow Jones](https://www.dowjones.com/)| Streaming article events, bulk article extractions and ETL using Pub/Sub, GCS and BigQuery for the [DNA Platform](https://www.dowjones.com/dna).|-|
 | [Honey](https://www.joinhoney.com) | Streaming ETL data pipeline from Pub/Sub to Pub/Sub, BigTable, BigQuery. |-|
+| [Cabify](https://www.cabify.com) | Streaming data pipelines from Pub/Sub to BigQuery |-|
