@@ -17,6 +17,12 @@ Early Scio releases depend on Google Cloud [Dataflow Java SDK](https://github.co
 | 0.3.x    | Apache Beam        | 0.6.0           | Pre-release Beam    |
 | 0.4.x    | Apache Beam        | 2.x.x           | Stable Beam release |
 
+## Breaking changes since Scio 0.4.0
+
+- Accumulators are replaced by the new metrics API, see [MetricsExample.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/MetricsExample.scala) for more
+- `com.spotify.scio.hdfs` package and related APIs (`ScioContext#hdfs*`, `SCollection#saveAsHdfs*`) are removed, regular file IO API should now support both GCS and HDFS (if `scio-hdfs` is included as a dependency).
+- Starting Scio 0.4.4, Beam runner is completely decoupled from `scio-core`. See [[Runners]] page for more details.
+
 ## Breaking changes since Scio 0.3.0
 
 - See this [page](https://cloud.google.com/dataflow/release-notes/release-notes-java-2) for a list of breaking changes from Dataflow Java SDK to Beam
@@ -29,11 +35,6 @@ Early Scio releases depend on Google Cloud [Dataflow Java SDK](https://github.co
 - Type safe BigQuery is now stable API; use `import com.spotify.scio.bigquery._` instead of `import com.spotify.scio.experimental._`
 - `scio-bigtable` no longer depends on HBase and uses Protobuf based Bigtable API; check out the updated [example](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/BigtableExample.scala)
 - Custom IO, i.e. `ScioContext#customInput` and `SCollection#saveAsCustomOutput` require a `name: String` parameter
-
-## Breaking changes since Scio 0.4.0
-
-- Accumulators are replaced by the new metrics API, see [MetricsExample.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/MetricsExample.scala) for more
-- `com.spotify.scio.hdfs` package and related APIs (`ScioContext#hdfs*`, `SCollection#saveAsHdfs*`) are removed, regular file IO API should now support both GCS and HDFS (if `scio-hdfs` is included as a dependency).
 
 ## Release cycle and backport procedures
 
