@@ -69,9 +69,9 @@ $ cd scio
 $ sbt scio-repl/assembly
 ```
 
-### sbt project generated from template
+### sbt project from scio-template
 
-If you generated a scio project from the sbt template, the repl functionality is built in. To run it, simply run `sbt repl/run` from the project root.
+Projects generated from [scio-template.g8](https://github.com/spotify/scio-template.g8) have built-in REPL. Run `sbt repl/run` from the project root.
 
 ## Tutorial
 
