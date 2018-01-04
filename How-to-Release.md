@@ -22,7 +22,7 @@ credentials ++= Seq(
 - Update the list of release names below
 - When the tag build completes, update release notes with name and change log
 - Update [homebrew formula](https://github.com/spotify/homebrew-public/blob/master/scio.rb)
-- Send announcement to scio-users@spotify.com and scio-users@googlegroups.com
+- Send announcement to scio-users@spotify.com, scio-users@googlegroups.com and user@beam.apache.org
 - Announce on internal Slack and public Gitter [room](gitter.im/spotify/scio)
 
 ## Past release names
