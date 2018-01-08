@@ -78,7 +78,7 @@ Scio (version before 0.3.0) was originally built on top of Google Cloud Dataflow
 
 #### How does Scio compare to Scalding or Spark?
 
-Check out [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-code) for some snippets. Also check out the wiki page on [[Scio, Scalding and Spark]].
+Check out the wiki page on [[Scio, Scalding and Spark]]. Also check out [Big Data Rosetta Code](https://github.com/spotify/big-data-rosetta-code) for some snippets.
 
 #### What are GCE availability zone and GCS bucket location?
 
