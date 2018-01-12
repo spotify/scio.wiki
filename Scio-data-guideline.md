@@ -1,5 +1,9 @@
 Here are some common guidelines for building efficient, cost-effective, and maintainable pipelines. They apply to most use cases but you might have to tweak based on your needs. Also see the [[FAQ]] page for some common performance issues and remedies.
 
+## Development
+
+* Use Scio REPL to get familiar with Scio and perform ad-hoc experiments, but don't use it as a replacement for unit tests.
+
 ## Storage
 
 * Leverage BigQuery, especially BigQuery SELECT query as input whenever possible. BigQuery has a very efficient columnar storage engine, can scale independently from Scio/Dataflow clusters and probably cheaper and easier to write than handcrafted Scala/Java pipeline code.
@@ -10,7 +14,8 @@ Here are some common guidelines for building efficient, cost-effective, and main
 
 * Prefer combine/aggregate/reduce transforms over groupByKey. Keep in mind that a reduce operation must be [associative](https://en.wikipedia.org/wiki/Associative_property) and [commutative](https://en.wikipedia.org/wiki/Commutative_property).
 * Prefer `sum`/`sumByKey` over `reduce`/`reduceByKey` for basic data types. They use [Algebird](https://github.com/twitter/algebird) `Semigroup`s and are often more optimized than hard coded reduce functions. See [AlgebirdSpec.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/test/scala/com/spotify/scio/examples/extra/AlgebirdSpec.scala) for more examples.
-* Use Scio REPL to get familiar with Scio and perform ad-hoc experiments, but don't use it as a replacement for unit tests.
+* Understand the performance characteristics of different types of joins and the role of side input cache, see the [[FAQ]] for more.
+* Understand the Kryo serialization tuning options and use custom Kryo serializers for objects in the critical pass if necessary.
 
 ## Execution parameters
 
