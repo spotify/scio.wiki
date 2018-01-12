@@ -1,4 +1,4 @@
-Here are some common guidelines for building efficient, cost-effective, and maintainable pipelines. They apply to most use cases but feel free to tweak based on your needs.
+Here are some common guidelines for building efficient, cost-effective, and maintainable pipelines. They apply to most use cases but you might have to tweak based on your needs. Also see the [[FAQ]] page for some common performance issues and remedies.
 
 ## Storage
 
