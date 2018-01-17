@@ -20,6 +20,7 @@ Table of Contents
    * [What are the different types of joins and performance implication?](#what-are-the-different-types-of-joins-and-performance-implication)
    * [How to create Dataflow job template?](#how-to-create-dataflow-job-template)
    * [How do I cancel a job after certain time period?](#how-do-i-cancel-a-job-after-certain-time-period)
+   * [Why can't I have an SCollection inside another SCollection?](#why-cant-i-have-an-scollection-inside-another-scollection)
 * [BigQuery questions](#bigquery-questions)
    * [What is BigQuery dataset location?](#what-is-bigquery-dataset-location)
    * [How stable is the type safe BigQuery API?](#how-stable-is-the-type-safe-bigquery-api)
@@ -177,7 +178,7 @@ See [BeamExample.scala](https://github.com/spotify/scio/blob/master/scio-example
 #### What are the different types of joins and performance implication?
 
 - Inner (`a.join(b)`), left (`a.leftOuterJoin(b)`), outer (`a.fullOuterJoin(b)`) performs better with a large LHS. So `a` should be the larger data set with potentially more hot keys, i.e. key with many values. Every key-value pair from every input is shuffled.
-- `join`/`leftOuterJoin` may be replaced by `hashJoin`/`leftHashJoin` if the RHS is small enough to fit in memory (e.g. < 1GB). The RHS is used as a multi-map side input for the LHS. No shuffle is performed.
+- `join`/`leftOuterJoin` may be replaced by `hashJoin`/`leftHashJoin` if the RHS is small enough to fit in memory (e.g. &lt; 1GB). The RHS is used as a multi-map side input for the LHS. No shuffle is performed.
 - Consider `skewedJoin` if some keys on the LHS are extremely hot.
 - Consider `sparseOuterJoin` if you want a full outer join where RHS is much smaller than LHS, but may not fit in memory.
 - Consider `cogroup` if you need to access value groups of each key.
@@ -200,6 +201,10 @@ if (Try(r.waitUntilFinish(1.minute)).isFailure) {
   r.internal.cancel()
 }
 ```
+
+#### Why can't I have an SCollection inside another SCollection?
+
+You cannot have an SCollection inside another SCollection, i.e. anything with type `SCollection[SCollection[T]]`. To explain this we have to go back to the relationship between `ScioContext` and `SCollection`. Every `ScioContext` represents a unique pipeline and every `SCollection` represents a stage in the pipeline execution, i.e. the state of the pipeline after some transforms has be applied. We start a pipeline code with `val sc = ...`, create new `SCollection`s with methods on `sc`, e.g. `sc.textFile`, and transform them with methods like `.map`, `.filter`, `.join`. Therefore each `SCollection` can trace its root to one single `sc`. The pipeline is submitted for execution when we call `sc.close()`. Hence we cannot have an `SCollection` inside another `SCollection` just as we cannot have a pipeline inside another pipeline.
 
 ### BigQuery questions
 
@@ -324,7 +329,7 @@ val readmeResource = FileSystems.matchNewResource("gs://<bucket>/README.md")
 val readme = FileSystems.open(readmeResource)
 ```
 
-- For Scio version < `0.4.0`
+- For Scio version &lt; `0.4.0`
 
 Note: this part is GCS specific.
 
@@ -465,7 +470,7 @@ case class Result(user: String, score: Int)
 p.map(kv => Result(kv._1, kv._2)).saveAsTypedBigQuery(args("output"))
 ```
 
-Note that Scio uses [Macro Annotations](http://docs.scala-lang.org/overviews/macros/annotations.html) and [Macro Paradise](http://docs.scala-lang.org/overviews/macros/paradise.html) plugin to implement annotations. You need to add Macro Paradise plugin to your scala compiler as described here [http://docs.scala-lang.org/overviews/macros/paradise.html](http://docs.scala-lang.org/overviews/macros/paradise.html)
+Note that Scio uses [Macro Annotations](http://docs.scala-lang.org/overviews/macros/annotations.html) and [Macro Paradise](http://docs.scala-lang.org/overviews/macros/paradise.html) plugin to implement annotations. You need to add Macro Paradise plugin to your scala compiler as described [here](http://docs.scala-lang.org/overviews/macros/paradise.html).
 
 #### How do I fix invalid default BigQuery credentials?
 
