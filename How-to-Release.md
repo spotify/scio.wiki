@@ -28,6 +28,9 @@ credentials ++= Seq(
 
 ## Past release names
 
+### 0.5.x
+- [v0.5.0](https://github.com/spotify/scio/releases/tag/v0.5.0) - _"In ictu"_
+
 ### 0.4.x
 - [v0.4.7](https://github.com/spotify/scio/releases/tag/v0.4.7) - _"Hydrochoerus hydrochaeris"_
 - [v0.4.6](https://github.com/spotify/scio/releases/tag/v0.4.6) - _"Galago gallarum"_
