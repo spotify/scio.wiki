@@ -30,6 +30,7 @@ credentials ++= Seq(
 ## Past release names
 
 ### 0.5.x
+- [v0.5.1](https://github.com/spotify/scio/releases/tag/v0.5.1) - _"Jaculus jerboa"_
 - [v0.5.0](https://github.com/spotify/scio/releases/tag/v0.5.0) - _"Ia io"_
 
 ### 0.4.x
