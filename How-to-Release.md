@@ -21,6 +21,7 @@ credentials ++= Seq(
 - Pick a release name from [here](https://en.wikipedia.org/wiki/List_of_Latin_phrases_(full)), [here](https://en.wikipedia.org/wiki/List_of_songs_with_Latin_lyrics) or other interesting sources
 - Update the list of release names below
 - When the tag build completes, update release notes with name and change log
+- If the release includes a Beam version bump, update the [version matrix](https://github.com/spotify/scio/wiki/Apache-Beam)
 - Update [homebrew formula](https://github.com/spotify/homebrew-public/blob/master/scio.rb)
 - Bump version in the public [scio-template](https://github.com/spotify/scio.g8) and the internal cookie
 - Send internal announcement to scio-users@spotify.com and flatmap-announce@spotify.com
