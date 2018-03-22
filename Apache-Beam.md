@@ -19,7 +19,8 @@ Early Scio releases depend on Google Cloud [Dataflow Java SDK](https://github.co
 
 | **Scio Version** | **Beam Version** |
 |:----------------:|:----------------:|
-| 0.5.0+           | 2.2.0            |
+| 0.5.1+           | 2.4.0            |
+| 0.5.0            | 2.2.0            |
 | 0.4.6+           | 2.2.0            |
 | 0.4.1+           | 2.1.0            |
 | 0.4.0            | 2.0.0            |
