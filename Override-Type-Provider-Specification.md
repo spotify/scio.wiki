@@ -1,0 +1,1 @@
+The `OverrideTypeProvider` interface allows the user to provide custom mappings from BigQuery types to custom Scala types.
