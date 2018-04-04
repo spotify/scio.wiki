@@ -8,7 +8,9 @@ The methods in the Scala trait allow you to inspect the incoming types from BigQ
 
 Once you implement the `OverrideTypeProvider` with your own custom types you can supply it to the `OverrideTypeProviderFinder` by specifying a JVM System property as below.
 
-`System.setProperty( "OVERRIDE_TYPE_PROVIDER", "com.spotify.scio.bigquery.validation.SampleOverrideTypeProvider" )`
+```
+System.setProperty( "OVERRIDE_TYPE_PROVIDER", "com.spotify.scio.bigquery.validation.SampleOverrideTypeProvider" )
+```
 
 Since this feature uses Scala macros you must do this at initialization time.  One easy way to do this is in the `build.sbt` file for your project.  This would look like below.
 
@@ -20,3 +22,21 @@ initialize in Test ~= { _ => System.setProperty( "OVERRIDE_TYPE_PROVIDER", "com.
 Currently only one `OverrideTypeProvider` is allowed per sbt project.
 
 This provider is loaded using Reflection at macro expansion time and at runtime as well.
+
+If this System property isn't specified then Scio falls back to the normal default behavior.
+
+Custom implementations of the `OverrideTypeProvider` should implement the methods as described below.
+
+Method `shouldOverrideType(tfs: TableFieldSchema)` is the first point of entry and is called when we use macros to create case classes for `fromQuery`, `fromSchema`, and `fromTable`.
+
+Method `getScalaType(c: blackbox.Context)(tfs: TableFieldSchema)` is called when the above `shouldOverrideType` returns `true`.  Expected return value is a `c.Tree` representing the Scala type you'd like to use for this mapping.
+
+Method `shouldOverrideType(c: blackbox.Context)(tpe: c.Type)` is called when we do conversions to and from a `TableRow` internally and your generated case class.
+
+Method `createInstance(c: blackbox.Context)(tpe: c.Type, tree: c.Tree)` is called when the above `shouldOverrideType` returns `true`.  Expected return value is a `c.Tree` representing how to create a new instance of your custom Scala type.
+
+Method `shouldOverrideType(tpe: Type)` is called at runtime when we do any operations on the schema directly.
+
+Method `getBigQueryType(tpe: Type)` is called when the above `shouldOverrideType` returns `true`.  It should return the `String` representation for the BigQuery column type for your class and field now.
+
+Method `initializeToTable(c: blackbox.Context)(modifiers: c.universe.Modifiers, variableName: c.universe.TermName, tpe: c.universe.Tree)` is called once per field when we extend the case classes for `toTable` examples.
