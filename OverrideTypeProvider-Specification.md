@@ -37,16 +37,39 @@ If this System property isn't specified then Scio falls back to the normal defau
 
 Custom implementations of the `OverrideTypeProvider` should implement the methods as described below.
 
-- `def shouldOverrideType(tfs: TableFieldSchema)` <br/> This is the first point of entry and is called when we use macros to create case classes for `fromQuery`, `fromSchema`, and `fromTable`.
+```scala
+def shouldOverrideType(tfs: TableFieldSchema)
+```
+- This is the first point of entry and is called when we use macros to create case classes for `fromQuery`, `fromSchema`, and `fromTable`.
 
-- `def getScalaType(c: blackbox.Context)(tfs: TableFieldSchema)` <br/> This is called when the above `shouldOverrideType` returns `true`.  Expected return value is a `c.Tree` representing the Scala type you'd like to use for this mapping.
+```scala
+def getScalaType(c: blackbox.Context)(tfs: TableFieldSchema)
+```
+- This is called when the above `shouldOverrideType` returns `true`.  Expected return value is a `c.Tree` representing the Scala type you'd like to use for this mapping.
 
-- `def shouldOverrideType(c: blackbox.Context)(tpe: c.Type)` <br/> This is called when we do conversions to and from a `TableRow` internally and your generated case class.
+```scala
+def shouldOverrideType(c: blackbox.Context)(tpe: c.Type)
+```
+- This is called when we do conversions to and from a `TableRow` internally and your generated case class.
 
-- `def createInstance(c: blackbox.Context)(tpe: c.Type, tree: c.Tree)` <br/> This is called when the above `shouldOverrideType` returns `true`.  Expected return value is a `c.Tree` representing how to create a new instance of your custom Scala type.
+```scala
+def createInstance(c: blackbox.Context)(tpe: c.Type, tree: c.Tree)
+```
+- This is called when the above `shouldOverrideType` returns `true`.  Expected return value is a `c.Tree` representing how to create a new instance of your custom Scala type.
 
-- `def shouldOverrideType(tpe: Type)` <br/> This is called at runtime when we do any operations on the schema directly.
+```scala
+def shouldOverrideType(tpe: Type)
+```
+- This is called at runtime when we do any operations on the schema directly.
 
-- `def getBigQueryType(tpe: Type)` <br/> This is called when the above `shouldOverrideType` returns `true`.  It should return the `String` representation for the BigQuery column type for your class and field now.
+```scala
+def getBigQueryType(tpe: Type)
+```
+- This is called when the above `shouldOverrideType` returns `true`.  It should return the `String` representation for the BigQuery column type for your class and field now.
 
-- `def initializeToTable(c: blackbox.Context)(modifiers: c.universe.Modifiers, variableName: c.universe.TermName, tpe: c.universe.Tree)` <br/> This is called once per field when we extend the case classes for `toTable` examples.
+```scala
+def initializeToTable(c: blackbox.Context)(modifiers: c.universe.Modifiers,
+                                           variableName: c.universe.TermName,
+                                           tpe: c.universe.Tree)
+```
+- This is called once per field when we extend the case classes for `toTable` examples.
