@@ -23,7 +23,7 @@ credentials ++= Seq(
 - When the tag build completes, update release notes with name and change log
 - If the release includes a Beam version bump, update the [version matrix](https://github.com/spotify/scio/wiki/Apache-Beam)
 - Update [homebrew formula](https://github.com/spotify/homebrew-public/blob/master/scio.rb)
-- Bump version in the public [scio-template](https://github.com/spotify/scio.g8) and the internal cookie
+- Bump version in the public [scio.g8](https://github.com/spotify/scio.g8) and the internal cookie
 - Send internal announcement to scio-users@spotify.com and flatmap-announce@spotify.com
 - Send external announcement to scio-users@googlegroups.com and user@beam.apache.org
 - Announce on internal Slack and public Gitter [room](gitter.im/spotify/scio)
