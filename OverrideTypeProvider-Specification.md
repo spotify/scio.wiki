@@ -1,3 +1,5 @@
+# Introduction
+
 The [`OverrideTypeProvider`](https://github.com/spotify/scio/blob/master/scio-bigquery/src/main/scala/com/spotify/scio/bigquery/validation/OverrideTypeProvider.scala) trait allows the user to provide custom mappings from BigQuery types to custom Scala types.
 
 This can be used for a number of use cases:
@@ -6,16 +8,22 @@ This can be used for a number of use cases:
 
 The methods in the Scala trait allow you to inspect the incoming types from BigQuery and decide if you'd like to provide an alternative type mapping to your own custom type.  You also must tell Scio how to convert your types back into BigQuery data types.
 
+# Setup
+
 Once you implement the `OverrideTypeProvider` with your own custom types you can supply it to the `OverrideTypeProviderFinder` by specifying a JVM System property as below.
 
-```
-System.setProperty( "OVERRIDE_TYPE_PROVIDER", "com.spotify.scio.bigquery.validation.SampleOverrideTypeProvider" )
+```scala
+System.setProperty(
+  "OVERRIDE_TYPE_PROVIDER",
+  "com.spotify.scio.bigquery.validation.SampleOverrideTypeProvider")
 ```
 
 Since this feature uses Scala macros you must do this at initialization time.  One easy way to do this is in the `build.sbt` file for your project.  This would look like below.
 
-```
-initialize in Test ~= { _ => System.setProperty( "OVERRIDE_TYPE_PROVIDER", "com.spotify.scio.bigquery.validation.SampleOverrideTypeProvider" )
+```scala
+initialize in Test ~= { _ => System.setProperty(
+  "OVERRIDE_TYPE_PROVIDER",
+  "com.spotify.scio.bigquery.validation.SampleOverrideTypeProvider")
 }
 ```
 
@@ -25,18 +33,20 @@ This provider is loaded using Reflection at macro expansion time and at runtime 
 
 If this System property isn't specified then Scio falls back to the normal default behavior.
 
+# Implementation
+
 Custom implementations of the `OverrideTypeProvider` should implement the methods as described below.
 
-Method `shouldOverrideType(tfs: TableFieldSchema)` is the first point of entry and is called when we use macros to create case classes for `fromQuery`, `fromSchema`, and `fromTable`.
+- `def shouldOverrideType(tfs: TableFieldSchema)` <br/> This is the first point of entry and is called when we use macros to create case classes for `fromQuery`, `fromSchema`, and `fromTable`.
 
-Method `getScalaType(c: blackbox.Context)(tfs: TableFieldSchema)` is called when the above `shouldOverrideType` returns `true`.  Expected return value is a `c.Tree` representing the Scala type you'd like to use for this mapping.
+- `def getScalaType(c: blackbox.Context)(tfs: TableFieldSchema)` <br/> This is called when the above `shouldOverrideType` returns `true`.  Expected return value is a `c.Tree` representing the Scala type you'd like to use for this mapping.
 
-Method `shouldOverrideType(c: blackbox.Context)(tpe: c.Type)` is called when we do conversions to and from a `TableRow` internally and your generated case class.
+- `def shouldOverrideType(c: blackbox.Context)(tpe: c.Type)` <br/> This is called when we do conversions to and from a `TableRow` internally and your generated case class.
 
-Method `createInstance(c: blackbox.Context)(tpe: c.Type, tree: c.Tree)` is called when the above `shouldOverrideType` returns `true`.  Expected return value is a `c.Tree` representing how to create a new instance of your custom Scala type.
+- `def createInstance(c: blackbox.Context)(tpe: c.Type, tree: c.Tree)` <br/> This is called when the above `shouldOverrideType` returns `true`.  Expected return value is a `c.Tree` representing how to create a new instance of your custom Scala type.
 
-Method `shouldOverrideType(tpe: Type)` is called at runtime when we do any operations on the schema directly.
+- `def shouldOverrideType(tpe: Type)` <br/> This is called at runtime when we do any operations on the schema directly.
 
-Method `getBigQueryType(tpe: Type)` is called when the above `shouldOverrideType` returns `true`.  It should return the `String` representation for the BigQuery column type for your class and field now.
+- `def getBigQueryType(tpe: Type)` <br/> This is called when the above `shouldOverrideType` returns `true`.  It should return the `String` representation for the BigQuery column type for your class and field now.
 
-Method `initializeToTable(c: blackbox.Context)(modifiers: c.universe.Modifiers, variableName: c.universe.TermName, tpe: c.universe.Tree)` is called once per field when we extend the case classes for `toTable` examples.
+- `def initializeToTable(c: blackbox.Context)(modifiers: c.universe.Modifiers, variableName: c.universe.TermName, tpe: c.universe.Tree)` <br/> This is called once per field when we extend the case classes for `toTable` examples.
