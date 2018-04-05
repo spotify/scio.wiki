@@ -225,3 +225,7 @@ bq.writeTypedRows("project-id:dataset-id.table-id", rows.toList)
 ### BigQueryType and IntelliJ IDEA
 
 See [[FAQ#how-to-make-intellij-idea-work-with-type-safe-bigquery-classes]] for making IntelliJ happy with type safe BigQuery.
+
+### Custom types and validation
+
+See [[OverrideTypeProvider Specification]] for details about the custom types and validation mechanism.
