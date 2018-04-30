@@ -15,7 +15,7 @@ credentials ++= Seq(
 
 ## Release procedure
 - Run the slow integration tests with `SLOW=true sbt it:test`
-- Run `sbt release` and follow the instructions
+- Run `release skip-tests` in sbt console and follow the instructions
 - Go to [oss.sonatype.org](https://oss.sonatype.org/), find the staging repository, "close" and "release"
 - Run `./scripts/make-site.sh` to update documentation
 - Pick a release name from [here](https://en.wikipedia.org/wiki/List_of_Latin_phrases_(full)), [here](https://en.wikipedia.org/wiki/List_of_songs_with_Latin_lyrics) or other interesting sources
