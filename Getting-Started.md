@@ -71,7 +71,7 @@ addCompilerPlugin("org.scalamacros" % "paradise" % "2.1.0" cross CrossVersion.fu
 You may need a few extra settings to use BigQuery queries as pipeline input.
 
 ```
-sbt -Dbigquery.project=<PROJECT-NAME>
+sbt -Dbigquery.project=<PROJECT-ID>
 ```
 
 - `bigquery.project`: GCP project to make BigQuery requests with at compile time.
