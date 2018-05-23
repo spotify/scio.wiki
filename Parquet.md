@@ -37,17 +37,17 @@ sc.parquetAvroFile[TestRecord]("input.parquet", projection, predicate.parquet)
 
 ## Write Avro Parquet files
 
-Both Avro generic and specific records are supported when writing.
+Both Avro [generic](https://avro.apache.org/docs/1.8.1/api/java/org/apache/avro/generic/GenericData.Record.html) and [specific](https://avro.apache.org/docs/1.8.2/api/java/org/apache/avro/specific/package-summary.html) records are supported when writing.
 
 ```scala
 import com.spotify.scio.parquet.avro._
 
 # type of Avro specific records will hold information about schema,
 # therefor Scio will figure out the schema by itself
-sc.map(<build Avro specific records>)
-  .saveAsAvroFile("gs://path-to-data/lake/output")
+input.map(<build Avro specific records>)
+     .saveAsAvroFile("gs://path-to-data/lake/output")
 
 # writing Avro generic records requires additional argument `schema`
-sc.map(<build Avro generic records>)
-  .saveAsAvroFile("gs://path-to-data/lake/output", schema = yourAvroSchema)
+input.map(<build Avro generic records>)
+     .saveAsAvroFile("gs://path-to-data/lake/output", schema = yourAvroSchema)
 ```
