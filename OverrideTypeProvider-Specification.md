@@ -14,7 +14,7 @@ Once you implement the `OverrideTypeProvider` with your own custom types you can
 
 ```scala
 System.setProperty(
-  "OVERRIDE_TYPE_PROVIDER",
+  "override.type.provider",
   "com.spotify.scio.bigquery.validation.SampleOverrideTypeProvider")
 ```
 
@@ -22,7 +22,7 @@ Since this feature uses Scala macros you must do this at initialization time.  O
 
 ```scala
 initialize in Test ~= { _ => System.setProperty(
-  "OVERRIDE_TYPE_PROVIDER",
+  "override.type.provider",
   "com.spotify.scio.bigquery.validation.SampleOverrideTypeProvider")
 }
 ```
