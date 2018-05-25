@@ -63,7 +63,7 @@ libraryDependencies ++= Seq(
   "org.apache.beam" % "beam-runners-google-cloud-dataflow-java" % "2.4.0"
 )
 
-addCompilerPlugin("org.scalamacros" % "paradise" % "2.1.0" cross CrossVersion.full)
+addCompilerPlugin("org.scalamacros" % "paradise" % "2.1.1" cross CrossVersion.full)
 ```
 
 ## BigQuery Settings
