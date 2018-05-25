@@ -1,4 +1,4 @@
-Scio supports reading and writing [Parquet](http://parquet.apache.org/) files as Avro records. It also includes [parquet-avro-extra](https://github.com/nevillelyh/parquet-avro-extra) macros for generating column projections and row predicates using idiomatic Scala syntax. Also see [[Avro]] page on reading and writing regular Avro files.
+Scio supports reading and writing [Parquet](https://parquet.apache.org/) files as Avro records. It also includes [parquet-avro-extra](https://github.com/nevillelyh/parquet-avro-extra) macros for generating column projections and row predicates using idiomatic Scala syntax. Also see [[Avro]] page on reading and writing regular Avro files.
 
 ## Read Avro Parquet files
 

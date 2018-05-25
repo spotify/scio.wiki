@@ -85,4 +85,4 @@ mergeStrategy in assembly <<= (mergeStrategy in assembly) { (old) => {
 
  * 2nd solution - give [sbt-pack](https://github.com/xerial/sbt-pack) a try, it creates a directory/tarball of all dependency jars without explicit merging/fatjars.
 
-More on this/related issues [here](http://stackoverflow.com/questions/17265002/hadoop-no-filesystem-for-scheme-file).
+More on this/related issues [here](https://stackoverflow.com/questions/17265002/hadoop-no-filesystem-for-scheme-file).

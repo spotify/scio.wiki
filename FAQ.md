@@ -173,7 +173,7 @@ Scio exposes a few things to allow easy integration with native Beam Java API, n
 - `SCollection#applyTransform` to apply a `PTransform[_ >: PCollection[T], PCollection[U]]` and get a `SCollection[U]`
 - `SCollection#saveAsCustomOutput` to apply a `PTransform[_ >: PCollection[T], PDone]` (sink) and get a `Future[Tap[T]]`.
 
-See [BeamExample.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/BeamExample.scala) for more details. Custom I/O can also be tested via the [`JobTest`](http://spotify.github.io/scio/api/com/spotify/scio/testing/JobTest$.html) harness.
+See [BeamExample.scala](https://github.com/spotify/scio/blob/master/scio-examples/src/main/scala/com/spotify/scio/examples/extra/BeamExample.scala) for more details. Custom I/O can also be tested via the [`JobTest`](https://spotify.github.io/scio/api/com/spotify/scio/testing/JobTest$.html) harness.
 
 #### What are the different types of joins and performance implication?
 
@@ -182,7 +182,7 @@ See [BeamExample.scala](https://github.com/spotify/scio/blob/master/scio-example
 - Consider `skewedJoin` if some keys on the LHS are extremely hot.
 - Consider `sparseOuterJoin` if you want a full outer join where RHS is much smaller than LHS, but may not fit in memory.
 - Consider `cogroup` if you need to access value groups of each key.
-- [`MultiJoin`](http://spotify.github.io/scio/api/com/spotify/scio/util/MultiJoin$.html) supports inner, left, outer join and cogroup of up to 22 inputs.
+- [`MultiJoin`](https://spotify.github.io/scio/api/com/spotify/scio/util/MultiJoin$.html) supports inner, left, outer join and cogroup of up to 22 inputs.
 - For multi-joins larger inputs should be on the left, e.g. `size(a) >= size(b) >= size(c) >= size(d)` in `MultiJoin(a, b, c, d)`.
 - Check out these [slides](http://www.lyh.me/slides/joins.html) for more information on joins.
 
@@ -408,7 +408,7 @@ SBT might run out of memory sometimes and show an `OutOfMemoryError: Metaspace` 
 
 You might get an error message like `java.io.IOException: Unable to create parent directories of /Applications/IntelliJ IDEA CE.app/Contents/bin/.bigquery/012345abcdef.schema.json`. This usually happens to people who run IntelliJ IDEA with its bundled JVM. There are two solutions.
 
-- Install JDK from [java.com](http://www.java.com/) and switch to it by following the "All platforms: switch between installed runtimes" section in this [page](https://intellij-support.jetbrains.com/hc/en-us/articles/206544879-Selecting-the-JDK-version-the-IDE-will-run-under).
+- Install JDK from [java.com](https://www.java.com/) and switch to it by following the "All platforms: switch between installed runtimes" section in this [page](https://intellij-support.jetbrains.com/hc/en-us/articles/206544879-Selecting-the-JDK-version-the-IDE-will-run-under).
 - Override the bigquery `.cache` directory as a JVM compiler parameter. On the bottom right of the IntelliJ window, click the icon that looks like a clock, and then "Configure...". Then, edit the JVM parameters to include the line `-Dbigquery.cache.directory=</path/to/repository>/.bigquery`. Then, restart the compile server by clicking on the clock icon -> Stop, and then Start.
 
 #### How to make IntelliJ IDEA work with type safe BigQuery classes?
@@ -470,7 +470,7 @@ case class Result(user: String, score: Int)
 p.map(kv => Result(kv._1, kv._2)).saveAsTypedBigQuery(args("output"))
 ```
 
-Note that Scio uses [Macro Annotations](http://docs.scala-lang.org/overviews/macros/annotations.html) and [Macro Paradise](http://docs.scala-lang.org/overviews/macros/paradise.html) plugin to implement annotations. You need to add Macro Paradise plugin to your scala compiler as described [here](http://docs.scala-lang.org/overviews/macros/paradise.html).
+Note that Scio uses [Macro Annotations](https://docs.scala-lang.org/overviews/macros/annotations.html) and [Macro Paradise](https://docs.scala-lang.org/overviews/macros/paradise.html) plugin to implement annotations. You need to add Macro Paradise plugin to your scala compiler as described [here](https://docs.scala-lang.org/overviews/macros/paradise.html).
 
 #### How do I fix invalid default BigQuery credentials?
 

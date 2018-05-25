@@ -8,7 +8,7 @@ gcloud auth application-default login
 
 ## Building Scio
 
-Scio is built using [SBT](http://www.scala-sbt.org/). To build Scio and publish artifacts locally, run:
+Scio is built using [SBT](https://www.scala-sbt.org/). To build Scio and publish artifacts locally, run:
 
 ```bash
 git clone git@github.com:spotify/scio.git
