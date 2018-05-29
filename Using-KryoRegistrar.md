@@ -8,7 +8,7 @@ Add the following class. You can rename it, but its name has to end in `KryoRegi
 ````scala
 package x
 
-import com.esotericsoftware.kryo.{Kryo, Serializer}
+import com.esotericsoftware.kryo.Kryo
 import com.spotify.scio.coders.KryoRegistrar
 import com.twitter.chill.{AllScalaRegistrar, IKryoRegistrar, toRich}
 
