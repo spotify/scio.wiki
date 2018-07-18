@@ -3,7 +3,7 @@ Scio uses a framework called [Kryo](https://github.com/EsotericSoftware/kryo) to
 By registering your classes at compile time, Kryo can serialize far more efficiently that doing it on the fly. The default serializer includes the full classpath of each class you serialize. By pre-registering the classes you want to serialize, Kryo can replace this with an int as identifier. For some pipelines we observed a 30-40% reduction of bytes shuffled.
 
 ## How to enable KryoRegistrar
-Add the following class. You can rename it, but its name has to end in `KryoRegistrar`.
+Add the following class. You can rename it, but its name has to end in `KryoRegistrar`. Also make sure that the [Macro Paradise](https://docs.scala-lang.org/overviews/macros/paradise.html) plugin is enabled for your project.
 
 ````scala
 package x
