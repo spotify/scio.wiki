@@ -49,6 +49,8 @@ neville@localhost scio $ sbt -Dbigquery.project=<BILLING_PROJECT>
 [info] ...
 > project scio-examples
 [info] ...
+> set beamRunners := "DataflowRunner"
+[info] ...
 > runMain com.spotify.scio.examples.WordCount
 --project=<PROJECT ID>
 --zone=<GCE AVAILABILITY ZONE> --runner=DataflowRunner
@@ -56,6 +58,8 @@ neville@localhost scio $ sbt -Dbigquery.project=<BILLING_PROJECT>
 ```
 
 The Cloud Platform `project` refers to its name (not number). GCE availability `zone` should be in the same region as the BigQuery datasets and GCS bucket.
+
+By default only `DirectRunner` is in the library dependencies list. Use `set beamRunners := "<runners>"` to specify additional runner dependencies as a comma separated list, i.e. "DataflowRunner,FlinkRunner".
 
 ## SBT project setup
 
