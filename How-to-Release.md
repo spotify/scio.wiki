@@ -88,3 +88,12 @@ credentials ++= Seq(
 - [v0.1.2](https://github.com/spotify/scio/releases/tag/v0.1.2) - _"Sapere aude"_
 - [v0.1.1](https://github.com/spotify/scio/releases/tag/v0.1.1) - _"Festina lente"_
 - [v0.1.0](https://github.com/spotify/scio/releases/tag/v0.1.0) - _"Scio me nihil scire"_
+
+## Release names
+
+Starting with `0.4.0` all release names are scientific names of animals with genus and species starting with the same letter, in ascending alphabetical order. Here are some sources of inspiration.
+
+- http://www.animalbase.org/
+- https://a-z-animals.com/animals/scientific/
+- https://en.wikipedia.org/wiki/List_of_mammal_genera
+- https://lib2.colostate.edu/wildlife/atoz.php
