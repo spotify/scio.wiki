@@ -13,6 +13,7 @@ Early Scio releases depend on Google Cloud [Dataflow Java SDK](https://github.co
 | **Scio** | **SDK Dependency** | **Description**     |
 |:--------:|:------------------:|:--------------------|
 | 0.5.x    | Apache Beam 2.x.x  | Better type-safe Avro and BigQuery IO |
+| 0.4.x    | Apache Beam 2.0.0  | Stable release Beam |
 | 0.3.x    | Apache Beam 0.6.0  | Pre-release Beam    |
 | 0.2.x    | Dataflow Java SDK  | SQL-2011 support    |
 | 0.1.x    | Dataflow Java SDK  | First releases      |
