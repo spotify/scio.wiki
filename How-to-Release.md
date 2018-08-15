@@ -32,6 +32,7 @@ credentials ++= Seq(
 ## Past release names
 
 ### 0.5.x
+- [v0.5.7](https://github.com/spotify/scio/releases/tag/v0.5.7) - _"Panthera pardus"_
 - [v0.5.6](https://github.com/spotify/scio/releases/tag/v0.5.6) - _"Orcinus orca"_
 - [v0.5.5](https://github.com/spotify/scio/releases/tag/v0.5.5) - _"Nesolagus netscheri"_
 - [v0.5.4](https://github.com/spotify/scio/releases/tag/v0.5.4) - _"Marmota monax"_
