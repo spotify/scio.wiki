@@ -26,7 +26,7 @@ credentials ++= Seq(
 - Bump version in the public [scio.g8](https://github.com/spotify/scio.g8) and the internal cookie
 - Send internal announcement to scio-users@spotify.com and flatmap-announce@spotify.com
 - Send external announcement to scio-users@googlegroups.com and user@beam.apache.org
-- Announce on internal Slack and public Gitter [room](gitter.im/spotify/scio)
+- Announce on internal Slack and public Gitter [room](https://gitter.im/spotify/scio)
 - Announce on Twitter
 
 ## Past release names
