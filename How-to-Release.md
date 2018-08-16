@@ -18,7 +18,7 @@ credentials ++= Seq(
 - Run `release skip-tests` in sbt console and follow the instructions
 - Go to [oss.sonatype.org](https://oss.sonatype.org/), find the staging repository, "close" and "release"
 - Run `./scripts/make-site.sh` to update documentation
-- Pick a release name from [here](https://en.wikipedia.org/wiki/List_of_Latin_phrases_(full)), [here](https://en.wikipedia.org/wiki/List_of_songs_with_Latin_lyrics) or other interesting sources
+- Pick a release name from [here](https://en.wikipedia.org/wiki/List_of_Latin_phrases_(full)), [here](https://en.wikipedia.org/wiki/List_of_songs_with_Latin_lyrics) or other interesting sources<sup>*</sup>
 - Update the list of release names below
 - When the tag build completes, update release notes with name and change log
 - If the release includes a Beam version bump, update the [version matrix](https://github.com/spotify/scio/wiki/Apache-Beam)
@@ -28,6 +28,13 @@ credentials ++= Seq(
 - Send external announcement to scio-users@googlegroups.com and user@beam.apache.org
 - Announce on internal Slack and public Gitter [room](https://gitter.im/spotify/scio)
 - Announce on Twitter
+
+<sup>*</sup>Starting with `0.4.0` all release names are scientific names of animals with genus and species starting with the same letter, in ascending alphabetical order. Here are some sources of inspiration.
+
+- http://www.animalbase.org/
+- https://a-z-animals.com/animals/scientific/
+- https://en.wikipedia.org/wiki/List_of_mammal_genera
+- https://lib2.colostate.edu/wildlife/atoz.php
 
 ## Past release names
 
@@ -89,12 +96,3 @@ credentials ++= Seq(
 - [v0.1.2](https://github.com/spotify/scio/releases/tag/v0.1.2) - _"Sapere aude"_
 - [v0.1.1](https://github.com/spotify/scio/releases/tag/v0.1.1) - _"Festina lente"_
 - [v0.1.0](https://github.com/spotify/scio/releases/tag/v0.1.0) - _"Scio me nihil scire"_
-
-## Release names
-
-Starting with `0.4.0` all release names are scientific names of animals with genus and species starting with the same letter, in ascending alphabetical order. Here are some sources of inspiration.
-
-- http://www.animalbase.org/
-- https://a-z-animals.com/animals/scientific/
-- https://en.wikipedia.org/wiki/List_of_mammal_genera
-- https://lib2.colostate.edu/wildlife/atoz.php
