@@ -12,4 +12,4 @@ Here is a list of organizations using Scio in production.
 | [Cabify](https://www.cabify.com) | Streaming data pipelines from Pub/Sub to BigQuery |-|
 | [Jobrapido](https://www.jobrapido.com) | Streaming and Batch ETL using Pub/Sub and BigQuery |-|
 | [9GAG](https://9gag.com) | Streaming and Batch ETL using Pub/Sub |-|
-| [Cityblock](https://cityblock.com) | Streaming and Batch ETL using Pub/Sub, BigQuery, and Datastore |-|
+| [Cityblock](https://www.cityblock.com) | Streaming and Batch ETL using Pub/Sub, BigQuery, and Datastore |-|
