@@ -13,3 +13,4 @@ Here is a list of organizations using Scio in production.
 | [Jobrapido](https://www.jobrapido.com) | Streaming and Batch ETL using Pub/Sub and BigQuery |-|
 | [9GAG](https://9gag.com) | Streaming and Batch ETL using Pub/Sub |-|
 | [Cityblock](https://www.cityblock.com) | Streaming and Batch ETL using Pub/Sub, BigQuery, and Datastore |-|
+| [Arquivei](https://www.arquivei.com.br) | Streaming and Batch ETL using Pub/Sub, BigQuery, GCS, S3, and ElasticSearch |-|
