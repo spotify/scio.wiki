@@ -38,6 +38,9 @@ credentials ++= Seq(
 
 ## Past release names
 
+### 0.6.x
+- [v0.6.0](https://github.com/spotify/scio/releases/tag/v0.6.0) - _"Quelea Quelea"_
+
 ### 0.5.x
 - [v0.5.7](https://github.com/spotify/scio/releases/tag/v0.5.7) - _"Panthera pardus"_
 - [v0.5.6](https://github.com/spotify/scio/releases/tag/v0.5.6) - _"Orcinus orca"_
