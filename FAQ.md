@@ -398,7 +398,7 @@ See [KryoOptions.java](https://github.com/spotify/scio/blob/master/scio-core/src
 
 `--kryoBufferSize=1024 --kryoMaxBufferSize=8192 --kryoReferenceTracking=false --kryoRegistrationRequired=true`
 
-Among these, `--kryoRegistrationRequired==true` might be useful when developing to ensure that all data types in the pipeline are registered.
+Among these, `--kryoRegistrationRequired=true` might be useful when developing to ensure that all data types in the pipeline are registered.
 
 ### Development environment issues
 
