@@ -30,6 +30,7 @@ See [scio-contrib](https://github.com/spotify/scio-contrib) for community-suppor
 - [[Runners]] - how Scio handles Beam runners and runner specific logic
 - [[Scio data guideline]] - guideline for common problems
 - [[Apache Beam]] - notes on Apache Beam compatibility
+- [[Changelog]] - breaking changes in each release
 - [[FAQ]] - frequently asked questions
 - [[Powered By]] - see who is using Scio in production
 - IO:
