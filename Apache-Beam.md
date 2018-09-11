@@ -31,7 +31,7 @@ Early Scio releases depend on Google Cloud [Dataflow Java SDK](https://github.co
 | 0.4.0            | 2.0.0            |
 | 0.3.0+           | 0.6.0            |
 
-## Breaking changes since Scio 0.6.0
+## Breaking changes since Scio 0.7.0
 
 - New [[ScioIO]] replaces `TestIO[T]` to simplify IO implementation and stubbing in `JobTest` 
 
