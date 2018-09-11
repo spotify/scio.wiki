@@ -15,6 +15,7 @@
 - [[Runners]]
 - [[Scio data guideline]]
 - [[Apache Beam]]
+- [[Changelog]]
 - [[FAQ]]
 - [[Powered By]]
 - IO:
