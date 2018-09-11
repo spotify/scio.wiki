@@ -228,4 +228,4 @@ See [[FAQ#how-to-make-intellij-idea-work-with-type-safe-bigquery-classes]] for m
 
 ### Custom types and validation
 
-See [[OverrideTypeProvider Specification]] for details about the custom types and validation mechanism.
+See [[OverrideTypeProvider]] for details about the custom types and validation mechanism.

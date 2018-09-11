@@ -44,8 +44,8 @@ See [scio-contrib](https://github.com/spotify/scio-contrib) for community-suppor
   - [[Algebird]]
 - Internals:
   - [[ScioIO]] - new IO system to simplify implementation and stubbing in `JobTest`
-  - [[OverrideTypeProvider Specification]] - custom mappings for type-safe BigQuery
-  - [[Using-KryoRegistrar]] - Kryo data serialization
+  - [[OverrideTypeProvider]] - custom mappings for type-safe BigQuery
+  - [[Kryo]] - [Kryo](https://github.com/EsotericSoftware/kryo) data serialization
 
 ## Further Readings
   - [Big Data Processing at Spotify: The Road to Scio (Part 1)](https://labs.spotify.com/2017/10/16/big-data-processing-at-spotify-the-road-to-scio-part-1/)

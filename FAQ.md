@@ -361,7 +361,7 @@ data.saveAsBigtable(btOptions, btTableId)
 
 #### How do I use custom Kryo serializers?
 
-See [[Using KryoRegistrar]] for more.
+See [[Kryo]] for more.
 
 Define a registrar class that extends `IKryoRegistrar` and annotate it with `@KryoRegistrar`. Note that the class name must ends with `KryoRegistrar`, i.e. `MyKryoRegistrar` for Scio to find it.
 
