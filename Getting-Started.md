@@ -117,6 +117,6 @@ More Dataflow pipeline specific options available can be found in [`DataflowPipe
 [`DataflowWorkerHarnessOptions#getWorkerCacheMb`](https://beam.apache.org/documentation/sdks/javadoc/2.0.0/org/apache/beam/runners/dataflow/options/DataflowWorkerHarnessOptions.html#getWorkerCacheMb--) affects side input performance but needs an extra step to enable. See this [FAQ item](https://github.com/spotify/scio/wiki/FAQ#how-do-i-improve-side-input-performance).
 
 There are a few more experimental settings that might help specific scenarios:
-- `--experiments=shuffle_mode=service` - use external shuffle service instead of local disk
+- `--experiments=shuffle_mode=service` - use external [shuffle service](https://cloud.google.com/dataflow/service/dataflow-service-desc#cloud-dataflow-shuffle) instead of local disk
 - `--experiments=enable_custom_bigquery_sink` - new custom sink that works around certain limitations when writing to BigQuery
 - `--experiments=worker_region-<REGION>` - use specified Google Cloud region instead of zone for more flexible capacity
