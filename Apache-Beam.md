@@ -31,6 +31,14 @@ Early Scio releases depend on Google Cloud [Dataflow Java SDK](https://github.co
 | 0.4.0            | 2.0.0            |
 | 0.3.0+           | 0.6.0            |
 
+## Breaking changes since Scio 0.6.0
+
+- New [[ScioIO]] replaces `TestIO[T]` to simplify IO implementation and stubbing in `JobTest` 
+
+## Breaking changes since Scio 0.6.0
+
+- `scio-cassandra2` now requires Cassandra 2.2 instead of 2.0
+
 ## Breaking changes since Scio 0.5.0
 
 - `BigQueryIO` in `JobTest` now requires a type parameter which could be either `TableRow` for JSON or `T` for type-safe API where `T` is a type annotated with `@BigQueryType`. Explicit `.map(T.toTableRow)` of test data is no longer needed. See changes in [BigQueryTornadoesTest](https://github.com/spotify/scio/commit/6ded455ba7506e619c484a05db5746cbee6d4dcd#diff-0d0a594c72b702523d4ad2e740253dcc) and [TypedBigQueryTornadoesTest](https://github.com/spotify/scio/commit/6ded455ba7506e619c484a05db5746cbee6d4dcd?diff=split#diff-0aae85e1d761a72c5ab1587fcc797b12) for more.
