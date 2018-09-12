@@ -39,6 +39,7 @@ credentials ++= Seq(
 ## Past release names
 
 ### 0.6.x
+- [v0.6.1](https://github.com/spotify/scio/releases/tag/v0.6.1) - _"Rhyncholestes raphanurus"_
 - [v0.6.0](https://github.com/spotify/scio/releases/tag/v0.6.0) - _"Quelea Quelea"_
 
 ### 0.5.x
