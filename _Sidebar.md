@@ -27,3 +27,7 @@
   - [[Parquet]]
 - Extras:
   - [[Algebird]]
+- Internals:
+  - [[ScioIO]]
+  - [[OverrideTypeProvider]]
+  - [[Kryo]]
