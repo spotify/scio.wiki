@@ -1,5 +1,11 @@
 ## General Guidelines
 
+### Scalafmt
+
+We use [scalafmt](https://scalameta.org/scalafmt) to format code automatically. Run the following command to format the entire codebase.
+
+`sbt scalafmt test:scalafmt scalafmtSbt`
+
 ### IntelliJ IDEA
 
 Most of us write Scala code in IntelliJ IDEA and it's wise to let the IDE do most of the work including managing imports and formatting code. We also want to avoid custom settings as much as possible to make on-boarding new developers easier. Hence we use IntelliJ IDEA's default settings with the following exceptions:
