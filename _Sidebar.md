@@ -31,3 +31,4 @@
   - [[ScioIO]]
   - [[OverrideTypeProvider]]
   - [[Kryo]]
+  - [[Coders]]
