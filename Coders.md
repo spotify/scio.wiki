@@ -171,6 +171,6 @@ res5: com.spotify.scio.coders.Coder[Demo2] = Transform(Record([Lscala.Tuple2;@60
 
 Scio will still use a "proper" Coder for Int, String and List. Only the serialization of `Locale` instances is delegated to Kryo.
 
-## Upgrating to `v0.7.0` or above: Migrating to static static coder
+## Upgrating to `v0.7.0` or above: Migrating to static coder
 
 TODO
