@@ -46,7 +46,7 @@ See [scio-contrib](https://github.com/spotify/scio-contrib) for community-suppor
   - [[ScioIO]] - new IO system to simplify implementation and stubbing in `JobTest`
   - [[OverrideTypeProvider]] - custom mappings for type-safe BigQuery
   - [[Kryo]] - [Kryo](https://github.com/EsotericSoftware/kryo) data serialization
-  - [[Coders]] - new Magnolia based [[Coders]] derivation
+  - [[Coders]] - new [Magnolia](https://github.com/propensive/magnolia) based [[Coders]] derivation
 
 ## Further Readings
   - [Big Data Processing at Spotify: The Road to Scio (Part 1)](https://labs.spotify.com/2017/10/16/big-data-processing-at-spotify-the-road-to-scio-part-1/)
