@@ -13,6 +13,8 @@ Scio is built using [SBT](https://www.scala-sbt.org/). To build Scio and publish
 ```bash
 git clone git@github.com:spotify/scio.git
 cd scio
+# 'sbt +publishLocal' to cross build for all Scala versions
+# 'sbt ++$SCALA_VERSION publishLocal' to build for a specific Scala version
 sbt publishLocal
 ```
 
