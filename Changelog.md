@@ -1,4 +1,4 @@
-## Breaking changes since Scio 0.7.0 ([[v0.7.0 Migration guide]])
+## Breaking changes since Scio 0.7.0 ([[v0.7.0 Migration Guide]])
 
 - New [Magnolia](https://github.com/propensive/magnolia) based [[Coders]] derivation
 - New [[ScioIO]] replaces `TestIO[T]` to simplify IO implementation and stubbing in `JobTest`
