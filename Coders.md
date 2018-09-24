@@ -17,31 +17,31 @@ public abstract class Coder<T> implements Serializable {
 }
 ```
 
-Beam provides built-in Coders for various basic Java types (`Integer`, `Long`, `Double`, etc.). But anytime you create a new class, and that that classe is used in a `SCollection`, a beam coder needs to be provided.
+Beam provides built-in Coders for various basic Java types (`Integer`, `Long`, `Double`, etc.). But anytime you create a new class, and that that class is used in a `SCollection`, a beam coder needs to be provided.
 
 ```scala
 case class Foo(x: Int, s: String)
 
-val sc: SCollection[Foo] = ??? // Beam will need a org.apache.beam.sdk.coders.Coder[Foo]
+val sc: SCollection[Foo] = ??? // Beam will need an org.apache.beam.sdk.coders.Coder[Foo]
 ```
 
 ## Scio < `0.7.0`
 
-In scio `0.6.x` and bellow, Scio will delegate this serialization process to [Kryo](https://github.com/EsotericSoftware/kryo). Kryo's job is to automagically "generate" a the serialization logic for any type. The benefit is you don't really have to care about serialization most of the time when writing pipelines with Scio. Using Beam, you would need to explicitly set the coder everytime you use a `PTtransform`.
+In Scio `0.6.x` and below, Scio would delegate this serialization process to [Kryo](https://github.com/EsotericSoftware/kryo). Kryo's job is to automagically "generate" the serialization logic for any type. The benefit is you don't really have to care about serialization most of the time when writing pipelines with Scio. Using Beam, you would need to explicitly set the coder everytime you use a `PTtransform`.
 
 While it saves a lot of work, it also has a few drawbacks:
 
-- `Kryo` coders can be really ineficient. Especially if you forget to [register you classes using a custom `KryoRegistrar`](https://github.com/spotify/scio/wiki/FAQ#how-do-i-use-custom-kryo-serializers).
+- `Kryo` coders can be really inefficient. Especially if you forget to [register you classes using a custom `KryoRegistrar`](https://github.com/spotify/scio/wiki/FAQ#how-do-i-use-custom-kryo-serializers).
 - The only way to be sure Kryo coders are correctly registered is to write tests and run them with a specific option: (see [kryoRegistrationRequired=true](https://github.com/spotify/scio/wiki/FAQ#what-kryo-tuning-options-are-there)).
-- Kryo coders are very dynamic, and it can be hard to know exactly which coder is used for a given class.
-- Kryo coders do not always play well with Beam, and sometime can cause weird exceptions. For example, Beam may sometimes throw an `IllegalMutationException` because of the default Kryo coder implementation.
+- Kryo coders are very dynamic and it can be hard to know exactly which coder is used for a given class.
+- Kryo coders do not always play well with Beam, and sometime can cause weird runtime exceptions. For example, Beam may sometimes throw an `IllegalMutationException` because of the default Kryo coder implementation.
 
 ## Scio >= `0.7.0`
 
-In scio `0.7.0` and above, the Scala compiler will try to find the corect instance of `Coder` at compile time.
+In Scio `0.7.0` and above, the Scala compiler will try to find the correct instance of `Coder` at compile time.
 In most cases, the compiler should be able to either directly find a proper `Coder` implementation, or derive one automatically. 
 
-Please not that Scio wraps Beam coders in its own `Coder` definition: `com.spotify.scio.coders.Coder`
+Please note that Scio wraps Beam coders in its own `Coder` definition: `com.spotify.scio.coders.Coder`
 
 ### Buit-in Coder instances
 
@@ -65,7 +65,7 @@ res1: com.spotify.scio.coders.Coder[List[String]] = <some other implementation>
 
 ### Automatically derived Coder instances
 
-If you defined a case class, the compiler can automatically derive a coder for that class
+If you define a case class, the compiler can automatically derive a `Coder` for that class
 
 ```scala
 scala> case class Demo(i: Int, s: String, xs: List[Double])
@@ -95,7 +95,7 @@ res3: com.spotify.scio.coders.Coder[Top] = <generated instance for Top>
 
 ### Coder fallbacks
 
-Sometimes, no Coder instance can be found, and it's impossible to automatically derive one.
+Sometimes, no `Coder` instance can be found, and it's impossible to automatically derive one.
 In that case, Scio will fallback to a Kryo coder for that specific type, and a warning message will be displayed __at compile time__. This message should help you fix the warning.
 
 ```scala
@@ -131,7 +131,7 @@ res4: com.spotify.scio.coders.Coder[java.util.Locale] = Fallback(java.util.Local
 
 Here for example, the compiler could not find a proper instance of `Coder[Locale]`, and suggest you implement one yourself.
 
-Note that this message is not limited to direct invocation of fallback. For example, if you declare a clase class that uses `Locale` internally, the compiler will show the same warning:
+Note that this message is not limited to direct invocation of fallback. For example, if you declare a case class that uses `Locale` internally, the compiler will show the same warning:
 
 
 ```scala
@@ -173,7 +173,7 @@ Scio will still use a "proper" Coder for Int, String and List. Only the serializ
 
 ## Upgrating to `v0.7.0` or above: Migrating to static coder
 
-Migrating to scio's `0.7.x` from an older version is likely to break a few things at compile time in your project. The following documentation will take you through a step by step migration guide. You'll see that the migration is actually fairly easy.
+Migrating to Scio `0.7.x` from an older version is likely to break a few things at compile time in your project. The following documentation will take you through a step by step migration guide. You'll see that the migration is actually fairly easy.
 
 ### Update dependencies to `build.sbt`
 
@@ -184,7 +184,7 @@ Migrating to scio's `0.7.x` from an older version is likely to break a few thing
 
 ### WartRemover compatibility.
 
-Automatically derived coders are generated by a macro. Unfortunatly, if you use [WartRemover](https://www.wartremover.org/) your project, the macro will trigger warnings.
+Automatically derived coders are generated by a macro. Unfortunately, if you use [WartRemover](https://www.wartremover.org/) in your project, the macro will trigger warnings.
 There's not much we can do in the macro to fix the issue right now, so you'll have to disable a few warts. Here are the warts you'll need to disable in your project:
 
 ```scala
@@ -217,7 +217,7 @@ wartremoverErrors in (Test, compile) := {
 
 ### Add missing context bounds
 
-If you've defined a generic function that uses a `SCollection`, this function is likelly to need a `Coder[T]`. Scio will require you to provide an implicit `Coder[T]`. You can read about Scala implicit parameters [here](https://docs.scala-lang.org/tour/implicit-parameters.html)
+If you've defined a generic function that uses a `SCollection`, this function is likely to need a `Coder[T]`. Scio will require you to provide an implicit `Coder[T]`. You can read about Scala implicit parameters [here](https://docs.scala-lang.org/tour/implicit-parameters.html)
 
 Let's see a simple example. Let's say I created the following method `doSomething`:
 
@@ -248,7 +248,7 @@ Cannot find a Coder instance for type:
            ^ 
 ```
 
-What this message says is that calling to `.map { ... }`  requires a `Coder[T]`.
+What this message says is that calling `.map { ... }` requires a `Coder[T]`.
 You can fix this very easily by adding a new implicit parameter to your method:
 
 ```scala
@@ -260,7 +260,7 @@ def doSomething[T](coll: SCollection[T])(implicit coder: Coder[T]): SCollection[
   }
 ```
 
-Alternatively, the same result can be acheived using Scala's context bound syntax:
+Alternatively, the same result can be achieved using Scala's context bound syntax:
 
 ```scala
 import com.spotify.scio.coders.Coder
@@ -277,9 +277,9 @@ Most of the time, the compiler will be able to find or derive an appropriate Cod
 
 - Classes defined in Java
 - Scala classes that are not case classes
-- Classes with a private contructor
+- Classes with a private constructor
 
-In that case, Scio will fallback to using [Kryo](https://github.com/EsotericSoftware/kryo), but will display a message to inform you about it.
+In those cases, Scio will fallback to using [Kryo](https://github.com/EsotericSoftware/kryo), but will display a message to inform you about it.
 
 You can fix this warning in two ways:
 
@@ -288,7 +288,7 @@ You can fix this warning in two ways:
 
 In both cases you want to define a Coder in your own code. The only difference is how you'll implement it. 
 
-For example let's say you have defined a `SCollection[java.util.Locale]`. 
+Let's say you are using a `SCollection[java.util.Locale]`:
 
 ```scala
 def doSomething(coll: SCollection[String]): SCollection[java.util.Locale] = 
@@ -324,7 +324,6 @@ def doSomething(coll: SCollection[String]): SCollection[java.util.Locale] =
 ```
 
 #### Defining a custom `Coder`
-
 
 If you want to implement custom coders, see Scio's source code for [examples](https://github.com/spotify/scio/blob/master/scio-coders/src/main/scala/com/spotify/scio/coders/ScalaCoders.scala).
 
