@@ -15,3 +15,4 @@ Here is a list of organizations using Scio in production.
 | [Cityblock](https://www.cityblock.com) | Streaming and Batch ETL using Pub/Sub, BigQuery, and Datastore |-|
 | [Arquivei](https://www.arquivei.com.br) | Streaming and Batch ETL using Pub/Sub, BigQuery, GCS, S3, and ElasticSearch |-|
 | [Vpon](http://www.vpon.com/en/) | Batch ETL and BigQuery |-|
+| [Snowplow Analytics](https://snowplowanalytics.com/) | Streaming enrichment and loading into BigQuery | [Beam Enrich](https://github.com/snowplow/snowplow/tree/master/3-enrich/beam-enrich) and [Snowplow BigQuery Loader](https://github.com/snowplow-incubator/snowplow-bigquery-loader) |
