@@ -217,7 +217,7 @@ wartremoverErrors in (Test, compile) := {
 
 ### Fix IO imports
 
-If your tests where using `AvroIO` or other types of IO, you'll need to import them:
+If your tests where using `AvroIO` or other implementations of [[ScioIO]], you'll need to import them:
 
 ```scala
 import com.spotify.scio.io._
