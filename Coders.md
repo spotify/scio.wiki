@@ -215,6 +215,50 @@ wartremoverErrors in (Test, compile) := {
 }
 ```
 
+### Fix xxxIO imports
+
+If your tests where using `AvroIO` or other types of IO, you'll need to import them:
+
+```scala
+import com.spotify.scio.io._
+```
+
+You'll also need to remove the old imports.
+Here's an example fix from a migrated pipeline:
+
+```diff
+--- a/<somepath>/SomeClassTest.scala
++++ b/<somepath>/SomeClassTest.scala
+-import com.spotify.scio.testing.{AvroIO, PipelineSpec}
++import com.spotify.scio.testing.PipelineSpec
++import com.spotify.scio.io._
+```
+
+### Fix AvroIO type inference issues
+
+If you use `AvroIO` you may see the compilation of your tests failing with an error looking like
+
+```
+[error] <path>/SomeTest.scala:42:20: diverging implicit expansion for type com.spotify.scio.coders.Coder[K]
+[error] starting with macro method gen in trait LowPriorityCoderDerivation
+[error]       .input(AvroIO(inputUri), inputs)
+[error]
+```
+
+The problem is that line does not explicitly set the type of the IO:
+
+```scala
+.input(AvroIO(inputUri), inputs)
+```
+
+In Scio <= `0.6.x` this works, but in Scio `0.7.x`, you'll need to be explicit about the types. For example in that case:
+
+```scala
+.input(AvroIO[GenericRecord](inputUri), inputs)
+```
+
+
+
 ### Add missing context bounds
 
 If you've defined a generic function that uses a `SCollection`, this function is likely to need a `Coder[T]`. Scio will require you to provide an implicit `Coder[T]`. You can read about Scala implicit parameters [here](https://docs.scala-lang.org/tour/implicit-parameters.html)
