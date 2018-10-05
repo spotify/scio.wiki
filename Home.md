@@ -1,4 +1,4 @@
-![Scio Logo](https://raw.github.com/spotify/scio/master/logo/logo.png)
+<img src="https://raw.github.com/spotify/scio/master/logo/logo.png" alt="Scio Logo" width="250"/>
 
 > Ecclesiastical Latin IPA: /ˈʃi.o/, [ˈʃiː.o], [ˈʃi.i̯o]
 
