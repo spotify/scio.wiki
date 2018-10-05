@@ -215,7 +215,7 @@ wartremoverErrors in (Test, compile) := {
 }
 ```
 
-### Fix xxxIO imports
+### Fix IO imports
 
 If your tests where using `AvroIO` or other types of IO, you'll need to import them:
 
