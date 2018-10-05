@@ -227,8 +227,6 @@ You'll also need to remove the old imports.
 Here's an example fix from a migrated pipeline:
 
 ```diff
---- a/<somepath>/SomeClassTest.scala
-+++ b/<somepath>/SomeClassTest.scala
 -import com.spotify.scio.testing.{AvroIO, PipelineSpec}
 +import com.spotify.scio.testing.PipelineSpec
 +import com.spotify.scio.io._
