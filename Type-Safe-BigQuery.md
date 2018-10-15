@@ -215,9 +215,9 @@ def main(cmdlineArgs: Array[String]): Unit = {
 Annotated classes can be used with the `BigQueryClient` directly too.
 
 ```scala
-import com.spotify.scio.bigquery.BigQueryClient
+import com.spotify.scio.bigquery.client.BigQuery
 
-val bq = BigQueryClient()
+val bq = new BigQuery()
 val rows = bq.getTypedRows[Row]()
 bq.writeTypedRows("project-id:dataset-id.table-id", rows.toList)
 ```
