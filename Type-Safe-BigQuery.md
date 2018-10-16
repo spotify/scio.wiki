@@ -222,6 +222,30 @@ val rows = bq.getTypedRows[Row]()
 bq.writeTypedRows("project-id:dataset-id.table-id", rows.toList)
 ```
 
+### Using type safe BigQuery directly with Beam's IO library
+
+If there are any BigQuery I/O operations supported in the Apache Beam client but not exposed in Scio, you may choose to use the Beam transform directly using Scio's `.saveAsCustomOutput()` option:
+
+```scala
+import org.apache.beam.sdk.io.gcp.bigquery.BigQueryIO
+
+val bigQueryType = BigQueryType[Foo]
+val tableRows: SCollection[Foo] = ...
+
+tableRows
+  .map(bigQueryType.toTableRow)
+  .saveAsCustomOutput(
+    "custom bigquery IO",
+    BigQueryIO
+      .writeTableRows()
+      .to(...)
+      .withSchema(...)
+      .withCreateDisposition(...)
+      .withWriteDisposition(...)
+      .withFailedInsertRetryPolicy(...)
+    )
+```
+
 ### BigQueryType and IntelliJ IDEA
 
 See [[FAQ#how-to-make-intellij-idea-work-with-type-safe-bigquery-classes]] for making IntelliJ happy with type safe BigQuery.
