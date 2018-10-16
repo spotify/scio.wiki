@@ -238,8 +238,8 @@ tableRows
     "custom bigquery IO",
     BigQueryIO
       .writeTableRows()
-      .to(...)
-      .withSchema(...)
+      .to("my-project:my-dataset.my-table")
+      .withSchema(bigQueryType.schema)
       .withCreateDisposition(...)
       .withWriteDisposition(...)
       .withFailedInsertRetryPolicy(...)
