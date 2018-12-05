@@ -11,7 +11,7 @@ credentials ++= Seq(
     "$USERNAME",
     "$PASSWORD"))
 ```
-- Create a PGP key, for example on [keybase.io](https://keybase.io/)
+- Create a PGP key, for example on [keybase.io](https://keybase.io/) and [distribute](https://www.gnupg.org/gph/en/manual/x457.html), it to a public keyserver 
 
 ## Release procedure
 - Run the slow integration tests with `SLOW=true sbt it:test`
