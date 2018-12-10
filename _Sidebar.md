@@ -18,6 +18,7 @@
 - [[Apache Beam]]
 - [[Changelog]]
 - [[FAQ]]
+- [[v0.7.0 Migration Guide]]
 - [[Powered By]]
 - IO:
   - [[Type Safe BigQuery]]
