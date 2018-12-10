@@ -1,4 +1,4 @@
-Scio `0.7.0` introduces a new [`ScioIO[T]`](https://github.com/spotify/scio/blob/v0.7/scio-core/src/main/scala/com/spotify/scio/io/ScioIO.scala) trait to simplify IO implementation and stubbing in `JobTest`. This page lists some major changes to this new API.
+Scio `0.7.0` introduces a new [`ScioIO[T]`](https://github.com/spotify/scio/blob/v0.7.0-beta2/scio-core/src/main/scala/com/spotify/scio/io/ScioIO.scala) trait to simplify IO implementation and stubbing in `JobTest`. This page lists some major changes to this new API.
 
 ## Dependencies
 
