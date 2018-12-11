@@ -41,10 +41,12 @@ As part of the refactor `TestIO[T]` was replaced by `ScioIO[T]` for `JobTest`. S
   - `JdbcIO[T]`
 - `com.spotify.scio.parquet.avro`
   - `ParquetAvroIO[T]`
+- `com.spotify.scio.spanner`
+  - `SpannerIO[T]`
 - `com.spotify.scio.tensorflow`
   - `TFRecordIO` where `T =:= Array[Byte]`
   - `TFExampleIO` where `T =:= Example`
 
 ## Using `ScioIO[T]` directly
 
-2 methods, `ScioContext#read` and `SCollection#write` were added to leverage `ScioIO[T]` directly without needing the extra `ScioContext#{textFile,AvroFile,...}` and `SCollection#saveAs{TextFile,AvroFile,...}` syntactic sugar. See [WordCountScioIO](https://github.com/spotify/scio/blob/v0.7/scio-examples/src/main/scala/com/spotify/scio/examples/extra/WordCountScioIO.scala) and [WordCountScioIOTest](https://github.com/spotify/scio/blob/v0.7/scio-examples/src/test/scala/com/spotify/scio/examples/extra/WordCountScioIOTest.scala) for concrete examples.
+2 methods, `ScioContext#read` and `SCollection#write` were added to leverage `ScioIO[T]` directly without needing the extra `ScioContext#{textFile,AvroFile,...}` and `SCollection#saveAs{TextFile,AvroFile,...}` syntactic sugar. See [WordCountScioIO](https://github.com/spotify/scio/blob/v0.7.0-beta2/scio-examples/src/main/scala/com/spotify/scio/examples/extra/WordCountScioIO.scala) and [WordCountScioIOTest](https://github.com/spotify/scio/blob/v0.7.0-beta2/scio-examples/src/test/scala/com/spotify/scio/examples/extra/WordCountScioIOTest.scala) for concrete examples.
