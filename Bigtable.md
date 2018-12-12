@@ -16,6 +16,10 @@ As a general note when writing to Bigtable from Dataflow you should at most use 
 
 Bigtable doesn't compress cell values > 1Mb
 
+#### `Jetty ALPN/NPN has not been properly configured`
+
+Check that your versions of `grpc-netty`, `netty-handler`, and `netty-tcnative-boringssl-static` are [compatible](https://github.com/grpc/grpc-java/blob/master/SECURITY.md#troubleshooting).
+
 #### BigtableIO
 
 The BigtableIO included in the Dataflow SDK is not recommended for use. It is not written by the Bigtable team and is significantly less performant than the HBase Bigtable Dataflow connector. Please see the example above for the recommended API.
