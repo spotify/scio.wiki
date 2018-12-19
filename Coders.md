@@ -1,4 +1,4 @@
-Starting from Scio 0.7.0, 
+Starting from Scio 0.7.0,
 
 ## `Coder` in Apache Beam
 
@@ -39,7 +39,7 @@ While it saves a lot of work, it also has a few drawbacks:
 ## Scio >= `0.7.0`
 
 In Scio `0.7.0` and above, the Scala compiler will try to find the correct instance of `Coder` at compile time.
-In most cases, the compiler should be able to either directly find a proper `Coder` implementation, or derive one automatically. 
+In most cases, the compiler should be able to either directly find a proper `Coder` implementation, or derive one automatically.
 
 Please note that Scio wraps Beam coders in its own `Coder` definition: `com.spotify.scio.coders.Coder`
 
@@ -96,7 +96,7 @@ res3: com.spotify.scio.coders.Coder[Top] = <generated instance for Top>
 ### Coder fallbacks
 
 Sometimes, no `Coder` instance can be found, and it's impossible to automatically derive one.
-In that case, Scio will fallback to a Kryo coder for that specific type, and a warning message will be displayed __at compile time__. This message should help you fix the warning.
+In that case, Scio will fallback to a Kryo coder for that specific type, and if the scalac flag `-Xmacro-settings:show-coder-fallback=true` is set, a warning message will be displayed __at compile time__. This message should help you fix the warning.
 
 ```scala
 scala> Coder[java.util.Locale]
@@ -173,5 +173,5 @@ Scio will still use a "proper" Coder for `Int`, `String` and `List`. Only the se
 
 ## Upgrating to `v0.7.0` or above: Migrating to static coder
 
-Migrating to Scio `0.7.x` from an older version is likely to break a few things at compile time in your project. 
+Migrating to Scio `0.7.x` from an older version is likely to break a few things at compile time in your project.
 See the complete [[v0.7.0-Migration-Guide]] for more information.
